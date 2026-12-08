@@ -17,38 +17,23 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(BASE_DIR, 'login.html'));
 });
 
-// Serve all frontend static assets (html, css, js, images)
-app.use(express.static(BASE_DIR));
+// Serve all frontend static assets (html, css, js, images) with cache-control headers
+app.use(express.static(BASE_DIR, {
+  etag: false,
+  maxAge: 0,
+  setHeaders: (res) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  }
+}));
 
 
-const DB_PATH = path.join(BASE_DIR, 'db.json');
+const { readDB, writeDB, DB_PATH } = require('./lib/db');
+const crmRoutes = require('./routes/crmRoutes');
 
 let webhookLogs = []; // Store webhook traffic in memory to display on frontend console
 
-let memoryDb = null; // In-memory database cache for serverless environments
-
-// Helper functions to read/write db.json
-function readDB() {
-  if (memoryDb) return memoryDb;
-  try {
-    const raw = fs.readFileSync(DB_PATH, 'utf8');
-    memoryDb = JSON.parse(raw);
-    return memoryDb;
-  } catch (err) {
-    console.error('Error reading db.json, returning empty structure', err);
-    memoryDb = { stats: { sales: 0, conversion: 0, sessions: 0, orderCount: 0 }, products: [], customers: {}, orders: [] };
-    return memoryDb;
-  }
-}
-
-function writeDB(data) {
-  memoryDb = data; // Always update in-memory cache first
-  try {
-    fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf8');
-  } catch (err) {
-    console.warn('Read-only filesystem detected (Vercel). Persistent write skipped, using memory cache.', err.message);
-  }
-}
+// Mount modular 10-module CRM API routes
+app.use('/api/crm', crmRoutes);
 
 // Log incoming API/Webhook request to display in frontend terminal
 function logWebhookTraffic(method, endpoint, payload) {

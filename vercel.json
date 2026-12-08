@@ -10,7 +10,10 @@
           "*.css",
           "app.js",
           "db.json",
-          "images/**"
+          "images/**",
+          "modules/**",
+          "lib/**",
+          "routes/**"
         ]
       }
     }
