@@ -912,7 +912,7 @@
 
       <!-- High-Converting WhatsApp Business CTA -->
       <div class="cta-wrap">
-        <a href="index.html?source=paid_campaign" class="btn-cta">
+        <a href="https://wa.me/919007378887?text=Namaskar%206%20Ballygunge%20Place!%20I%20would%20like%20to%20claim%20the%20Sunday%20Heritage%20Bengali%20Feast%20(20%25%20OFF)%20offer." class="btn-cta" id="whatsapp-cta-btn">
           <i class="fa-brands fa-whatsapp"></i>
           <span>Claim 20% Sunday Feast on WhatsApp</span>
           <i class="fa-solid fa-arrow-right arrow-icon"></i>
@@ -1040,9 +1040,16 @@
           renderTimer();
         }
 
-        const cta = document.querySelector('.btn-cta');
+        const cta = document.getElementById('whatsapp-cta-btn') || document.querySelector('.btn-cta');
         if (cta) {
-          if (p.ctaHref) cta.setAttribute('href', p.ctaHref);
+          const cleanPhone = String(p.whatsappPhone || '919007378887').replace(/[^0-9]/g, '') || '919007378887';
+          const prefill = `Namaskar 6 Ballygunge Place! I would like to claim the ${p.campaignName || 'Sunday Heritage Bengali Feast'} (${p.discountValue || '20%'} ${p.discountLabel || 'OFF'}) offer.`;
+          const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(prefill)}`;
+          // Always route to real WhatsApp unless admin explicitly set a custom external URL
+          const targetUrl = (p.ctaHref && p.ctaHref.startsWith('https://wa.me/')) ? p.ctaHref : waUrl;
+          cta.setAttribute('href', targetUrl);
+          cta.dataset.campaignName = p.campaignName || 'Sunday Heritage Feast Promo';
+          cta.dataset.prefill = prefill;
           const ctaSpan = cta.querySelector('span');
           if (ctaSpan && p.ctaText) ctaSpan.textContent = p.ctaText;
         }
@@ -1052,6 +1059,35 @@
       } catch (err) {
         console.warn('Promo hydration fallback active:', err);
       }
+    })();
+
+    // Trigger live 6BP backend WhatsApp communication & redirect to user's WhatsApp
+    (function wireWhatsAppRedirect() {
+      const cta = document.getElementById('whatsapp-cta-btn');
+      if (!cta) return;
+      cta.addEventListener('click', (e) => {
+        e.preventDefault();
+        const waUrl = cta.getAttribute('href');
+        const campaignName = cta.dataset.campaignName || 'Sunday Heritage Feast Promo';
+        const prefill = cta.dataset.prefill || `Namaskar 6 Ballygunge Place! I would like to claim the ${campaignName} (paid_campaign).`;
+
+        // Fire live 6BP backend webhook (keepalive guarantees delivery during redirect)
+        try {
+          fetch('/api/webhook/whatsapp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+              from: 'anirban',
+              type: 'text',
+              text: `${prefill} [Sunday Heritage Feast Promo]`
+            })
+          }).catch(() => {});
+        } catch (_) {}
+
+        // Redirect directly to user's WhatsApp (app on mobile / WhatsApp Web on desktop)
+        window.location.href = waUrl;
+      });
     })();
   </script>
 </body>

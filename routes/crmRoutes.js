@@ -779,7 +779,7 @@ function defaultPromoPage() {
     countdownLabel: 'Sunday Kitchen Closes In',
     countdownHours: 2,
     ctaText: 'Claim 20% Sunday Feast on WhatsApp',
-    ctaHref: 'index.html?source=paid_campaign',
+    ctaHref: 'https://wa.me/919007378887?text=Namaskar%206%20Ballygunge%20Place!%20I%20would%20like%20to%20claim%20the%20Sunday%20Heritage%20Bengali%20Feast%20(20%25%20OFF)%20offer.',
     footerNote: 'Reviving the lost recipes of undivided Bengal since 2003 — curated by Chef Sushanta Sengupta & 6 Ballygunge Place.',
     updatedAt: new Date().toISOString()
   };
