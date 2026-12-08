@@ -17,38 +17,23 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(BASE_DIR, 'login.html'));
 });
 
-// Serve all frontend static assets (html, css, js, images)
-app.use(express.static(BASE_DIR));
+// Serve all frontend static assets (html, css, js, images) with cache-control headers
+app.use(express.static(BASE_DIR, {
+  etag: false,
+  maxAge: 0,
+  setHeaders: (res) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  }
+}));
 
 
-const DB_PATH = path.join(BASE_DIR, 'db.json');
+const { readDB, writeDB, DB_PATH } = require('./lib/db');
+const crmRoutes = require('./routes/crmRoutes');
 
 let webhookLogs = []; // Store webhook traffic in memory to display on frontend console
 
-let memoryDb = null; // In-memory database cache for serverless environments
-
-// Helper functions to read/write db.json
-function readDB() {
-  if (memoryDb) return memoryDb;
-  try {
-    const raw = fs.readFileSync(DB_PATH, 'utf8');
-    memoryDb = JSON.parse(raw);
-    return memoryDb;
-  } catch (err) {
-    console.error('Error reading db.json, returning empty structure', err);
-    memoryDb = { stats: { sales: 0, conversion: 0, sessions: 0, orderCount: 0 }, products: [], customers: {}, orders: [] };
-    return memoryDb;
-  }
-}
-
-function writeDB(data) {
-  memoryDb = data; // Always update in-memory cache first
-  try {
-    fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf8');
-  } catch (err) {
-    console.warn('Read-only filesystem detected (Vercel). Persistent write skipped, using memory cache.', err.message);
-  }
-}
+// Mount modular 10-module CRM API routes
+app.use('/api/crm', crmRoutes);
 
 // Log incoming API/Webhook request to display in frontend terminal
 function logWebhookTraffic(method, endpoint, payload) {
@@ -1054,11 +1039,11 @@ app.post('/api/webhook/whatsapp', (req, res) => {
     if (text.startsWith('[Campaign Broadcast Schedule]')) {
       const template = text.split('Template: ')[1] || 'welcome';
       let templateText = '';
-      if (template === 'welcome') templateText = '👋 Welcome to 6 Ballygunge Place! Tap the button below to browse our authentic Bengali culinary catalog.';
-      else if (template === 'flash_sale') templateText = '🔥 Sunday FEAST SALE! Get 20% off all Grand Bengali Feasts for the next 2 hours only. Tap below to buy!';
+      if (template === 'welcome') templateText = '🙏 *Namaskar from 6 Ballygunge Place!*\n\nWelcome to *Bangalir Rannaghor* — where every dish carries the timeless warmth of Kolkata’s heritage tables. Tap below to explore our authentic Bengali culinary spread.';
+      else if (template === 'flash_sale') templateText = '✨ *রবিবারের মহাভোজ • Sunday Heritage Feast!*\n\nBring home *Ek Tukro Bangaliana* — enjoy 20% off our Grand Bengali Feasts (Daab Chingri, Kosha Mangsho & Bhapa Ilish) for the next 2 hours. Tap below to reserve your feast!';
       else if (template === 'payment_reminder') {
         const total = customer.cart.reduce((sum, p) => sum + p.price, 0) || 999.00;
-        templateText = `💳 Secure Payment Invoice\nTotal: *₹${total.toFixed(2)}*`;
+        templateText = `💳 *6 Ballygunge Place — Heritage Feast Invoice*\nYour curated Bengali meal is ready for confirmation.\nTotal Payable: *₹${total.toFixed(2)}*`;
       }
       
       if (template === 'flash_sale') {
@@ -1085,18 +1070,19 @@ app.post('/api/webhook/whatsapp', (req, res) => {
     if (text.startsWith('[Template Push]')) {
       const template = text.split('[Template Push] ')[1];
       let templateText = '';
-      if (template === 'welcome') templateText = '👋 Welcome to 6 Ballygunge Place! Tap the button below to browse our authentic Bengali culinary catalog.';
-      else if (template === 'flash_sale') templateText = '🔥 Sunday FEAST SALE! Get 20% off all Grand Bengali Feasts for the next 2 hours only. Tap below to buy!';
+      if (template === 'welcome') templateText = '🙏 *Namaskar from 6 Ballygunge Place!*\n\nWelcome to *Bangalir Rannaghor* — where every dish carries the timeless warmth of Kolkata’s heritage tables. Tap below to explore our authentic Bengali culinary spread.';
+      else if (template === 'flash_sale') templateText = '✨ *রবিবারের মহাভোজ • Sunday Heritage Feast!*\n\nBring home *Ek Tukro Bangaliana* — enjoy 20% off our Grand Bengali Feasts (Daab Chingri, Kosha Mangsho & Bhapa Ilish) for the next 2 hours. Tap below to reserve your feast!';
       else if (template === 'payment_reminder') {
         const total = customer.cart.reduce((sum, p) => sum + p.price, 0) || 999.00;
-        templateText = `💳 Secure Payment Invoice\nTotal: *₹${total.toFixed(2)}*`;
+        templateText = `💳 *6 Ballygunge Place — Heritage Feast Invoice*\nYour curated Bengali meal is ready for confirmation.\nTotal Payable: *₹${total.toFixed(2)}*`;
       }
       else if (template === 'share_tracker') {
         const trackingId = '6BP-TRK-' + (from === 'anirban' ? '860115' : Math.floor(100000 + Math.random() * 900000));
-        templateText = `🚚 *6 Ballygunge Place - Order Tracker*\n\nHere is your live tracking link:\n🔗 http://localhost:8080/success.html?customerId=${from}&trackingId=${trackingId}\n\nTracking ID: *${trackingId}*\nStatus: *Preparing your meal with royal spices*\nEst. Delivery: *35 minutes*`;
+        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        templateText = `🍲 *6 Ballygunge Place — Live Heritage Order Journey*\n\nGood things take time, especially when tradition meets flavour! Track your feast live here:\n🔗 ${baseUrl}/success.html?customerId=${from}&trackingId=${trackingId}\n\nTracking ID: *${trackingId}*\nCurrent Stage: *Preparing with heritage spices at our Ballygunge Kitchen*\nEst. Arrival: *35 minutes*`;
       }
       else if (template === 'kitchen_delay') {
-        templateText = '🙏 *Kitchen Delay Notice & Complimentary Treat*\n\nDear Guest, our master chefs are preparing your authentic slow-cooked meal with perfection. To thank you for your patience, we have added a complimentary portion of *Baked Rosogolla* to your order on the house! 🍮';
+        templateText = '🙏 *A Warm Note from Our Ballygunge Kitchen*\n\nNamaskar! Authentic slow-cooked Bengali flavours deserve unhurried care, and our master chefs are perfecting your dishes right now. As a token of our *Atithyeota*, we have added a complimentary *Baked Rosogolla* to your feast on the house! 🍮';
       }
       
       customer.chatHistory.push({
@@ -1158,7 +1144,7 @@ app.post('/api/webhook/whatsapp', (req, res) => {
         const curCust = currentDb.customers[from];
         curCust.chatHistory.push({
           sender: 'bot',
-          text: `👋 Thank you for claiming our Sunday Heritage Feast Promo! Please choose one of our exclusive feast packages below to continue:`,
+          text: `🙏 *Namaskar!* Welcome to *6 Ballygunge Place’s Sunday Heritage Feast (রবিবারের মহাভোজ)*.\n\nEvery Bengali Sunday has a story, and authentic food is at its heart. Choose your exclusive heritage spread below to claim your 20% privilege:`,
           time: getFormattedTime(),
           isTemplate: true,
           templateType: 'campaign_packages'
@@ -1421,7 +1407,7 @@ app.post('/api/webhook/whatsapp', (req, res) => {
       
       curCust.chatHistory.push({
         sender: 'bot',
-        text: `🤖 Order received for *${summary}*! Your checkout invoice is ready. Click below to proceed:`,
+        text: `🙏 *Your Bengali food journey begins!*\n\nWe have received your selection for *${summary}*. Your secure 6 Ballygunge Place invoice is ready below:`,
         time: getFormattedTime()
       });
       
@@ -1470,7 +1456,7 @@ app.post('/api/webhook/whatsapp', (req, res) => {
     const trackingId = '6BP-TRK-' + Math.floor(100000 + Math.random() * 900000);
     customer.chatHistory.push({
       sender: 'bot',
-      text: `✅ *Payment Successful!*\n\nThank you, *${customer.name}*. Your order *${orderId}* for *${itemsSummary}* has been confirmed.\n\n🚚 *Delivery Tracking*:\nTracking ID: *${trackingId}*\nStatus: *Preparing your meal*\nEst. Delivery: *35 minutes*\n\nOur delivery executive will arrive with your hot meal shortly.`,
+      text: `✨ *A Taste of Bengal Is On Its Way!*\n\nNamaskar *${customer.name}*, your order *${orderId}* for *${itemsSummary}* is confirmed. Thank you for bringing the flavours of *6 Ballygunge Place* to your table.\n\n🍲 *Live Heritage Order Journey*:\n• Tracking ID: *${trackingId}*\n• Stage: *Confirmed → Preparing at Ballygunge Kitchen*\n• Est. Arrival: *35 minutes*\n\nWe will keep you updated at every step. *Shubho Bhojon!*`,
       time
     });
     
@@ -1481,11 +1467,21 @@ app.post('/api/webhook/whatsapp', (req, res) => {
     
     db.orders.unshift({
       id: orderId,
+      customerId: from,
       customer: customer.name,
+      outletId: customer.outletId || 'outlet_ballygunge',
+      channel: 'whatsapp',
+      orderType: 'delivery',
+      paymentMethod: 'online',
       products: itemsSummary,
       status: 'paid',
+      orderStatus: 'placed',
+      paymentStatus: 'paid',
+      deliveryStatus: 'unassigned',
+      totalAmount: total,
       total: `₹${total.toFixed(2)}`,
-      source: 'chatbot'
+      source: 'whatsapp',
+      timeline: [{ time, event: 'Order placed & paid via WhatsApp Secure Checkout' }]
     });
     
     writeDB(db);
@@ -1506,13 +1502,15 @@ function getFormattedTime() {
   return hours + ':' + minutes + ' ' + ampm;
 }
 
-// Start Server listener (local dev only)
-app.listen(PORT, () => {
-  console.log(`6 Ballygunge Place Backend Running on http://localhost:${PORT}`);
-  console.log(`Database seeded at ${DB_PATH}`);
-  // Add a boot log in the webhook logs
-  logWebhookTraffic('SYSTEM', 'BOOT_INITIALIZE', { system: '6 Ballygunge Place CRM', state: 'READY', WABA_NUMBER: '+919007378887' });
-});
+// Start Server listener (local dev only — Vercel uses exported app)
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`6 Ballygunge Place Backend Running on http://localhost:${PORT}`);
+    console.log(`Database seeded at ${DB_PATH}`);
+    // Add a boot log in the webhook logs
+    logWebhookTraffic('SYSTEM', 'BOOT_INITIALIZE', { system: '6 Ballygunge Place CRM', state: 'READY', WABA_NUMBER: '+919007378887' });
+  });
+}
 
 // Export for Vercel serverless deployment
 module.exports = app;

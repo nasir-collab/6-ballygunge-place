@@ -3,369 +3,444 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment Successful - 6BP Secure Checkout</title>
-  <!-- Google Fonts -->
+  <title>শুভ ভোজন | Order Confirmed — 6 Ballygunge Place</title>
+  <link rel="icon" type="image/png" href="https://ik.imagekit.io/x0v0dcp2t/images/facv-icon.png">
+
+  <!-- Official 6 Ballygunge Place Heritage Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alice&family=Great+Vibes&family=Halant:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     :root {
-      --primary-color: #25D366;
-      --primary-hover: #1fba58;
-      --bg-main: #0B0E11;
-      --bg-card: #17202B;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --text-main: #F1F5F9;
-      --text-muted: #94A3B8;
-      --accent-color: #10B981;
-      --font-family-title: 'Outfit', sans-serif;
-      --font-family-body: 'Inter', sans-serif;
+      --crimson: #AD0502;
+      --crimson-dark: #870402;
+      --maroon: #4A0B0A;
+      --terracotta: #C74A34;
+      --ivory: #FEFDF9;
+      --blush: #FFF8F6;
+      --blush-warm: #FFF3EE;
+      --parchment: #F6EFE4;
+      --brass: #B5852A;
+      --brass-light: #D8B05C;
+      --ink: #212121;
+      --ink-soft: #4A403A;
+      --ink-muted: #76685F;
+      --whatsapp: #188642;
+      --whatsapp-hover: #126E35;
+      --border-brass: rgba(181, 133, 42, 0.30);
+      --font-display: 'Alice', 'Halant', Georgia, serif;
+      --font-heritage: 'Halant', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-bengali: 'Noto Serif Bengali', serif;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: var(--font-family-body);
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(199, 74, 52, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(181, 133, 42, 0.14) 0%, transparent 46%),
+        linear-gradient(155deg, #FAF5EC 0%, #F1E5D4 55%, #E9D9C3 100%);
+      color: var(--ink);
+      font-family: var(--font-ui);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      position: relative;
-      overflow-x: hidden;
+      padding: 24px 16px;
     }
 
-    /* Background glow */
-    .glow-bg {
-      position: absolute;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(circle, rgba(37, 211, 102, 0.05) 0%, rgba(0,0,0,0) 75%);
-      pointer-events: none;
-      z-index: 1;
+    .success-shell {
+      width: 100%;
+      max-width: 600px;
+      background-color: var(--ivory);
+      border-radius: 22px;
+      box-shadow: 0 28px 66px rgba(62, 24, 14, 0.16), 0 4px 16px rgba(62, 24, 14, 0.06);
+      overflow: hidden;
+      border: 1px solid var(--border-brass);
+    }
+
+    .lal-paar-top {
+      background: linear-gradient(90deg, var(--maroon) 0%, var(--crimson) 50%, var(--maroon) 100%);
+      color: #FDF5E6;
+      text-align: center;
+      padding: 10px 18px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--brass-light);
     }
 
     .success-container {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      width: 100%;
-      max-width: 520px;
-      padding: 48px 40px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      z-index: 10;
+      margin: 12px;
+      padding: 30px 30px 26px;
+      border: 1px solid var(--border-brass);
+      border-radius: 14px;
+      background: radial-gradient(ellipse at top, rgba(255, 244, 241, 0.9) 0%, var(--ivory) 60%);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      position: relative;
     }
 
-    /* Print styling */
     @media print {
-      body {
-        background: white;
-        color: black;
-      }
-      .glow-bg, .btn-group, .payment-security-note {
-        display: none !important;
-      }
-      .success-container {
-        border: none;
-        box-shadow: none;
-        background: white;
-        color: black;
-        padding: 0;
-        max-width: 100%;
-      }
-      .success-icon-wrapper {
-        display: none !important;
-      }
-      .receipt-card {
-        border: 1px solid #ccc !important;
-        background: transparent !important;
-        color: black !important;
-      }
-      .receipt-row span {
-        color: #555 !important;
-      }
-      .receipt-row strong {
-        color: black !important;
-      }
+      body { background: white; padding: 0; }
+      .lal-paar-top, .btn-group, .payment-security-note { display: none !important; }
+      .success-shell { box-shadow: none; border: none; max-width: 100%; }
+      .success-container { border: none; margin: 0; padding: 0; }
     }
 
-    .success-icon-wrapper {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background-color: rgba(37, 211, 102, 0.1);
-      border: 2px solid var(--primary-color);
-      display: flex;
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+
+    .success-badge {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 24px;
-      color: var(--primary-color);
-      font-size: 36px;
-      animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      gap: 8px;
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #BBF7D0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
-    @keyframes scaleUp {
-      from { transform: scale(0.6); }
-      to { transform: scale(1); }
+    .bn-greeting {
+      font-family: var(--font-bengali);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--crimson);
+      margin-bottom: 4px;
     }
 
     .success-title {
-      font-family: var(--font-family-title);
+      font-family: var(--font-display);
       font-size: 30px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--text-main);
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 8px;
     }
 
     .success-desc {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      margin-bottom: 32px;
-      max-width: 400px;
+      font-family: var(--font-heritage);
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin-bottom: 24px;
+      max-width: 460px;
     }
 
-    /* Receipt Details Card */
     .receipt-card {
       width: 100%;
-      background-color: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 32px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-brass);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
       text-align: left;
+      box-shadow: 0 4px 14px rgba(62, 24, 14, 0.04);
+    }
+
+    .tracking-card {
+      background: linear-gradient(180deg, #FFFBF7 0%, #FFFFFF 100%);
+      border-color: rgba(173, 5, 2, 0.22);
     }
 
     .receipt-header {
-      font-family: var(--font-family-title);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-color);
+      color: var(--terracotta);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-brass);
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 6-Stage Heritage Order Progress Timeline */
+    .tracking-timeline {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      position: relative;
+      margin: 18px 0 12px;
+      gap: 4px;
+    }
+
+    .timeline-bar {
+      position: absolute;
+      top: 14px;
+      left: 8%;
+      right: 8%;
+      height: 3px;
+      background-color: #EADEC9;
+      z-index: 1;
+      border-radius: 3px;
+    }
+
+    .timeline-bar-progress {
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson), var(--brass));
+      border-radius: 3px;
+    }
+
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .step-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      background: #F6EFE4;
+      border: 1.5px solid #D9C8AE;
+      color: var(--ink-muted);
+    }
+
+    .timeline-step.done .step-icon {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #FFFDF8;
+    }
+
+    .timeline-step.active .step-icon {
+      background: var(--brass);
+      border-color: var(--crimson);
+      color: #FFFDF8;
+      box-shadow: 0 0 0 4px rgba(181, 133, 42, 0.22);
+      animation: pulseRing 1.6s infinite alternate;
+    }
+
+    @keyframes pulseRing {
+      from { box-shadow: 0 0 0 3px rgba(181, 133, 42, 0.22); }
+      to { box-shadow: 0 0 0 7px rgba(173, 5, 2, 0.16); }
+    }
+
+    .timeline-step span {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .timeline-step.done span { color: var(--ink); }
+    .timeline-step.active span { color: var(--crimson); font-weight: 700; }
+
+    .eta-note {
+      font-size: 12px;
+      color: var(--ink-soft);
+      text-align: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(181, 133, 42, 0.16);
     }
 
     .receipt-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 12px;
-      font-size: 14px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
     }
 
     .receipt-row:last-child {
       margin-bottom: 0;
       padding-top: 12px;
-      border-top: 1px dashed var(--border-color);
+      border-top: 1px dashed var(--border-brass);
     }
 
-    .receipt-row span {
-      color: var(--text-muted);
-    }
+    .receipt-row span { color: var(--ink-muted); }
+    .receipt-row strong { color: var(--ink); font-weight: 600; }
+    .receipt-row.amount-paid strong { color: var(--crimson); font-size: 18px; font-weight: 700; }
 
-    .receipt-row strong {
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .receipt-row.amount-paid strong {
-      color: var(--primary-color);
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    /* Buttons */
     .btn-group {
       display: flex;
-      gap: 16px;
+      gap: 12px;
       width: 100%;
-      margin-bottom: 24px;
+      margin-top: 4px;
+      margin-bottom: 18px;
     }
 
     .btn {
       flex: 1;
-      padding: 14px 20px;
-      border-radius: 12px;
-      font-family: var(--font-family-body);
-      font-size: 14px;
-      font-weight: 600;
+      padding: 13px 18px;
+      border-radius: 11px;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: all 0.3s ease;
+      transition: all 0.22s ease;
     }
 
     .btn-primary {
-      background-color: var(--primary-color);
-      color: #0c2312;
+      background: linear-gradient(135deg, #1E964B 0%, var(--whatsapp) 100%);
+      color: #FFFFFF;
       border: none;
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.2);
+      box-shadow: 0 8px 20px rgba(24, 134, 66, 0.25);
     }
 
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.3);
-    }
+    .btn-primary:hover { background: var(--whatsapp-hover); transform: translateY(-1px); }
 
     .btn-secondary {
-      background-color: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
+      background: #FFFFFF;
+      border: 1px solid var(--border-brass);
+      color: var(--ink-soft);
     }
 
-    .btn-secondary:hover {
-      background-color: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.15);
-    }
+    .btn-secondary:hover { background: var(--blush-warm); border-color: var(--crimson); color: var(--crimson); }
 
     .payment-security-note {
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 11.5px;
+      color: var(--ink-muted);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
     }
 
-    .payment-security-note i {
-      color: var(--primary-color);
-    }
-    @keyframes pulseGlow {
-      from { box-shadow: 0 0 5px rgba(212, 175, 55, 0.3); }
-      to { box-shadow: 0 0 15px rgba(212, 175, 55, 0.7); }
+    .payment-security-note i { color: var(--whatsapp); }
+
+    @media (max-width: 540px) {
+      .tracking-timeline { grid-template-columns: repeat(3, 1fr); row-gap: 14px; }
+      .timeline-bar { display: none; }
+      .btn-group { flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <div class="glow-bg"></div>
-
-  <div class="success-container">
-    <div class="success-icon-wrapper">
-      <i class="fa-solid fa-check"></i>
-    </div>
-    
-    <h1 class="success-title">Payment Receipt</h1>
-    <p class="success-desc">
-      Your payment was secure and processed successfully. Your order is confirmed and our delivery executive will arrive with your hot meal shortly!
-    </p>
-
-    <!-- Order Tracking Timeline Card -->
-    <div class="receipt-card tracking-card" style="margin-bottom: 24px; border-color: rgba(212, 175, 55, 0.2); background-color: rgba(212, 175, 55, 0.02); width: 100%;">
-      <div class="receipt-header" style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 10px; margin-bottom: 14px; text-transform: uppercase; font-size: 11px;">
-        <span>🚚 Live Order Tracking</span>
-        <span style="color: var(--primary-color); font-weight: 700;" id="receipt-tracking-id">6BP-TRK-XXXXXX</span>
-      </div>
-      
-      <div class="tracking-timeline" style="display: flex; justify-content: space-between; position: relative; margin: 24px 0 10px 0; padding: 0 10px;">
-        <div class="timeline-bar" style="position: absolute; top: 12px; left: 30px; right: 30px; height: 4px; background-color: rgba(255,255,255,0.08); z-index: 1;">
-          <div class="timeline-bar-progress" style="width: 33%; height: 100%; background-color: var(--primary-color); transition: width 1s ease;"></div>
-        </div>
-        
-        <div class="timeline-step" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; z-index: 2; width: 60px;">
-          <div class="step-icon" style="width: 26px; height: 26px; border-radius: 50%; background-color: var(--primary-color); color: #111; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);">
-            <i class="fa-solid fa-check"></i>
-          </div>
-          <span style="font-size: 10px; font-weight: 600; color: #FFF;">Placed</span>
-        </div>
-        
-        <div class="timeline-step" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; z-index: 2; width: 60px;">
-          <div class="step-icon step-pulse" style="width: 26px; height: 26px; border-radius: 50%; background-color: var(--primary-color); color: #111; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; box-shadow: 0 0 10px rgba(212, 175, 55, 0.4); animation: pulseGlow 1.5s infinite alternate;">
-            <i class="fa-solid fa-fire-burner"></i>
-          </div>
-          <span style="font-size: 10px; font-weight: 600; color: var(--primary-color);">Preparing</span>
-        </div>
-        
-        <div class="timeline-step" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; z-index: 2; width: 60px;">
-          <div class="step-icon" style="width: 26px; height: 26px; border-radius: 50%; background-color: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 10px;">
-            <i class="fa-solid fa-motorcycle"></i>
-          </div>
-          <span style="font-size: 10px; font-weight: 500; color: var(--text-muted);">Transit</span>
-        </div>
-        
-        <div class="timeline-step" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; z-index: 2; width: 60px;">
-          <div class="step-icon" style="width: 26px; height: 26px; border-radius: 50%; background-color: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 10px;">
-            <i class="fa-solid fa-house-chimney-user"></i>
-          </div>
-          <span style="font-size: 10px; font-weight: 500; color: var(--text-muted);">Arrived</span>
-        </div>
-      </div>
-      
-      <div style="font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 16px;">
-        Estimated delivery: <strong style="color: #FFF;">35 minutes</strong> • Freshly prepared at our Ballygunge Kitchen
-      </div>
+  <div class="success-shell">
+    <div class="lal-paar-top">
+      Est. 2003 &nbsp;✦&nbsp; 6 Ballygunge Place &nbsp;✦&nbsp; Authentic Bengali Hospitality
     </div>
 
-    <!-- Receipt Details Card -->
-    <div class="receipt-card">
-      <div class="receipt-header">
-        <span>Transaction Info</span>
-        <div style="display: flex; align-items: center; gap: 6px;">
-          <i class="fa-solid fa-utensils" style="color: #DAA520; font-size: 12px;"></i>
+    <div class="success-container">
+      <img src="https://ik.imagekit.io/x0v0dcp2t/images/logo-1.png" alt="6 Ballygunge Place" class="brand-logo" onerror="this.style.display='none';">
+
+      <div class="success-badge">
+        <i class="fa-solid fa-circle-check"></i> Order Confirmed &amp; Paid
+      </div>
+
+      <div class="bn-greeting">শুভ ভোজন! • Shubho Bhojon!</div>
+      <h1 class="success-title">A Taste of Bengal Is On Its Way</h1>
+      <p class="success-desc">
+        Namaskar! Your payment has been securely received. Our master chefs at 6 Ballygunge Place are now preparing your feast with the warmth and care every memorable Bengali meal deserves.
+      </p>
+
+      <!-- 6-Stage Heritage Order Tracking Timeline Card -->
+      <div class="receipt-card tracking-card">
+        <div class="receipt-header">
+          <span><i class="fa-solid fa-route"></i> Live Heritage Order Journey</span>
+          <span style="color: var(--crimson); font-weight: 700;" id="receipt-tracking-id">6BP-TRK-XXXXXX</span>
+        </div>
+
+        <div class="tracking-timeline">
+          <div class="timeline-bar"><div class="timeline-bar-progress"></div></div>
+
+          <div class="timeline-step done">
+            <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+            <span>Received</span>
+          </div>
+          <div class="timeline-step done">
+            <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+            <span>Confirmed</span>
+          </div>
+          <div class="timeline-step active">
+            <div class="step-icon"><i class="fa-solid fa-utensils"></i></div>
+            <span>Preparing</span>
+          </div>
+          <div class="timeline-step">
+            <div class="step-icon"><i class="fa-solid fa-award"></i></div>
+            <span>Quality Check</span>
+          </div>
+          <div class="timeline-step">
+            <div class="step-icon"><i class="fa-solid fa-motorcycle"></i></div>
+            <span>Dispatched</span>
+          </div>
+          <div class="timeline-step">
+            <div class="step-icon"><i class="fa-solid fa-house"></i></div>
+            <span>Delivered</span>
+          </div>
+        </div>
+
+        <div class="eta-note">
+          Estimated arrival: <strong style="color: var(--crimson);">35 minutes</strong> • Freshly cooked at our Ballygunge Kitchen
+        </div>
+      </div>
+
+      <!-- Receipt Details Card -->
+      <div class="receipt-card">
+        <div class="receipt-header">
+          <span>Transaction Receipt</span>
           <span>6 Ballygunge Place Dining Pay</span>
         </div>
-      </div>
-      
-      <div class="receipt-row">
-        <span>Customer Name</span>
-        <strong id="receipt-name">Loading...</strong>
-      </div>
-      <div class="receipt-row">
-        <span>Transaction ID</span>
-        <strong id="receipt-txn-id">Loading...</strong>
-      </div>
-      <div class="receipt-row">
-        <span>Date & Time</span>
-        <strong id="receipt-date">Loading...</strong>
-      </div>
-      <div class="receipt-row">
-        <span>Payment Method</span>
-        <strong id="receipt-card">Loading...</strong>
-      </div>
-      <div class="receipt-row amount-paid">
-        <span>Total Paid</span>
-        <strong id="receipt-amount">₹0.00</strong>
-      </div>
-    </div>
 
-    <!-- Buttons -->
-    <div class="btn-group">
-      <button class="btn btn-secondary" onclick="window.print()">
-        <i class="fa-solid fa-print"></i> Print Receipt
-      </button>
-      <button class="btn btn-primary" id="btn-close">
-        <i class="fa-brands fa-whatsapp"></i> Return to Chat
-      </button>
-    </div>
+        <div class="receipt-row">
+          <span>Guest Name</span>
+          <strong id="receipt-name">Loading...</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Transaction ID</span>
+          <strong id="receipt-txn-id">Loading...</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Date &amp; Time</span>
+          <strong id="receipt-date">Loading...</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Payment Method</span>
+          <strong id="receipt-card">Loading...</strong>
+        </div>
+        <div class="receipt-row amount-paid">
+          <span>Total Paid</span>
+          <strong id="receipt-amount">₹0.00</strong>
+        </div>
+      </div>
 
-    <div class="payment-security-note">
-      <i class="fa-solid fa-circle-check"></i> Verified by 6 Ballygunge Place Security Gateway
+      <!-- Action Buttons -->
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="window.print()">
+          <i class="fa-solid fa-print"></i> Print Receipt
+        </button>
+        <button class="btn btn-primary" id="btn-close">
+          <i class="fa-brands fa-whatsapp"></i> Return to WhatsApp
+        </button>
+      </div>
+
+      <div class="payment-security-note">
+        <i class="fa-solid fa-shield-halved"></i> Verified by 6 Ballygunge Place Hospitality Gateway • Step-by-step updates active on WhatsApp
+      </div>
     </div>
   </div>
 
   <script>
-    // Extract query parameters
     const params = new URLSearchParams(window.location.search);
     const customerId = params.get('customerId') || 'anirban';
     const txnId = params.get('txnId') || 'TXN-' + Math.floor(100000 + Math.random() * 900000);
@@ -373,47 +448,43 @@
     const cardDigits = params.get('card') || '4242';
     const trackingId = params.get('trackingId') || '6BP-TRK-' + Math.floor(100000 + Math.random() * 900000);
 
-    // Populate transaction details
     document.getElementById('receipt-txn-id').textContent = txnId;
     document.getElementById('receipt-tracking-id').textContent = trackingId;
     document.getElementById('receipt-amount').textContent = `₹${amount.toFixed(2)}`;
-    
+
     if (cardDigits.startsWith('UPI') || cardDigits.startsWith('Net Banking')) {
       document.getElementById('receipt-card').textContent = cardDigits;
     } else {
       document.getElementById('receipt-card').textContent = `Credit Card (•••• •••• •••• ${cardDigits})`;
     }
 
-    // Get current formatted local date and time
     const now = new Date();
-    const formattedDate = now.toLocaleDateString('en-US', { 
-      year: 'numeric', 
-      month: 'long', 
-      day: 'numeric' 
-    }) + ' at ' + now.toLocaleTimeString('en-US', { 
-      hour: '2-digit', 
-      minute: '2-digit' 
+    const formattedDate = now.toLocaleDateString('en-IN', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }) + ' at ' + now.toLocaleTimeString('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit'
     });
     document.getElementById('receipt-date').textContent = formattedDate;
 
-    // Fetch customer details to resolve name
     async function loadCustomerName() {
       try {
         const res = await fetch(`/api/customers/${customerId}`);
-        if(res.ok) {
+        if (res.ok) {
           const customer = await res.json();
           document.getElementById('receipt-name').textContent = customer.name;
         } else {
-          document.getElementById('receipt-name').textContent = 'Valued Customer';
+          document.getElementById('receipt-name').textContent = 'Valued Guest';
         }
       } catch (err) {
-        document.getElementById('receipt-name').textContent = 'Valued Customer';
+        document.getElementById('receipt-name').textContent = 'Valued Guest';
       }
     }
 
     loadCustomerName();
 
-    // Close button returns to chat (closes browser window/tab)
     document.getElementById('btn-close').addEventListener('click', () => {
       window.close();
     });

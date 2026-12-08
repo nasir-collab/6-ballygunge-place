@@ -163,9 +163,9 @@ const elements = {
   campaignsContainer: document.getElementById('campaigns-container'),
   btnOpenCampaignModal: document.getElementById('btn-schedule-campaign'),
   btnQuickBroadcast: document.getElementById('btn-quick-broadcast'),
-  campaignModal: document.getElementById('campaign-modal'),
-  btnCloseCampaignModal: document.getElementById('btn-close-campaign-modal'),
-  campaignForm: document.getElementById('campaign-form'),
+  campaignModal: document.getElementById('ai-campaign-modal') || document.getElementById('campaign-modal'),
+  btnCloseCampaignModal: document.getElementById('btn-close-ai-campaign-modal') || document.getElementById('btn-close-campaign-modal'),
+  campaignForm: document.getElementById('ai-campaign-form') || document.getElementById('campaign-form'),
 
   // Webhook Logs Console
   terminalLogsBody: document.getElementById('terminal-logs-body'),
@@ -183,6 +183,49 @@ const elements = {
   aiBriefingTime: document.getElementById('ai-briefing-time'),
   btnRefreshAiBriefing: document.getElementById('btn-refresh-ai-briefing'),
   btnAiTriggerAction: document.getElementById('btn-ai-trigger-action'),
+  boxInsightPulse: document.getElementById('box-insight-pulse'),
+  boxInsightTop: document.getElementById('box-insight-top'),
+
+  // Interactive Dashboard Chart & Funnel Elements
+  chartTooltip: document.getElementById('chart-tooltip'),
+  chartNodes: document.querySelectorAll('.chart-node'),
+  dayLabels: document.querySelectorAll('.day-label'),
+  funnelStages: document.querySelectorAll('.clickable-stage'),
+  recentOrdersRows: document.querySelectorAll('#recent-orders-tbody tr'),
+  viewAllOrdersLink: document.querySelector('.view-all-link'),
+  statCardSales: document.getElementById('stat-card-sales'),
+  statCardConversion: document.getElementById('stat-card-conversion'),
+  statCardSessions: document.getElementById('stat-card-sessions'),
+  statCardResponse: document.getElementById('stat-card-response'),
+
+  // Dashboard Modals
+  dinnerOfferModal: document.getElementById('dinner-offer-modal'),
+  btnCloseDinnerModal: document.getElementById('btn-close-dinner-modal'),
+  btnConfirmBroadcastDinner: document.getElementById('btn-confirm-broadcast-dinner'),
+
+  revenuePulseModal: document.getElementById('revenue-pulse-modal'),
+  btnClosePulseModal: document.getElementById('btn-close-pulse-modal'),
+  btnInspectPulse: document.getElementById('btn-inspect-pulse'),
+
+  topOutletModal: document.getElementById('top-outlet-modal'),
+  btnCloseTopOutletModal: document.getElementById('btn-close-top-outlet-modal'),
+  btnInspectTopOutlet: document.getElementById('btn-inspect-top-outlet'),
+
+  salesDayModal: document.getElementById('sales-day-modal'),
+  btnCloseSalesDayModal: document.getElementById('btn-close-sales-day-modal'),
+  salesDayTitle: document.getElementById('sales-day-title'),
+  salesDayRev: document.getElementById('sales-day-rev'),
+  salesDayOrders: document.getElementById('sales-day-orders'),
+  salesDayTopDishes: document.getElementById('sales-day-top-dishes'),
+  salesDayPeak: document.getElementById('sales-day-peak'),
+  salesDayMix: document.getElementById('sales-day-mix'),
+
+  funnelStageModal: document.getElementById('funnel-stage-modal'),
+  btnCloseFunnelModal: document.getElementById('btn-close-funnel-modal'),
+  funnelStageTitle: document.getElementById('funnel-stage-title'),
+  funnelStageConversion: document.getElementById('funnel-stage-conversion'),
+  funnelStageGuests: document.getElementById('funnel-stage-guests'),
+  btnFunnelNudge: document.getElementById('btn-funnel-nudge'),
 
   // AI Copilot in Merchant Chat
   aiCustomerSentiment: document.getElementById('ai-customer-sentiment'),
@@ -259,8 +302,18 @@ const elements = {
   btnCloseEodModal: document.getElementById('btn-close-eod-modal'),
   eodPhonePreviewText: document.getElementById('eod-phone-preview-text'),
   eodRecipientPhone: document.getElementById('eod-recipient-phone'),
-  btnConfirmEodBroadcast: document.getElementById('btn-confirm-eod-broadcast')
 };
+
+// Time format helper (hh:mm AM/PM)
+function getFormattedTime() {
+  const d = new Date();
+  let hours = d.getHours();
+  const minutes = d.getMinutes().toString().padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12;
+  hours = hours ? hours : 12;
+  return `${hours}:${minutes} ${ampm}`;
+}
 
 // 3. API Communication Layer with Offline Fail-safes
 const API = {
@@ -1850,45 +1903,61 @@ if (elements.btnSyncMetaCatalog) {
 }
 
 // Broadcast schedule simulation
-elements.btnOpenCampaignModal.addEventListener('click', () => elements.campaignModal.classList.add('show'));
-elements.btnQuickBroadcast.addEventListener('click', () => elements.campaignModal.classList.add('show'));
-elements.btnCloseCampaignModal.addEventListener('click', () => elements.campaignModal.classList.remove('show'));
+if (elements.btnOpenCampaignModal && elements.campaignModal) {
+  elements.btnOpenCampaignModal.addEventListener('click', () => elements.campaignModal.classList.add('show'));
+}
+if (elements.btnQuickBroadcast && elements.campaignModal) {
+  elements.btnQuickBroadcast.addEventListener('click', () => elements.campaignModal.classList.add('show'));
+}
+if (elements.btnCloseCampaignModal && elements.campaignModal) {
+  elements.btnCloseCampaignModal.addEventListener('click', () => elements.campaignModal.classList.remove('show'));
+}
 
-elements.campaignForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const title = document.getElementById('camp-name').value.trim();
-  const template = document.getElementById('camp-template').value;
-  
-  elements.campaignModal.classList.remove('show');
-  
-  // Submit mock event to webhook stream
-  await API.sendWebhook(state.activeCustomer, 'text', `[Campaign Broadcast Schedule] Title: "${title}", Template: ${template}`);
-  
-  const row = document.createElement('div');
-  row.className = 'campaign-row';
-  row.innerHTML = `
-    <div class="campaign-info">
-      <h4>🔥 ${title} (Approved Template)</h4>
-      <p>Sent to: <strong>All active subscribers (412 users)</strong> • Just now</p>
-    </div>
-    <div class="campaign-performance">
-      <div class="perf-metric"><span class="num">Sending...</span><span class="lbl">Sent</span></div>
-      <div class="perf-metric"><span class="num text-green">-</span><span class="lbl">Read</span></div>
-      <div class="perf-metric"><span class="num text-blue">-</span><span class="lbl">Replied</span></div>
-    </div>
-    <div class="campaign-status-col"><span class="status-badge pending">Sending</span></div>
-  `;
-  elements.campaignsContainer.prepend(row);
-  elements.campaignForm.reset();
-  
-  setTimeout(() => {
-    row.querySelector('.num').textContent = '412';
-    row.querySelector('.text-green').textContent = '96%';
-    row.querySelector('.text-blue').textContent = '42%';
-    row.querySelector('.campaign-status-col').innerHTML = `<span class="status-badge paid">Completed</span>`;
-    refreshInbox();
-  }, 2000);
-});
+if (elements.campaignForm) {
+  elements.campaignForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const titleInput = document.getElementById('camp-name') || document.getElementById('ai-camp-occasion');
+    const templateInput = document.getElementById('camp-template') || document.getElementById('ai-camp-discount');
+    const title = titleInput ? titleInput.value.trim() : 'Poila Boishakh Special';
+    const template = templateInput ? templateInput.value : '20% OFF';
+    
+    if (elements.campaignModal) elements.campaignModal.classList.remove('show');
+    
+    // Submit mock event to webhook stream
+    await API.sendWebhook(state.activeCustomer, 'text', `[Campaign Broadcast Schedule] Title: "${title}", Template: ${template}`);
+    
+    if (elements.campaignsContainer) {
+      const row = document.createElement('div');
+      row.className = 'campaign-row';
+      row.innerHTML = `
+        <div class="campaign-info">
+          <h4>🔥 ${title} (Approved Template)</h4>
+          <p>Sent to: <strong>All active subscribers (412 users)</strong> • Just now</p>
+        </div>
+        <div class="campaign-performance">
+          <div class="perf-metric"><span class="num">Sending...</span><span class="lbl">Sent</span></div>
+          <div class="perf-metric"><span class="num text-green">-</span><span class="lbl">Read</span></div>
+          <div class="perf-metric"><span class="num text-blue">-</span><span class="lbl">Replied</span></div>
+        </div>
+        <div class="campaign-status-col"><span class="status-badge pending">Sending</span></div>
+      `;
+      elements.campaignsContainer.prepend(row);
+      
+      setTimeout(() => {
+        const numEl = row.querySelector('.num');
+        if (numEl) numEl.textContent = '412';
+        const greenEl = row.querySelector('.text-green');
+        if (greenEl) greenEl.textContent = '96%';
+        const blueEl = row.querySelector('.text-blue');
+        if (blueEl) blueEl.textContent = '42%';
+        const statusEl = row.querySelector('.campaign-status-col');
+        if (statusEl) statusEl.innerHTML = `<span class="status-badge paid">Completed</span>`;
+        refreshInbox();
+      }, 2000);
+    }
+    elements.campaignForm.reset();
+  });
+}
 
 // =========================================================================
 // TERMINAL VISUALIZER POLLING (REAL-TIME CONSOLE TRAFFIC)
@@ -2674,6 +2743,87 @@ window.addEventListener('click', (e) => {
   if (elements.sendProductModal?.contains(e.target) && e.target === elements.sendProductModal) elements.sendProductModal.classList.remove('show');
 });
 
+// Global Handlers for Dashboard Executive Intelligence Modals
+window.openRevenuePulseModal = function() {
+  const modal = document.getElementById('revenue-pulse-modal');
+  if (modal) {
+    modal.classList.add('show', 'active');
+    modal.style.setProperty('display', 'flex', 'important');
+    modal.style.setProperty('z-index', '99999', 'important');
+  }
+};
+
+window.closeRevenuePulseModal = function() {
+  const modal = document.getElementById('revenue-pulse-modal');
+  if (modal) {
+    modal.classList.remove('show', 'active');
+    modal.style.setProperty('display', 'none', 'important');
+  }
+};
+
+window.openTopOutletModal = function() {
+  const modal = document.getElementById('top-outlet-modal');
+  if (modal) {
+    modal.classList.add('show', 'active');
+    modal.style.setProperty('display', 'flex', 'important');
+    modal.style.setProperty('z-index', '99999', 'important');
+  }
+};
+
+window.closeTopOutletModal = function() {
+  const modal = document.getElementById('top-outlet-modal');
+  if (modal) {
+    modal.classList.remove('show', 'active');
+    modal.style.setProperty('display', 'none', 'important');
+  }
+};
+
+window.openDinnerOfferModal = function() {
+  const modal = document.getElementById('dinner-offer-modal');
+  if (modal) {
+    modal.classList.add('show', 'active');
+    modal.style.setProperty('display', 'flex', 'important');
+    modal.style.setProperty('z-index', '99999', 'important');
+  }
+};
+
+window.closeDinnerOfferModal = function() {
+  const modal = document.getElementById('dinner-offer-modal');
+  if (modal) {
+    modal.classList.remove('show', 'active');
+    modal.style.setProperty('display', 'none', 'important');
+  }
+};
+
+window.navigateToOutletsRegister = function() {
+  window.closeRevenuePulseModal();
+  switchTab('outlets');
+  showCrmToast('📋 Switched to Multi-Outlet Collections & Register Audit');
+};
+
+window.focusBallygungeBranch = function() {
+  window.closeTopOutletModal();
+  const sel = document.getElementById('global-outlet-select');
+  if (sel) {
+    sel.value = 'outlet_ballygunge';
+    sel.dispatchEvent(new Event('change'));
+  }
+  showCrmToast('🏆 Platform focused on Ballygunge Flagship Branch');
+};
+
+window.refreshAiExecutiveBriefingAction = async function() {
+  const btn = document.getElementById('btn-refresh-ai-briefing');
+  if (btn) btn.innerHTML = `<i class="fa-solid fa-arrows-rotate fa-spin"></i> Analyzing...`;
+  try {
+    await refreshAiExecutiveBriefing('all');
+    showCrmToast('✨ AI Executive Intelligence re-analyzed across 6 Kolkata outlets!');
+  } catch(e) {
+    console.warn(e);
+  } finally {
+    if (btn) btn.innerHTML = `<i class="fa-solid fa-arrows-rotate"></i> Refresh AI Insights`;
+  }
+};
+
 // Bootstrapping page load
 window.addEventListener('DOMContentLoaded', async () => {
   // 1. Session check & redirect
@@ -2818,13 +2968,450 @@ window.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  if (elements.btnAiTriggerAction) {
-    elements.btnAiTriggerAction.addEventListener('click', async () => {
-      await API.sendWebhook(state.activeCustomer, 'text', '[AI Proactive Offer] 15% VIP Dinner Voucher dispatched!');
-      showCrmToast('⚡ Proactive AI Dinner Voucher broadcasted to 18 active carts!');
+  // =========================================================================
+  // INTERACTIVE DASHBOARD CONTROLLERS & DATA MAPS
+  // =========================================================================
+
+  const DASHBOARD_SALES_TREND = {
+    Mon: {
+      day: 'Monday',
+      rev: 92400,
+      orders: 52,
+      top: 'Grand Non-Veg Thali',
+      peak: '1:30 PM - 3:00 PM',
+      mix: 'UPI 48% • Cash 38% • Cards 14%',
+      dishes: [
+        { name: 'Grand Non-Veg Thali', count: 24, rev: '₹21,600' },
+        { name: 'Kosha Mangsho', count: 18, rev: '₹10,710' },
+        { name: 'Chingri Malai Curry', count: 10, rev: '₹6,450' }
+      ]
+    },
+    Tue: {
+      day: 'Tuesday',
+      rev: 104200,
+      orders: 61,
+      top: 'Bhetki Paturi',
+      peak: '1:00 PM - 2:30 PM',
+      mix: 'UPI 55% • Cash 30% • Cards 15%',
+      dishes: [
+        { name: 'Bhetki Paturi', count: 28, rev: '₹16,660' },
+        { name: 'Grand Veg Thali', count: 19, rev: '₹14,250' },
+        { name: 'Chanar Dalna', count: 14, rev: '₹4,900' }
+      ]
+    },
+    Wed: {
+      day: 'Wednesday',
+      rev: 98600,
+      orders: 58,
+      top: 'Chanar Dalna',
+      peak: '8:00 PM - 9:30 PM',
+      mix: 'UPI 60% • Cash 25% • Cards 15%',
+      dishes: [
+        { name: 'Chanar Dalna', count: 26, rev: '₹9,100' },
+        { name: 'Daab Chingri', count: 20, rev: '₹12,900' },
+        { name: 'Basanti Pulao', count: 12, rev: '₹3,000' }
+      ]
+    },
+    Thu: {
+      day: 'Thursday',
+      rev: 118500,
+      orders: 68,
+      top: 'Bhapa Ilish',
+      peak: '8:30 PM - 10:00 PM',
+      mix: 'UPI 62% • Cash 24% • Cards 14%',
+      dishes: [
+        { name: 'Bhapa Ilish', count: 32, rev: '₹23,200' },
+        { name: 'Kosha Mangsho', count: 22, rev: '₹13,090' },
+        { name: 'Gondhoraj Chicken', count: 14, rev: '₹6,300' }
+      ]
+    },
+    Fri: {
+      day: 'Friday',
+      rev: 148200,
+      orders: 84,
+      top: 'Kosha Mangsho',
+      peak: '8:00 PM - 10:30 PM',
+      mix: 'UPI 68% • Cash 18% • Cards 14%',
+      dishes: [
+        { name: 'Kosha Mangsho', count: 44, rev: '₹26,180' },
+        { name: 'Daab Chingri', count: 25, rev: '₹16,125' },
+        { name: 'Kolkata Mutton Biryani', count: 15, rev: '₹6,750' }
+      ]
+    },
+    Sat: {
+      day: 'Saturday',
+      rev: 185900,
+      orders: 102,
+      top: 'Daab Chingri',
+      peak: '7:30 PM - 11:00 PM',
+      mix: 'UPI 65% • Cash 20% • Cards 15%',
+      dishes: [
+        { name: 'Daab Chingri', count: 52, rev: '₹33,540' },
+        { name: 'Bhapa Ilish', count: 31, rev: '₹22,475' },
+        { name: 'Kolkata Mutton Biryani', count: 19, rev: '₹8,550' }
+      ]
+    },
+    Sun: {
+      day: 'Sunday',
+      rev: 210400,
+      orders: 118,
+      top: 'Royal Seafood Platter',
+      peak: '1:00 PM - 10:30 PM',
+      mix: 'UPI 72% • Cash 16% • Cards 12%',
+      dishes: [
+        { name: 'Royal Seafood Platter', count: 58, rev: '₹43,500' },
+        { name: 'Kosha Mangsho', count: 38, rev: '₹22,610' },
+        { name: 'Daab Chingri', count: 22, rev: '₹14,190' }
+      ]
+    }
+  };
+
+  const DASHBOARD_FUNNEL_DATA = {
+    viewed: {
+      title: 'Catalog Viewed (412 Users)',
+      conversionRate: '62.1% to Cart',
+      guests: [
+        { name: 'Sourav Ganguly', phone: '+91 98301 22910', time: '5m ago', detail: 'Browsing Seafood Specialities & Royal Thalis', icon: 'fa-eye' },
+        { name: 'Moumita Mukherjee', phone: '+91 98312 44921', time: '12m ago', detail: 'Viewed Kosha Mangsho & Basanti Pulao', icon: 'fa-eye' },
+        { name: 'Debashis Roy', phone: '+91 98360 88219', time: '18m ago', detail: 'Browsed Dessert & Beverage Section', icon: 'fa-eye' },
+        { name: 'Sunita Das', phone: '+91 94331 66201', time: '25m ago', detail: 'Examined Ballygunge Dine-in Booking & Menu', icon: 'fa-eye' }
+      ]
+    },
+    cart: {
+      title: 'Added to Cart (256 Users)',
+      conversionRate: '61.7% to Checkout',
+      guests: [
+        { name: 'Anirban Chatterjee', phone: '+91 90073 78887', time: '3m ago', detail: '2x Daab Chingri (₹1,290.00)', icon: 'fa-cart-plus' },
+        { name: 'Priyanka Sen', phone: '+91 98300 12345', time: '8m ago', detail: '1x Kosha Mangsho (₹595.00)', icon: 'fa-cart-plus' },
+        { name: 'Tanmay Ghosh', phone: '+91 98311 99201', time: '14m ago', detail: '3x Bhapa Ilish + 2x Basanti Pulao (₹2,675.00)', icon: 'fa-cart-plus' },
+        { name: 'Rituparna Bose', phone: '+91 98365 77123', time: '22m ago', detail: '1x Grand Non-Veg Thali (₹899.00)', icon: 'fa-cart-plus' }
+      ]
+    },
+    checkout: {
+      title: 'Checkout Started (158 Users)',
+      conversionRate: '46.8% to Order Completed',
+      guests: [
+        { name: 'Rahul Banerjee', phone: '+91 98310 98765', time: '2m ago', detail: 'Awaiting UPI confirmation (₹2,175.00)', icon: 'fa-credit-card' },
+        { name: 'Sneha Majumder', phone: '+91 98302 33412', time: '6m ago', detail: 'Address selected: New Town Action Area 1', icon: 'fa-credit-card' },
+        { name: 'Amitabh Chakraborty', phone: '+91 98319 88120', time: '11m ago', detail: 'Selected Pay on Delivery (Cash)', icon: 'fa-credit-card' },
+        { name: 'Payel Bhattacharya', phone: '+91 94320 55194', time: '17m ago', detail: 'Entered Promo Code DINNER15', icon: 'fa-credit-card' }
+      ]
+    },
+    completed: {
+      title: 'Orders Completed (74 Users)',
+      conversionRate: '100% Fulfilled & Dispatched',
+      guests: [
+        { name: 'Anirban Chatterjee', phone: '+91 90073 78887', time: '10m ago', detail: 'Order #W-3916 • Paid via UPI • In Kitchen', icon: 'fa-circle-check' },
+        { name: 'Rahul Banerjee', phone: '+91 98310 98765', time: '24m ago', detail: 'Order #W-9840 • Dispatched via Insulated Fleet', icon: 'fa-circle-check' },
+        { name: 'Subrata Dutta', phone: '+91 98304 66129', time: '38m ago', detail: 'Order #W-9839 • Delivered to Salt Lake', icon: 'fa-circle-check' },
+        { name: 'Aparna Basu', phone: '+91 98317 11482', time: '52m ago', detail: 'Order #W-9838 • Dine-in Ballygunge Flagship', icon: 'fa-circle-check' }
+      ]
+    }
+  };
+
+  // Helper to open daily sales breakdown
+  function openSalesDayModal(dayKey) {
+    const info = DASHBOARD_SALES_TREND[dayKey];
+    if (!info) return;
+    if (elements.salesDayTitle) elements.salesDayTitle.textContent = `${info.day} Sales Breakdown`;
+    if (elements.salesDayRev) elements.salesDayRev.textContent = `₹${Number(info.rev).toLocaleString('en-IN')}.00`;
+    if (elements.salesDayOrders) elements.salesDayOrders.textContent = `${info.orders} Orders`;
+    if (elements.salesDayPeak) elements.salesDayPeak.textContent = info.peak;
+    if (elements.salesDayMix) elements.salesDayMix.textContent = info.mix;
+    if (elements.salesDayTopDishes) {
+      elements.salesDayTopDishes.innerHTML = info.dishes.map((dish, idx) => `
+        <div class="top-dish-row">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="background: rgba(218, 165, 32, 0.2); color: #DAA520; font-weight: 700; font-size: 11px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">#${idx + 1}</span>
+            <span style="color: #fff; font-weight: 500;">${dish.name}</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 12px;">
+            <span style="color: var(--text-muted);">${dish.count} orders</span>
+            <strong style="color: #10B981;">${dish.rev}</strong>
+          </div>
+        </div>
+      `).join('');
+    }
+    if (elements.salesDayModal) {
+      elements.salesDayModal.classList.add('show', 'active');
+    }
+  }
+
+  // Helper to open funnel stage inspector
+  function openFunnelStageModal(stageKey) {
+    const data = DASHBOARD_FUNNEL_DATA[stageKey];
+    if (!data) return;
+    if (elements.funnelStageTitle) elements.funnelStageTitle.textContent = data.title;
+    if (elements.funnelStageConversion) elements.funnelStageConversion.textContent = data.conversionRate;
+    if (elements.funnelStageGuests) {
+      elements.funnelStageGuests.innerHTML = data.guests.map(guest => `
+        <div class="funnel-guest-card">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: rgba(37, 211, 102, 0.15); display: flex; align-items: center; justify-content: center; color: #25D366;">
+              <i class="fa-solid ${guest.icon}"></i>
+            </div>
+            <div>
+              <div style="font-size: 13px; font-weight: 600; color: #fff;">${guest.name} <span style="font-size: 11px; color: var(--text-muted); font-weight: normal; margin-left: 6px;">${guest.phone}</span></div>
+              <div style="font-size: 11px; color: #94A3B8;">${guest.detail}</div>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <span style="font-size: 11px; color: var(--text-muted); display: block;">${guest.time}</span>
+            <button class="btn btn-small" style="font-size: 10px; padding: 3px 8px; margin-top: 4px; background: rgba(37, 211, 102, 0.2); border: 1px solid rgba(37, 211, 102, 0.4); color: #25D366; cursor: pointer; border-radius: 4px;" onclick="event.stopPropagation(); window.nudgeSingleGuest('${guest.name}', '${guest.phone}')">
+              <i class="fa-brands fa-whatsapp"></i> Chat
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    if (elements.funnelStageModal) {
+      elements.funnelStageModal.classList.add('show', 'active');
+    }
+  }
+
+  // Global helper to switch to customer chat from guest card
+  window.nudgeSingleGuest = async function(name, phone) {
+    const matchingKey = Object.keys(state.customers || {}).find(k => {
+      const c = state.customers[k];
+      return c && (c.name.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(c.name.toLowerCase()));
+    });
+    if (matchingKey) {
+      state.activeCustomer = matchingKey;
+      switchTab('inbox');
       refreshInbox();
+      showCrmToast(`💬 Switched to live chat with ${name}`);
+      if (elements.funnelStageModal) {
+        elements.funnelStageModal.classList.remove('show', 'active');
+      }
+    } else {
+      showCrmToast(`📲 Dispatched re-engagement message to ${name} (${phone})`);
+    }
+  };
+
+  // 1. AI Proactive Dinner Modal Triggers
+  if (elements.btnAiTriggerAction) {
+    elements.btnAiTriggerAction.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.openDinnerOfferModal();
     });
   }
+  const boxInsightOpp = document.getElementById('box-insight-opp');
+  if (boxInsightOpp) {
+    boxInsightOpp.addEventListener('click', window.openDinnerOfferModal);
+  }
+  if (elements.btnCloseDinnerModal) {
+    elements.btnCloseDinnerModal.addEventListener('click', window.closeDinnerOfferModal);
+  }
+
+  if (elements.btnConfirmBroadcastDinner) {
+    elements.btnConfirmBroadcastDinner.addEventListener('click', async () => {
+      const origHtml = elements.btnConfirmBroadcastDinner.innerHTML;
+      elements.btnConfirmBroadcastDinner.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Broadcasting to 18 Guests...`;
+      try {
+        await API.sendWebhook(state.activeCustomer, 'text', '🌟 *6 Ballygunge Place - Evening Dining Treat!* 🌟\n\nDear Food Connoisseur, your royal dinner cart is waiting! Enjoy an exclusive *15% OFF* on our heritage slow-cooked delicacies tonight.\n\n🎟️ Promo Code: *DINNER15*\n🛵 Hot & fresh insulated delivery before 11:00 PM!\n🔗 Tap here to checkout: http://localhost:8080/landing.html?promo=DINNER15');
+        showCrmToast('⚡ Proactive AI Dinner Voucher broadcasted to 18 active carts!');
+        window.closeDinnerOfferModal();
+        refreshInbox();
+      } catch (err) {
+        console.warn('Broadcast dinner voucher error', err);
+      } finally {
+        elements.btnConfirmBroadcastDinner.innerHTML = origHtml;
+      }
+    });
+  }
+
+  // 2. Revenue Pulse Modal Triggers
+  if (elements.boxInsightPulse) {
+    elements.boxInsightPulse.addEventListener('click', window.openRevenuePulseModal);
+  }
+  if (elements.btnInspectPulse) {
+    elements.btnInspectPulse.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.openRevenuePulseModal();
+    });
+  }
+  if (elements.btnClosePulseModal) {
+    elements.btnClosePulseModal.addEventListener('click', window.closeRevenuePulseModal);
+  }
+
+  // 3. Top Outlet Highlight Modal Triggers
+  if (elements.boxInsightTop) {
+    elements.boxInsightTop.addEventListener('click', window.openTopOutletModal);
+  }
+  if (elements.btnInspectTopOutlet) {
+    elements.btnInspectTopOutlet.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.openTopOutletModal();
+    });
+  }
+  if (elements.btnCloseTopOutletModal) {
+    elements.btnCloseTopOutletModal.addEventListener('click', window.closeTopOutletModal);
+  }
+
+  // 3. Stat Cards Quick Navigation
+  if (elements.statCardSales) {
+    elements.statCardSales.addEventListener('click', () => {
+      const chart = document.getElementById('svg-sales-chart');
+      if (chart) {
+        chart.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showCrmToast('📈 Viewing Weekly Sales Curve breakdown');
+      }
+    });
+  }
+
+  if (elements.statCardConversion) {
+    elements.statCardConversion.addEventListener('click', () => {
+      const funnel = document.querySelector('.funnel-container');
+      if (funnel) {
+        funnel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showCrmToast('🎯 Inspecting Active Funnel conversion stages');
+      }
+    });
+  }
+
+  if (elements.statCardSessions) {
+    elements.statCardSessions.addEventListener('click', () => {
+      switchTab('inbox');
+      showCrmToast('👥 Viewing active WhatsApp conversational sessions');
+    });
+  }
+
+  if (elements.statCardResponse) {
+    elements.statCardResponse.addEventListener('click', () => {
+      showCrmToast('⚡ AI Bot response latency: 28s | Human Agent Handoff: 45s');
+    });
+  }
+
+  // 4. Sales Chart Interactive Tooltip & Click Handling
+  const chartContainer = document.querySelector('.chart-container');
+  const tooltip = elements.chartTooltip || document.getElementById('chart-tooltip');
+
+  if (elements.chartNodes) {
+    elements.chartNodes.forEach(node => {
+      const day = node.getAttribute('data-day');
+      const rev = node.getAttribute('data-rev');
+      const orders = node.getAttribute('data-orders');
+      const top = node.getAttribute('data-top');
+
+      node.addEventListener('mouseenter', () => {
+        if (tooltip) {
+          const info = DASHBOARD_SALES_TREND[day];
+          const dayName = info ? info.day : day;
+          tooltip.innerHTML = `<strong>${dayName}</strong>: ₹${Number(rev).toLocaleString('en-IN')} (${orders} orders)<br><span style="color:#DAA520;">⭐ Top: ${top}</span>`;
+          tooltip.style.display = 'block';
+        }
+      });
+
+      node.addEventListener('mousemove', (e) => {
+        if (tooltip && chartContainer) {
+          const rect = chartContainer.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          tooltip.style.left = `${Math.min(x + 10, rect.width - 190)}px`;
+          tooltip.style.top = `${Math.max(y - 45, 0)}px`;
+        }
+      });
+
+      node.addEventListener('mouseleave', () => {
+        if (tooltip) tooltip.style.display = 'none';
+      });
+
+      node.addEventListener('click', () => {
+        openSalesDayModal(day);
+      });
+    });
+  }
+
+  if (elements.dayLabels) {
+    elements.dayLabels.forEach(label => {
+      const day = label.getAttribute('data-day');
+      label.addEventListener('click', () => {
+        openSalesDayModal(day);
+      });
+    });
+  }
+
+  if (elements.btnCloseSalesDayModal) {
+    elements.btnCloseSalesDayModal.addEventListener('click', () => {
+      if (elements.salesDayModal) elements.salesDayModal.classList.remove('show', 'active');
+    });
+  }
+
+  // 5. Funnel Stages Click Handling & Nudge Action
+  if (elements.funnelStages) {
+    elements.funnelStages.forEach(stage => {
+      stage.addEventListener('click', () => {
+        const stageKey = stage.getAttribute('data-stage') || 'cart';
+        openFunnelStageModal(stageKey);
+      });
+    });
+  }
+
+  if (elements.btnCloseFunnelModal) {
+    elements.btnCloseFunnelModal.addEventListener('click', () => {
+      if (elements.funnelStageModal) elements.funnelStageModal.classList.remove('show', 'active');
+    });
+  }
+
+  if (elements.btnFunnelNudge) {
+    elements.btnFunnelNudge.addEventListener('click', async () => {
+      const origText = elements.btnFunnelNudge.innerHTML;
+      elements.btnFunnelNudge.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sending...`;
+      try {
+        await API.sendWebhook(state.activeCustomer, 'text', '👋 *Namaskar from 6 Ballygunge Place!*\n\nWe noticed you were exploring our authentic culinary menu. Would you like a personal dining recommendation or quick assistance? Reply 1 to chat with our Sommelier & Chef!');
+        showCrmToast('📲 WhatsApp Re-Engagement Nudge sent to active stage guests!');
+        if (elements.funnelStageModal) elements.funnelStageModal.classList.remove('show', 'active');
+        refreshInbox();
+      } catch (e) {
+        console.warn(e);
+      } finally {
+        elements.btnFunnelNudge.innerHTML = origText;
+      }
+    });
+  }
+
+  // 6. Recent Orders Table Click -> Open Customer Chat
+  if (elements.recentOrdersRows) {
+    elements.recentOrdersRows.forEach(row => {
+      row.addEventListener('click', () => {
+        const custId = row.getAttribute('data-customer-id');
+        const custName = row.querySelector('td:nth-child(2)')?.textContent.trim() || 'Customer';
+        if (custId) {
+          state.activeCustomer = custId;
+          switchTab('inbox');
+          refreshInbox();
+          showCrmToast(`💬 Opened active chat with ${custName}`);
+        }
+      });
+    });
+  }
+
+  if (elements.viewAllOrdersLink) {
+    elements.viewAllOrdersLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchTab('outlets');
+      showCrmToast('📋 Viewing all outlet orders and registers');
+    });
+  }
+
+  // 7. Outside Click and Escape Key Dismiss for Modals
+  window.addEventListener('click', (e) => {
+    if (e.target === elements.dinnerOfferModal) window.closeDinnerOfferModal();
+    if (e.target === elements.salesDayModal) elements.salesDayModal?.classList.remove('show', 'active');
+    if (e.target === elements.funnelStageModal) elements.funnelStageModal?.classList.remove('show', 'active');
+    if (e.target === elements.revenuePulseModal) window.closeRevenuePulseModal();
+    if (e.target === elements.topOutletModal) window.closeTopOutletModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      window.closeDinnerOfferModal();
+      elements.salesDayModal?.classList.remove('show', 'active');
+      elements.funnelStageModal?.classList.remove('show', 'active');
+      window.closeRevenuePulseModal();
+      window.closeTopOutletModal();
+    }
+  });
 
   // Wire AI Tone Selection & Draft Generator
   // Wire AI Tone Selection & Instant Draft Generator

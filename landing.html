@@ -3,24 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sunday Heritage Feast - 6 Ballygunge Place</title>
-  <!-- Google Fonts -->
+  <title>রবিবারের মহাভোজ | Sunday Heritage Bengali Feast — 6 Ballygunge Place</title>
+  <link rel="icon" type="image/png" href="https://ik.imagekit.io/x0v0dcp2t/images/facv-icon.png">
+
+  <!-- Official 6 Ballygunge Place Heritage Fonts + Bengali Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alice&family=Great+Vibes&family=Halant:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     :root {
-      --primary-color: #25D366;
-      --primary-hover: #1fba58;
-      --bg-main: #0B0E11;
-      --bg-card: #17202B;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --text-main: #F1F5F9;
-      --text-muted: #94A3B8;
-      --font-family-title: 'Outfit', sans-serif;
-      --font-family-body: 'Inter', sans-serif;
+      /* Exact Brand Tokens from 6ballygungeplace.in */
+      --crimson: #AD0502;
+      --crimson-dark: #870402;
+      --terracotta: #C74A34;
+      --terracotta-deep: #B13A25;
+      --ivory: #FEFDF9;
+      --blush: #FFF8F6;
+      --blush-warm: #FFF4F1;
+      --parchment: #F6EFE4;
+      --parchment-deep: #EBDDCA;
+      --brass: #B5852A;
+      --brass-light: #D8B05C;
+      --ink: #212121;
+      --ink-soft: #4A403A;
+      --ink-muted: #76685F;
+      --border-heritage: rgba(173, 5, 2, 0.16);
+      --border-brass: rgba(181, 133, 42, 0.32);
+
+      /* WhatsApp Conversion Green — refined to harmonize with heritage crimson & ivory */
+      --whatsapp: #188642;
+      --whatsapp-hover: #126E35;
+      --whatsapp-glow: rgba(24, 134, 66, 0.28);
+
+      /* Typography */
+      --font-display: 'Alice', 'Halant', Georgia, serif;
+      --font-heritage: 'Halant', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-bengali: 'Noto Serif Bengali', serif;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * {
@@ -30,221 +54,900 @@
     }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: var(--font-family-body);
       min-height: 100vh;
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(199, 74, 52, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(181, 133, 42, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(173, 5, 2, 0.06) 0%, transparent 55%),
+        linear-gradient(160deg, #FAF5EC 0%, #F2E7D6 52%, #EADAC5 100%);
+      color: var(--ink);
+      font-family: var(--font-ui);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      overflow-x: hidden;
-    }
-
-    /* Background decorative glow */
-    .glow-bg {
-      position: absolute;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(0,0,0,0) 70%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .landing-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 48px 40px;
-      width: 100%;
-      max-width: 580px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(37, 211, 102, 0.05);
-      z-index: 10;
-      backdrop-filter: blur(10px);
+      padding: 28px 18px 40px;
       position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .promo-tag {
-      display: inline-block;
-      background-color: rgba(37, 211, 102, 0.1);
-      color: var(--primary-color);
+    /* Subtle Bengali Alpona Ambient Watermarks */
+    .alpona-bg {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.065;
+      z-index: 0;
+      color: var(--crimson);
+    }
+    .alpona-bg.top-left {
+      top: -110px;
+      left: -110px;
+      width: 340px;
+      height: 340px;
+      animation: slowRotate 90s linear infinite;
+    }
+    .alpona-bg.bottom-right {
+      bottom: -120px;
+      right: -120px;
+      width: 380px;
+      height: 380px;
+      color: var(--brass);
+      opacity: 0.09;
+      animation: slowRotate 110s linear infinite reverse;
+    }
+
+    @keyframes slowRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main Heritage Invitation Card (Nimontron Potro) */
+    .heritage-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--ivory);
+      border-radius: 22px;
+      box-shadow:
+        0 28px 70px rgba(62, 24, 14, 0.14),
+        0 6px 20px rgba(62, 24, 14, 0.06),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+      animation: cardReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Lal-Paar (Traditional Crimson-Gold Garad Saree Border) Top Strip */
+    .lal-paar-ribbon {
+      background: linear-gradient(90deg, var(--crimson-dark) 0%, var(--crimson) 50%, var(--crimson-dark) 100%);
+      color: #FDF5E6;
+      text-align: center;
+      padding: 10px 20px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 20px;
-      letter-spacing: 1px;
-      margin-bottom: 24px;
-      border: 1px solid rgba(37, 211, 102, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-bottom: 2px solid var(--brass-light);
+    }
+
+    .lal-paar-ribbon .dot {
+      color: var(--brass-light);
+      font-size: 10px;
+    }
+
+    /* Inner Double-Framed Heritage Canvas */
+    .card-inner {
+      position: relative;
+      margin: 14px;
+      padding: 34px 36px 32px;
+      border: 1px solid var(--border-brass);
+      border-radius: 14px;
+      background:
+        radial-gradient(ellipse at top center, rgba(255, 244, 241, 0.95) 0%, rgba(254, 253, 249, 1) 60%);
+    }
+
+    /* Delicate Corner Alpona Filigree Ornaments */
+    .corner-ornament {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      color: var(--crimson);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .corner-ornament.tl { top: 8px; left: 8px; }
+    .corner-ornament.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-ornament.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-ornament.br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand-logo {
+      height: 58px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 2px 6px rgba(173, 5, 2, 0.08));
+    }
+
+    .brand-logo-fallback {
+      display: none;
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .bengali-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--blush-warm);
+      border: 1px solid var(--border-heritage);
+      border-radius: 999px;
+      padding: 5px 16px;
+      margin-bottom: 12px;
+    }
+
+    .bengali-eyebrow .bn-text {
+      font-family: var(--font-bengali);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--crimson);
+      letter-spacing: 0.2px;
+    }
+
+    .bengali-eyebrow .sep {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--brass);
+    }
+
+    .bengali-eyebrow .en-text {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--terracotta-deep);
+    }
+
+    /* Editorial Hero Typography */
+    .hero-copy {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 26px;
     }
 
     h1 {
-      font-family: var(--font-family-title);
-      font-size: 38px;
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 16px;
-      background: linear-gradient(135deg, #FFF 30%, #DAA520 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -1px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+
+    h1 .accent {
+      color: var(--crimson);
+    }
+
+    .script-tagline {
+      font-family: var(--font-script);
+      font-size: 26px;
+      color: var(--brass);
+      line-height: 1.25;
+      margin-bottom: 12px;
     }
 
     .subtitle {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      line-height: 1.5;
+      font-family: var(--font-heritage);
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
     }
 
-    /* Product Grid Image Display */
-    .product-showcase {
+    /* Decorative Alpona Divider */
+    .alpona-divider {
       display: flex;
+      align-items: center;
       justify-content: center;
+      gap: 12px;
+      margin: 0 auto 24px;
+      max-width: 280px;
+    }
+
+    .alpona-divider::before,
+    .alpona-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--brass-light), transparent);
+    }
+
+    .alpona-divider svg {
+      width: 22px;
+      height: 22px;
+      color: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    /* Signature Trio Dish Showcase */
+    .dish-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
-    .showcase-item {
-      width: 120px;
-      height: 120px;
-      border-radius: 16px;
+    .dish-card {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(181, 133, 42, 0.25);
+      border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
-      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      box-shadow: 0 6px 18px rgba(62, 24, 14, 0.05);
+      display: flex;
+      flex-direction: column;
     }
 
-    .showcase-item img {
+    .dish-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--terracotta);
+      box-shadow: 0 14px 28px rgba(173, 5, 2, 0.12);
+    }
+
+    .dish-img-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: #2A1E17;
+    }
+
+    .dish-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .showcase-item:hover img {
-      transform: scale(1.1);
+    .dish-card:hover .dish-img-wrap img {
+      transform: scale(1.07);
     }
 
-    /* Countdown Timer styling */
-    .timer-container {
-      background-color: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 32px;
+    .dish-badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      background: rgba(33, 22, 16, 0.78);
+      backdrop-filter: blur(6px);
+      color: #FCE9C5;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(216, 176, 92, 0.45);
+    }
+
+    .dish-meta {
+      padding: 12px 12px 13px;
+      text-align: center;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF8 100%);
+      flex: 1;
       display: flex;
+      flex-direction: column;
       justify-content: center;
+    }
+
+    .dish-bn {
+      font-family: var(--font-bengali);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--terracotta-deep);
+      margin-bottom: 2px;
+    }
+
+    .dish-name {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .dish-note {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    /* Exclusive Sunday Offer + Live Countdown Banner */
+    .offer-strip {
+      background: linear-gradient(135deg, var(--blush-warm) 0%, #FDF2E6 100%);
+      border: 1px solid rgba(173, 5, 2, 0.18);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .offer-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .discount-seal {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      color: #FFFDF8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(173, 5, 2, 0.28), inset 0 0 0 2px rgba(216, 176, 92, 0.6);
+    }
+
+    .discount-seal .pct {
+      font-family: var(--font-display);
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .discount-seal .off {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #FDE7B6;
+      margin-top: 2px;
+    }
+
+    .offer-details h2 {
+      font-family: var(--font-heritage);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .offer-details p {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .offer-details p i {
+      color: var(--brass);
+      font-size: 11px;
+    }
+
+    /* Refined Brass-Framed Countdown */
+    .timer-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      margin-left: auto;
     }
 
     .timer-label {
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--terracotta-deep);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .timer-boxes {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .time-unit {
+      background-color: var(--ivory);
+      border: 1px solid var(--border-brass);
+      border-radius: 8px;
+      padding: 5px 8px;
+      min-width: 40px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(62, 24, 14, 0.05);
+    }
+
+    .time-unit .num {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--crimson);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-unit .lbl {
+      display: block;
+      font-size: 8.5px;
       font-weight: 600;
       text-transform: uppercase;
+      color: var(--ink-muted);
+      letter-spacing: 0.5px;
     }
 
-    .timer-value {
-      font-family: monospace;
-      font-size: 16px;
+    .time-colon {
       font-weight: 700;
-      color: #ff5b5b;
-      letter-spacing: 1px;
+      color: var(--brass);
+      font-size: 14px;
     }
 
-    /* WhatsApp Call To Action Button */
+    /* Hidden canonical timer string for accessibility/compat */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Primary WhatsApp CTA */
+    .cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .btn-cta {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
       width: 100%;
-      background-color: var(--primary-color);
-      color: #0c2312;
-      font-family: var(--font-family-body);
+      background: linear-gradient(135deg, #1E964B 0%, var(--whatsapp) 60%, #147238 100%);
+      color: #FFFFFF;
+      font-family: var(--font-ui);
       font-size: 16px;
       font-weight: 700;
+      letter-spacing: 0.2px;
       text-decoration: none;
-      padding: 16px 32px;
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 17px 28px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 12px 28px var(--whatsapp-glow),
+        0 2px 6px rgba(18, 110, 53, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
     }
 
     .btn-cta:hover {
-      background-color: var(--primary-hover);
+      background: linear-gradient(135deg, #1A8B44 0%, var(--whatsapp-hover) 100%);
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+      box-shadow: 0 16px 34px rgba(24, 134, 66, 0.36);
     }
 
-    .btn-cta i {
-      font-size: 24px;
+    .btn-cta:hover::after {
+      left: 140%;
     }
 
-    .guarantee-note {
-      font-size: 12px;
-      color: var(--text-dark);
+    .btn-cta .fa-whatsapp {
+      font-size: 22px;
+    }
+
+    .btn-cta .arrow-icon {
+      font-size: 13px;
+      opacity: 0.9;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-cta:hover .arrow-icon {
+      transform: translateX(4px);
+    }
+
+    /* Trust & Heritage Reassurance Strip */
+    .trust-strip {
       margin-top: 16px;
-      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
     }
 
-    .guarantee-note i {
-      color: var(--primary-color);
+    .trust-item i {
+      color: var(--terracotta);
+      font-size: 12px;
+    }
+
+    .trust-item.wa-trust i {
+      color: var(--whatsapp);
+    }
+
+    /* Heritage Footer Note */
+    .heritage-footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(181, 133, 42, 0.35);
+      text-align: center;
+      font-family: var(--font-heritage);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .heritage-footer strong {
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    /* Responsive Mobile Polish */
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 12px 28px;
+      }
+
+      .lal-paar-ribbon {
+        font-size: 9.5px;
+        letter-spacing: 1.4px;
+        padding: 9px 12px;
+      }
+
+      .card-inner {
+        margin: 10px;
+        padding: 26px 18px 24px;
+      }
+
+      .brand-logo {
+        height: 48px;
+      }
+
+      .script-tagline {
+        font-size: 22px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+      }
+
+      .dish-showcase {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .dish-card {
+        flex-direction: row;
+        align-items: stretch;
+      }
+
+      .dish-img-wrap {
+        width: 112px;
+        min-width: 112px;
+        aspect-ratio: 1 / 1;
+      }
+
+      .dish-badge {
+        font-size: 8.5px;
+        padding: 3px 6px;
+        top: 6px;
+        left: 6px;
+      }
+
+      .dish-meta {
+        text-align: left;
+        padding: 12px 14px;
+      }
+
+      .offer-strip {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        padding: 16px;
+      }
+
+      .offer-left {
+        justify-content: center;
+        text-align: left;
+      }
+
+      .timer-block {
+        align-items: center;
+        margin-left: 0;
+        padding-top: 10px;
+        border-top: 1px solid rgba(173, 5, 2, 0.1);
+      }
+
+      .btn-cta {
+        font-size: 15px;
+        padding: 15px 20px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="glow-bg"></div>
 
-  <div class="landing-card">
-    <span class="promo-tag">👑 Heritage Dining Special</span>
-    <h1>Sunday Heritage Bengali Feast</h1>
-    <p class="subtitle">Indulge in authentic Daab Chingri, Bhapa Ilish, and Kosha Mangsho slow-cooked to perfection. Claim your exclusive 20% Sunday Feast discount package instantly on WhatsApp and complete your order in seconds.</p>
-    
-    <!-- Product Showcase -->
-    <div class="product-showcase">
-      <div class="showcase-item" title="Daab Chingri">
-        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&auto=format&fit=crop&q=80" alt="Daab Chingri">
-      </div>
-      <div class="showcase-item" title="Kosha Mangsho">
-        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=200&auto=format&fit=crop&q=80" alt="Kosha Mangsho">
-      </div>
-      <div class="showcase-item" title="Bhapa Ilish">
-        <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=200&auto=format&fit=crop&q=80" alt="Bhapa Ilish">
-      </div>
+  <!-- Ambient Alpona Lotus Mandala Watermarks -->
+  <svg class="alpona-bg top-left" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.4">
+      <circle cx="100" cy="100" r="88" stroke-dasharray="4 4"/>
+      <circle cx="100" cy="100" r="72"/>
+      <circle cx="100" cy="100" r="46"/>
+      <circle cx="100" cy="100" r="18"/>
+      <path d="M100 12 C112 45, 112 55, 100 82 C88 55, 88 45, 100 12 Z"/>
+      <path d="M100 188 C112 155, 112 145, 100 118 C88 145, 88 155, 100 188 Z"/>
+      <path d="M12 100 C45 88, 55 88, 82 100 C55 112, 45 112, 12 100 Z"/>
+      <path d="M188 100 C155 88, 145 88, 118 100 C145 112, 155 112, 188 100 Z"/>
+      <path d="M38 38 C65 53, 72 60, 87 87 C60 72, 53 65, 38 38 Z"/>
+      <path d="M162 162 C135 147, 128 140, 113 113 C140 128, 147 135, 162 162 Z"/>
+      <path d="M162 38 C147 65, 140 72, 113 87 C128 60, 135 53, 162 38 Z"/>
+      <path d="M38 162 C53 135, 60 128, 87 113 C72 140, 65 147, 38 162 Z"/>
+    </g>
+  </svg>
+
+  <svg class="alpona-bg bottom-right" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.4">
+      <circle cx="100" cy="100" r="88" stroke-dasharray="3 5"/>
+      <circle cx="100" cy="100" r="68"/>
+      <circle cx="100" cy="100" r="40"/>
+      <path d="M100 15 C115 50, 115 60, 100 85 C85 60, 85 50, 100 15 Z"/>
+      <path d="M100 185 C115 150, 115 140, 100 115 C85 140, 85 150, 100 185 Z"/>
+      <path d="M15 100 C50 85, 60 85, 85 100 C60 115, 50 115, 15 100 Z"/>
+      <path d="M185 100 C150 85, 140 85, 115 100 C140 115, 150 115, 185 100 Z"/>
+    </g>
+  </svg>
+
+  <!-- Main Heritage Promo Card -->
+  <main class="heritage-card">
+    <!-- Lal-Paar Crimson Heritage Top Ribbon -->
+    <div class="lal-paar-ribbon">
+      <span>Est. 2003</span>
+      <span class="dot">✦</span>
+      <span>6, Dr. Amiya Bose Sarani, Ballygunge</span>
+      <span class="dot">✦</span>
+      <span>Kolkata</span>
     </div>
 
-    <!-- Countdown Timer -->
-    <div class="timer-container">
-      <span class="timer-label"><i class="fa-regular fa-clock"></i> Offer Expires In:</span>
-      <span class="timer-value" id="countdown-timer">02:44:18</span>
-    </div>
+    <div class="card-inner">
+      <!-- Four Corner Alpona Filigree Accents -->
+      <svg class="corner-ornament tl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M2 38 V10 C2 5, 5 2, 10 2 H38" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M7 30 V13 C7 9, 9 7, 13 7 H30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle cx="11" cy="11" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament tr" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M2 38 V10 C2 5, 5 2, 10 2 H38" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M7 30 V13 C7 9, 9 7, 13 7 H30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle cx="11" cy="11" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament bl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M2 38 V10 C2 5, 5 2, 10 2 H38" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M7 30 V13 C7 9, 9 7, 13 7 H30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle cx="11" cy="11" r="2.2" fill="currentColor"/>
+      </svg>
+      <svg class="corner-ornament br" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M2 38 V10 C2 5, 5 2, 10 2 H38" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M7 30 V13 C7 9, 9 7, 13 7 H30" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+        <circle cx="11" cy="11" r="2.2" fill="currentColor"/>
+      </svg>
 
-    <!-- Call to Action -->
-    <a href="index.html?source=paid_campaign" class="btn-cta">
-      <i class="fa-brands fa-whatsapp"></i> Claim Offer on WhatsApp
-    </a>
+      <!-- Official 6 Ballygunge Place Brand Header -->
+      <header class="brand-header">
+        <img
+          src="https://ik.imagekit.io/x0v0dcp2t/images/logo-1.png"
+          alt="6 Ballygunge Place — Authentic Bengali Cuisine"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';"
+        >
+        <div id="logo-fallback" class="brand-logo-fallback">6 Ballygunge Place</div>
 
-    <div class="guarantee-note">
-      <i class="fa-solid fa-shield-halved"></i> Secured WhatsApp Business Checkout
+        <div class="bengali-eyebrow">
+          <span class="bn-text">রবিবারের মহাভোজ</span>
+          <span class="sep"></span>
+          <span class="en-text">Heritage Dining Special</span>
+        </div>
+      </header>
+
+      <!-- Emotional Bengali Hero Copy -->
+      <section class="hero-copy">
+        <h1>Sunday Heritage <span class="accent">Bengali Feast</span></h1>
+        <p class="script-tagline">A Taste of Kolkata’s Bonedi Bari Sundays</p>
+        <p class="subtitle">
+          Gather the family around the timeless warmth of undivided Bengal — savour our signature
+          <strong>Daab Chingri</strong>, slow-braised <strong>Kosha Mangsho</strong>, and fragrant
+          <strong>Bhapa Ilish</strong>, freshly prepared in our Ballygunge kitchen and delivered to your table.
+        </p>
+      </section>
+
+      <!-- Alpona Lotus Divider -->
+      <div class="alpona-divider" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 2C14 6.5 14 8.5 12 12C10 8.5 10 6.5 12 2Z" fill="currentColor"/>
+          <path d="M12 22C14 17.5 14 15.5 12 12C10 15.5 10 17.5 12 22Z" fill="currentColor"/>
+          <path d="M2 12C6.5 10 8.5 10 12 12C8.5 14 6.5 14 2 12Z" fill="currentColor"/>
+          <path d="M22 12C17.5 10 15.5 10 12 12C15.5 14 17.5 14 22 12Z" fill="currentColor"/>
+          <circle cx="12" cy="12" r="2.2" fill="#B5852A"/>
+        </svg>
+      </div>
+
+      <!-- Authentic Signature Trio Gallery -->
+      <section class="dish-showcase" aria-label="Featured Sunday Heritage Dishes">
+        <article class="dish-card">
+          <div class="dish-img-wrap">
+            <img src="images/daab-chingri.jpg" alt="Daab Chingri — Prawns cooked in tender coconut shell">
+            <span class="dish-badge">Signature</span>
+          </div>
+          <div class="dish-meta">
+            <span class="dish-bn">ডাব চিংড়ি</span>
+            <h3 class="dish-name">Daab Chingri</h3>
+            <p class="dish-note">Jumbo prawns in creamy mustard &amp; tender coconut</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img-wrap">
+            <img src="images/kosha-mangsho.jpg" alt="Kosha Mangsho — Slow-cooked Bengali mutton curry with puffed luchi">
+            <span class="dish-badge">Sunday Classic</span>
+          </div>
+          <div class="dish-meta">
+            <span class="dish-bn">কষা মাংস ও লুচি</span>
+            <h3 class="dish-name">Kosha Mangsho</h3>
+            <p class="dish-note">Slow-braised spiced mutton with golden puffed luchi</p>
+          </div>
+        </article>
+
+        <article class="dish-card">
+          <div class="dish-img-wrap">
+            <img src="images/bhapa-ilish.jpg" alt="Bhapa Ilish — Steamed Hilsa fish in golden mustard-poppy gravy">
+            <span class="dish-badge">Chef’s Pride</span>
+          </div>
+          <div class="dish-meta">
+            <span class="dish-bn">ভাপা ইলিশ</span>
+            <h3 class="dish-name">Bhapa Ilish</h3>
+            <p class="dish-note">Silver Hilsa steamed in shorshe-posto &amp; green chili</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Exclusive Offer & Live Kitchen Countdown -->
+      <section class="offer-strip" aria-label="Exclusive Sunday Offer">
+        <div class="offer-left">
+          <div class="discount-seal">
+            <span class="pct">20%</span>
+            <span class="off">OFF</span>
+          </div>
+          <div class="offer-details">
+            <h2>Exclusive Sunday Feast Privilege</h2>
+            <p><i class="fa-solid fa-gift"></i> Plus complimentary <strong>Bhapa Mishti Doi</strong> on WhatsApp orders</p>
+          </div>
+        </div>
+
+        <div class="timer-block">
+          <span class="timer-label"><i class="fa-regular fa-clock"></i> Sunday Kitchen Closes In</span>
+          <div class="timer-boxes" aria-hidden="true">
+            <div class="time-unit">
+              <span class="num" id="timer-hrs">02</span>
+              <span class="lbl">Hrs</span>
+            </div>
+            <span class="time-colon">:</span>
+            <div class="time-unit">
+              <span class="num" id="timer-mins">44</span>
+              <span class="lbl">Min</span>
+            </div>
+            <span class="time-colon">:</span>
+            <div class="time-unit">
+              <span class="num" id="timer-secs">18</span>
+              <span class="lbl">Sec</span>
+            </div>
+          </div>
+          <span class="sr-only" id="countdown-timer">02:44:18</span>
+        </div>
+      </section>
+
+      <!-- High-Converting WhatsApp Business CTA -->
+      <div class="cta-wrap">
+        <a href="index.html?source=paid_campaign" class="btn-cta">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Claim 20% Sunday Feast on WhatsApp</span>
+          <i class="fa-solid fa-arrow-right arrow-icon"></i>
+        </a>
+
+        <div class="trust-strip">
+          <span class="trust-item wa-trust">
+            <i class="fa-solid fa-shield-halved"></i> Secured WhatsApp Business Checkout
+          </span>
+          <span class="trust-item">
+            <i class="fa-solid fa-utensils"></i> Fresh from Our Ballygunge Kitchen
+          </span>
+          <span class="trust-item">
+            <i class="fa-solid fa-clock-rotate-left"></i> Order in 30 Seconds
+          </span>
+        </div>
+      </div>
+
+      <!-- Heritage Legacy Footnote -->
+      <footer class="heritage-footer">
+        Reviving the lost recipes of undivided Bengal since 2003 — curated by
+        <strong>Chef Sushanta Sengupta</strong> &amp; <strong>6 Ballygunge Place</strong>.
+      </footer>
     </div>
-  </div>
+  </main>
 
   <script>
     // Live countdown simulator
     let hours = 2, minutes = 44, seconds = 18;
-    const timerEl = document.getElementById('countdown-timer');
+    const hrsEl = document.getElementById('timer-hrs');
+    const minsEl = document.getElementById('timer-mins');
+    const secsEl = document.getElementById('timer-secs');
+    const srTimerEl = document.getElementById('countdown-timer');
+
+    const pad = (val) => String(val).padStart(2, '0');
 
     setInterval(() => {
       seconds--;
@@ -255,14 +958,16 @@
           minutes = 59;
           hours--;
           if (hours < 0) {
-            // Reset to keep demo active
             hours = 2; minutes = 44; seconds = 18;
           }
         }
       }
-      
-      const pad = (val) => String(val).padStart(2, '0');
-      timerEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+
+      const h = pad(hours), m = pad(minutes), s = pad(seconds);
+      hrsEl.textContent = h;
+      minsEl.textContent = m;
+      secsEl.textContent = s;
+      srTimerEl.textContent = `${h}:${m}:${s}`;
     }, 1000);
   </script>
 </body>

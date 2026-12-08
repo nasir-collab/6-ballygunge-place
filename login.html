@@ -3,139 +3,194 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - 6 Ballygunge Place CRM Console</title>
-  <!-- Google Fonts -->
+  <title>Sign In — 6 Ballygunge Place Heritage CRM Console</title>
+  <link rel="icon" type="image/png" href="https://ik.imagekit.io/x0v0dcp2t/images/facv-icon.png">
+
+  <!-- Official 6 Ballygunge Place Heritage Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alice&family=Great+Vibes&family=Halant:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
   <style>
     :root {
-      --primary-color: #25D366;
-      --primary-hover: #1fba58;
-      --bg-main: #0B0E11;
-      --bg-card: #17202B;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --text-main: #F1F5F9;
-      --text-muted: #94A3B8;
-      --font-family-title: 'Outfit', sans-serif;
-      --font-family-body: 'Inter', sans-serif;
+      --crimson: #AD0502;
+      --crimson-dark: #870402;
+      --maroon: #4A0B0A;
+      --terracotta: #C74A34;
+      --ivory: #FEFDF9;
+      --blush: #FFF8F6;
+      --blush-warm: #FFF3EE;
+      --parchment: #F6EFE4;
+      --brass: #B5852A;
+      --brass-light: #D8B05C;
+      --ink: #212121;
+      --ink-soft: #4A403A;
+      --ink-muted: #76685F;
+      --border-brass: rgba(181, 133, 42, 0.30);
+      --font-display: 'Alice', 'Halant', Georgia, serif;
+      --font-heritage: 'Halant', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-bengali: 'Noto Serif Bengali', serif;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: var(--font-family-body);
       min-height: 100vh;
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(199, 74, 52, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(181, 133, 42, 0.14) 0%, transparent 46%),
+        linear-gradient(155deg, #FAF5EC 0%, #F1E5D4 55%, #E9D9C3 100%);
+      color: var(--ink);
+      font-family: var(--font-ui);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 24px 16px;
       position: relative;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Background glow */
-    .glow-bg {
-      position: absolute;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(37, 211, 102, 0.06) 0%, rgba(0,0,0,0) 70%);
+    .alpona-bg {
+      position: fixed;
       pointer-events: none;
-      z-index: 1;
+      opacity: 0.065;
+      z-index: 0;
+      color: var(--crimson);
     }
+    .alpona-bg.tl { top: -110px; left: -110px; width: 320px; height: 320px; }
+    .alpona-bg.br { bottom: -120px; right: -120px; width: 360px; height: 360px; color: var(--brass); opacity: 0.09; }
 
     .login-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 48px 40px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      position: relative;
       z-index: 10;
-      backdrop-filter: blur(10px);
+      width: 100%;
+      max-width: 468px;
+      background-color: var(--ivory);
+      border-radius: 22px;
+      box-shadow:
+        0 28px 65px rgba(62, 24, 14, 0.16),
+        0 6px 20px rgba(62, 24, 14, 0.06);
+      overflow: hidden;
+      animation: reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lal-paar-top {
+      background: linear-gradient(90deg, var(--maroon) 0%, var(--crimson) 50%, var(--maroon) 100%);
+      color: #FDF5E6;
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--brass-light);
+    }
+
+    .login-inner {
+      margin: 12px;
+      padding: 28px 30px 26px;
+      border: 1px solid var(--border-brass);
+      border-radius: 14px;
+      background: radial-gradient(ellipse at top, rgba(255, 244, 241, 0.9) 0%, var(--ivory) 62%);
     }
 
     .brand {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      justify-content: center;
-      margin-bottom: 32px;
+      text-align: center;
+      margin-bottom: 22px;
     }
 
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      background-color: var(--primary-color);
-      color: #0c2312;
-      border-radius: 10px;
-      display: flex;
+    .brand-logo-img {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+      gap: 8px;
+      background: var(--blush-warm);
+      border: 1px solid rgba(173, 5, 2, 0.16);
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 10px;
     }
 
-    .brand-info h2 {
-      font-family: var(--font-family-title);
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1;
-      background: linear-gradient(135deg, #FFF 30%, var(--primary-color) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-eyebrow .bn {
+      font-family: var(--font-bengali);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--crimson);
     }
 
-    .brand-info span {
+    .brand-eyebrow .en {
       font-size: 10px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
       font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--terracotta);
     }
 
     .login-header {
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
     .login-header h1 {
-      font-family: var(--font-family-title);
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 8px;
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 5px;
     }
 
     .login-header p {
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--ink-muted);
+      line-height: 1.45;
     }
 
-    .form-group {
-      margin-bottom: 20px;
-      display: flex;
-      flex-direction: column;
+    .error-alert {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: none;
+      align-items: center;
       gap: 8px;
     }
 
+    .form-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .form-group label {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
+      letter-spacing: 0.7px;
+      color: var(--ink-soft);
     }
 
     .form-input-wrapper {
@@ -147,206 +202,227 @@
     .form-input-wrapper i {
       position: absolute;
       left: 14px;
-      color: var(--text-muted);
+      color: var(--brass);
       font-size: 14px;
     }
 
     .form-control {
       width: 100%;
-      background-color: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-color);
+      background-color: #FFFFFF;
+      border: 1px solid rgba(138, 86, 46, 0.25);
       border-radius: 10px;
-      padding: 14px 14px 14px 40px;
-      color: var(--text-main);
-      font-family: var(--font-family-body);
+      padding: 13px 14px 13px 40px;
+      color: var(--ink);
+      font-family: var(--font-ui);
       font-size: 14px;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
     }
 
     .form-control:focus {
       outline: none;
-      border-color: var(--primary-color);
-      background-color: rgba(255, 255, 255, 0.05);
-      box-shadow: 0 0 10px rgba(37, 211, 102, 0.15);
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px rgba(173, 5, 2, 0.10);
     }
 
     .btn-login {
       width: 100%;
-      background-color: var(--primary-color);
-      color: #0c2312;
-      border: none;
-      border-radius: 10px;
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      color: #FFFDF8;
+      border: 1px solid rgba(216, 176, 92, 0.4);
+      border-radius: 11px;
       padding: 14px;
-      font-family: var(--font-family-body);
-      font-size: 15px;
+      font-family: var(--font-ui);
+      font-size: 14.5px;
       font-weight: 700;
+      letter-spacing: 0.3px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.15);
-      transition: all 0.3s ease;
-      margin-top: 8px;
+      box-shadow: 0 10px 22px rgba(173, 5, 2, 0.24);
+      transition: all 0.25s ease;
+      margin-top: 6px;
     }
 
     .btn-login:hover {
-      background-color: var(--primary-hover);
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(173, 5, 2, 0.32);
     }
 
-    .error-alert {
-      background-color: rgba(239, 68, 68, 0.1);
-      border: 1px solid rgba(239, 68, 68, 0.2);
-      color: #F87171;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 20px;
-      display: none;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Quick login shortcuts */
     .quick-roles {
-      margin-top: 32px;
-      border-top: 1px solid var(--border-color);
-      padding-top: 24px;
+      margin-top: 24px;
+      border-top: 1px dashed var(--border-brass);
+      padding-top: 18px;
     }
 
     .quick-roles h3 {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 16px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
       text-align: center;
     }
 
     .role-buttons {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .role-btn {
       width: 100%;
-      background-color: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 10px 14px;
-      color: var(--text-main);
-      font-family: var(--font-family-body);
+      background-color: #FFFFFF;
+      border: 1px solid rgba(181, 133, 42, 0.26);
+      border-radius: 10px;
+      padding: 10px 13px;
+      color: var(--ink);
+      font-family: var(--font-ui);
       font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 10px;
-      transition: all 0.3s ease;
+      transition: all 0.2s ease;
       text-align: left;
     }
 
     .role-btn:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.15);
+      background-color: var(--blush-warm);
+      border-color: var(--terracotta);
+      transform: translateX(2px);
     }
 
     .role-btn img {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       object-fit: cover;
+      border: 1px solid var(--brass-light);
     }
 
     .role-badge {
       font-size: 10px;
       font-weight: 700;
-      background-color: rgba(255, 255, 255, 0.08);
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
       margin-left: auto;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .role-badge.owner {
-      background-color: rgba(37, 211, 102, 0.1);
-      color: var(--primary-color);
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
     }
 
     .role-badge.agent {
-      background-color: rgba(59, 130, 246, 0.1);
-      color: #60A5FA;
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .heritage-note {
+      margin-top: 18px;
+      text-align: center;
+      font-family: var(--font-heritage);
+      font-size: 12.5px;
+      color: var(--ink-muted);
     }
   </style>
 </head>
 <body>
-  <div class="glow-bg"></div>
+  <svg class="alpona-bg tl" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.4">
+      <circle cx="100" cy="100" r="88" stroke-dasharray="4 4"/>
+      <circle cx="100" cy="100" r="65"/>
+      <circle cx="100" cy="100" r="36"/>
+      <path d="M100 12 C112 45, 112 55, 100 82 C88 55, 88 45, 100 12 Z"/>
+      <path d="M100 188 C112 155, 112 145, 100 118 C88 145, 88 155, 100 188 Z"/>
+      <path d="M12 100 C45 88, 55 88, 82 100 C55 112, 45 112, 12 100 Z"/>
+      <path d="M188 100 C155 88, 145 88, 118 100 C145 112, 155 112, 188 100 Z"/>
+    </g>
+  </svg>
+  <svg class="alpona-bg br" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.4">
+      <circle cx="100" cy="100" r="88" stroke-dasharray="3 5"/>
+      <circle cx="100" cy="100" r="60"/>
+      <path d="M100 16 C114 48, 114 58, 100 84 C86 58, 86 48, 100 16 Z"/>
+      <path d="M100 184 C114 152, 114 142, 100 116 C86 142, 86 152, 100 184 Z"/>
+    </g>
+  </svg>
 
   <div class="login-card">
-    <div class="brand">
-      <div style="width: 40px; height: 40px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 12px; border-radius: 8px; background-color: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
-        <i class="fa-solid fa-utensils" style="color: #DAA520; font-size: 18px;"></i>
-      </div>
-      <div class="brand-info">
-        <h2>6 Ballygunge Place</h2>
-        <span>B2C Console</span>
-      </div>
+    <div class="lal-paar-top">
+      Est. 2003 &nbsp;✦&nbsp; 6 Ballygunge Place &nbsp;✦&nbsp; Heritage CRM
     </div>
 
-    <div class="login-header">
-      <h1>Console Sign In</h1>
-      <p>Enter your B2C console credentials to manage conversations.</p>
-    </div>
-
-    <div class="error-alert" id="login-error">
-      <i class="fa-solid fa-triangle-exclamation"></i>
-      <span id="error-message">Invalid username or password</span>
-    </div>
-
-    <form id="login-form">
-      <div class="form-group">
-        <label>Username</label>
-        <div class="form-input-wrapper">
-          <i class="fa-solid fa-user"></i>
-          <input type="text" class="form-control" placeholder="Enter username..." required id="login-username">
+    <div class="login-inner">
+      <div class="brand">
+        <img src="https://ik.imagekit.io/x0v0dcp2t/images/logo-1.png" alt="6 Ballygunge Place" class="brand-logo-img" onerror="this.style.display='none';">
+        <div class="brand-eyebrow">
+          <span class="bn">নমস্কার • বাঙালির রান্নাঘর</span>
+          <span class="en">B2C Console</span>
         </div>
       </div>
 
-      <div class="form-group">
-        <label>Password</label>
-        <div class="form-input-wrapper">
-          <i class="fa-solid fa-lock"></i>
-          <input type="password" class="form-control" placeholder="••••••••" required id="login-password">
+      <div class="login-header">
+        <h1>Hospitality Console Sign In</h1>
+        <p>Manage guest conversations, heritage orders, catering &amp; 5 Kolkata branches.</p>
+      </div>
+
+      <div class="error-alert" id="login-error">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="error-message">Invalid username or password</span>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label>Username</label>
+          <div class="form-input-wrapper">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" class="form-control" placeholder="Enter username..." required id="login-username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="form-input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" class="form-control" placeholder="••••••••" required id="login-password">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login" id="btn-submit">Sign In to Console</button>
+      </form>
+
+      <!-- Quick login links -->
+      <div class="quick-roles">
+        <h3>Quick Presenter Logins</h3>
+        <div class="role-buttons">
+          <button class="role-btn" data-username="joydeep" data-password="admin">
+            <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=120&auto=format&fit=crop&q=80" alt="Joydeep Sen">
+            <span>Joydeep Sen (General Manager)</span>
+            <span class="role-badge owner">Owner</span>
+          </button>
+          <button class="role-btn" data-username="subhashis" data-password="agent">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&auto=format&fit=crop&q=80" alt="Subhashis Banerjee">
+            <span>Subhashis Banerjee (Support Agent)</span>
+            <span class="role-badge agent">Agent</span>
+          </button>
         </div>
       </div>
 
-      <button type="submit" class="btn-login" id="btn-submit">Sign In</button>
-    </form>
-
-    <!-- Quick login links -->
-    <div class="quick-roles">
-      <h3>Quick Presenter Logins</h3>
-      <div class="role-buttons">
-        <button class="role-btn" data-username="joydeep" data-password="admin">
-          <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=120&auto=format&fit=crop&q=80" alt="Joydeep Sen">
-          <span>Joydeep Sen (General Manager)</span>
-          <span class="role-badge owner">Owner</span>
-        </button>
-        <button class="role-btn" data-username="subhashis" data-password="agent">
-          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=120&auto=format&fit=crop&q=80" alt="Subhashis Banerjee">
-          <span>Subhashis Banerjee (Support Agent)</span>
-          <span class="role-badge agent">Agent</span>
-        </button>
-      </div>
+      <p class="heritage-note">6, Dr. Amiya Bose Sarani, Ballygunge, Kolkata • Ek Tukro Bangaliana</p>
     </div>
   </div>
 
   <script>
-    // Form and input selectors
     const form = document.getElementById('login-form');
     const submitBtn = document.getElementById('btn-submit');
     const errorAlert = document.getElementById('login-error');
     const errorMessage = document.getElementById('error-message');
 
-    // Handle credential login
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
@@ -366,7 +442,6 @@
         const data = await res.json();
 
         if (res.ok && data.success) {
-          // Save session to localStorage
           localStorage.setItem('whatscart_user', JSON.stringify(data.user));
           window.location.href = '/index.html';
         } else {
@@ -377,20 +452,16 @@
         showError('Network error connecting to authentication server.');
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Sign In';
+        submitBtn.textContent = 'Sign In to Console';
       }
     });
 
-    // Handle quick login shortcuts
     document.querySelectorAll('.role-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const username = btn.getAttribute('data-username');
         const password = btn.getAttribute('data-password');
-        
         document.getElementById('login-username').value = username;
         document.getElementById('login-password').value = password;
-        
-        // Auto trigger submit
         form.dispatchEvent(new Event('submit'));
       });
     });

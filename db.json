@@ -1,9 +1,9 @@
 {
   "stats": {
-    "sales": 150940,
+    "sales": 151615,
     "conversion": 5.4,
-    "sessions": 82,
-    "orderCount": 80
+    "sessions": 81,
+    "orderCount": 81
   },
   "products": [
     {
@@ -18,7 +18,43 @@
       "stockStatus": "in_stock",
       "stockCount": 24,
       "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop&q=80",
-      "desc": "Tender prawns cooked in a rich mustard and coconut cream blend, served inside a fresh green coconut shell."
+      "desc": "Tender prawns cooked in a rich mustard and coconut cream blend, served inside a fresh green coconut shell.",
+      "allergens": [
+        "Shellfish / Fish",
+        "Mustard"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "all_day",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 506
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-001",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod2",
@@ -32,7 +68,43 @@
       "stockStatus": "in_stock",
       "stockCount": 18,
       "image": "https://images.unsplash.com/photo-1626132647523-66f5bf380027?w=400&auto=format&fit=crop&q=80",
-      "desc": "The queen of fish, Hilsa, steamed to perfection with a sharp, pungent paste of mustard, poppy seeds, and green chilies."
+      "desc": "The queen of fish, Hilsa, steamed to perfection with a sharp, pungent paste of mustard, poppy seeds, and green chilies.",
+      "allergens": [
+        "Shellfish / Fish",
+        "Mustard"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "lunch_dinner",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 544
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-002",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod3",
@@ -46,7 +118,42 @@
       "stockStatus": "in_stock",
       "stockCount": 30,
       "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=400&auto=format&fit=crop&q=80",
-      "desc": "Velvet-textured mutton pieces slow-cooked over hours in a thick, spicy, dark gravy of caramelized onions and traditional spices."
+      "desc": "Velvet-textured mutton pieces slow-cooked over hours in a thick, spicy, dark gravy of caramelized onions and traditional spices.",
+      "allergens": [
+        "Mustard / Spices"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "festive",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 446
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-003",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod4",
@@ -60,7 +167,43 @@
       "stockStatus": "in_stock",
       "stockCount": 15,
       "image": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&auto=format&fit=crop&q=80",
-      "desc": "Fresh fillet of Bhetki marinated in mustard, coconut, and chili paste, wrapped neatly in banana leaf envelopes and steamed."
+      "desc": "Fresh fillet of Bhetki marinated in mustard, coconut, and chili paste, wrapped neatly in banana leaf envelopes and steamed.",
+      "allergens": [
+        "Shellfish / Fish",
+        "Mustard"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "all_day",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 394
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-004",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod5",
@@ -74,7 +217,43 @@
       "stockStatus": "in_stock",
       "stockCount": 20,
       "image": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop&q=80",
-      "desc": "Giant golda prawns simmered gently in spiced coconut milk, bay leaves, cardamom, and pure golden ghee."
+      "desc": "Giant golda prawns simmered gently in spiced coconut milk, bay leaves, cardamom, and pure golden ghee.",
+      "allergens": [
+        "Shellfish / Fish",
+        "Mustard"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "lunch_dinner",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 499
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-005",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod6",
@@ -88,7 +267,42 @@
       "stockStatus": "in_stock",
       "stockCount": 28,
       "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&auto=format&fit=crop&q=80",
-      "desc": "Dum cooked fragrant long-grain Basmati with tender goat meat, sweet spiced Kolkata potato, and farm-fresh boiled egg."
+      "desc": "Dum cooked fragrant long-grain Basmati with tender goat meat, sweet spiced Kolkata potato, and farm-fresh boiled egg.",
+      "allergens": [
+        "Mustard / Spices"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "festive",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 405
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-006",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod7",
@@ -102,7 +316,42 @@
       "stockStatus": "in_stock",
       "stockCount": 16,
       "image": "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=400&auto=format&fit=crop&q=80",
-      "desc": "Royal heritage platter: Steamed Gobindobhog rice, Basanti Pulao, Luchi, Shukto, Bhetki Paturi, Kosha Mangsho, Chutney & Rosogolla."
+      "desc": "Royal heritage platter: Steamed Gobindobhog rice, Basanti Pulao, Luchi, Shukto, Bhetki Paturi, Kosha Mangsho, Chutney & Rosogolla.",
+      "allergens": [
+        "Mustard / Spices"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "all_day",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 749
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-007",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod8",
@@ -116,7 +365,42 @@
       "stockStatus": "in_stock",
       "stockCount": 8,
       "image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=400&auto=format&fit=crop&q=80",
-      "desc": "Marine banquet feast: Daab Chingri, Bhetki Paturi, Fish Kabiraji, and Chingri Malai Curry served with fragrant saffron rice."
+      "desc": "Marine banquet feast: Daab Chingri, Bhetki Paturi, Fish Kabiraji, and Chingri Malai Curry served with fragrant saffron rice.",
+      "allergens": [
+        "Mustard / Spices"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "lunch_dinner",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 1124
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": false,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-008",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod9",
@@ -130,7 +414,42 @@
       "stockStatus": "in_stock",
       "stockCount": 22,
       "image": "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop&q=80",
-      "desc": "Crispy spiced chana dal diamond cakes simmered in a fragrant ginger, cumin, and whole garam masala golden gravy."
+      "desc": "Crispy spiced chana dal diamond cakes simmered in a fragrant ginger, cumin, and whole garam masala golden gravy.",
+      "allergens": [
+        "Mustard / Spices"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "festive",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 270
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-009",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod10",
@@ -144,7 +463,42 @@
       "stockStatus": "in_stock",
       "stockCount": 19,
       "image": "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&auto=format&fit=crop&q=80",
-      "desc": "Handmade melt-in-mouth fresh paneer chenna dumplings fried golden and stewed with diced potatoes in rich Bengali gravy."
+      "desc": "Handmade melt-in-mouth fresh paneer chenna dumplings fried golden and stewed with diced potatoes in rich Bengali gravy.",
+      "allergens": [
+        "Mustard / Spices"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "all_day",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 296
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-010",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod11",
@@ -158,7 +512,42 @@
       "stockStatus": "in_stock",
       "stockCount": 35,
       "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop&q=80",
-      "desc": "Kolkata sponge rasgullas enveloped in thick reduced kheer and baked to a caramelized, decadent golden crust."
+      "desc": "Kolkata sponge rasgullas enveloped in thick reduced kheer and baked to a caramelized, decadent golden crust.",
+      "allergens": [
+        "Dairy"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "lunch_dinner",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 180
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-011",
+      "catalogSyncStatus": "synced"
     },
     {
       "id": "prod12",
@@ -172,7 +561,42 @@
       "stockStatus": "in_stock",
       "stockCount": 40,
       "image": "https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=400&auto=format&fit=crop&q=80",
-      "desc": "Artisanal slow-churned ice cream infused with pure winter date palm jaggery (Nolen Gur) and roasted cashew praline."
+      "desc": "Artisanal slow-churned ice cream infused with pure winter date palm jaggery (Nolen Gur) and roasted cashew praline.",
+      "allergens": [
+        "Dairy"
+      ],
+      "ingredients": "Authentic Bengali spice blend, cold-pressed mustard oil, fresh local produce",
+      "mealSchedule": "festive",
+      "packagingCharge": 25,
+      "variants": [
+        {
+          "label": "Regular",
+          "priceDelta": 0
+        },
+        {
+          "label": "Family Portion (Serves 4)",
+          "priceDelta": 165
+        }
+      ],
+      "addOns": [
+        {
+          "label": "Steamed Gobindobhog Rice",
+          "price": 140
+        },
+        {
+          "label": "Luchi (4 pcs)",
+          "price": 110
+        }
+      ],
+      "outletAvailability": {
+        "outlet_ballygunge": true,
+        "outlet_saltlake": true,
+        "outlet_parkstreet": true,
+        "outlet_southcity": true,
+        "outlet_newtown": true
+      },
+      "catalogId": "META-CAT-012",
+      "catalogSyncStatus": "synced"
     }
   ],
   "customers": {
@@ -434,8 +858,161 @@
           "time": "9:29 AM",
           "isTemplate": true,
           "templateType": "welcome"
+        },
+        {
+          "sender": "customer",
+          "text": "[Campaign Referral] Sunday Heritage Feast Promo",
+          "time": "6:15 PM"
+        },
+        {
+          "sender": "bot",
+          "text": "👋 Thank you for claiming our Sunday Heritage Feast Promo! Please choose one of our exclusive feast packages below to continue:",
+          "time": "6:15 PM",
+          "isTemplate": true,
+          "templateType": "campaign_packages"
+        },
+        {
+          "sender": "customer",
+          "text": "[Campaign Referral] Sunday Heritage Feast Promo",
+          "time": "10:19 PM"
+        },
+        {
+          "sender": "bot",
+          "text": "👋 Thank you for claiming our Sunday Heritage Feast Promo! Please choose one of our exclusive feast packages below to continue:",
+          "time": "10:19 PM",
+          "isTemplate": true,
+          "templateType": "campaign_packages"
+        },
+        {
+          "sender": "customer",
+          "text": "[Campaign Referral] Sunday Heritage Feast Promo",
+          "time": "10:40 PM"
+        },
+        {
+          "sender": "bot",
+          "text": "🙏 *Namaskar!* Welcome to *6 Ballygunge Place’s Sunday Heritage Feast (রবিবারের মহাভোজ)*.\n\nEvery Bengali Sunday has a story, and authentic food is at its heart. Choose your exclusive heritage spread below to claim your 20% privilege:",
+          "time": "10:40 PM",
+          "isTemplate": true,
+          "templateType": "campaign_packages"
+        },
+        {
+          "sender": "agent",
+          "text": "নমস্কার Anirban Chatterjee! ৬ বালিগঞ্জ প্লেস-এ আপনাকে আন্তরিক স্বাগত। আমাদের খাঁটি বাঙালি রান্নার ঐতিহ্যে আজ আপনি কী গ্রহণ করতে পছন্দ করবেন? আমাদের বিশেষ ডাব চিংড়ি এবং ভাপা ইলিশ আজ অতুলনীয় স্বাদে তৈরি হয়েছে। আপনার ঠিকানায় আমরা অতি দ্রুত পৌঁছে দেব! 🌺",
+          "time": "10:41 PM"
+        },
+        {
+          "sender": "customer",
+          "text": "Hello",
+          "time": "10:41 PM"
+        },
+        {
+          "sender": "bot",
+          "text": "🤖 Nomoshkar! Welcome to *6 Ballygunge Place*. I am your AI Dining Concierge. You can ask me about live order tracking, menu recommendations (like Daab Chingri & Bhapa Ilish), or tap below to browse our live dining catalog!",
+          "time": "10:41 PM",
+          "isTemplate": true,
+          "templateType": "welcome"
+        },
+        {
+          "sender": "bot",
+          "text": "✨ *A Taste of Bengal Is On Its Way!*\n\nNamaskar *Anirban Chatterjee*, your order *#W-1769* for *Daab Chingri* is confirmed. Thank you for bringing the flavours of *6 Ballygunge Place* to your table.\n\n🍲 *Live Heritage Order Journey*:\n• Tracking ID: *6BP-TRK-914146*\n• Stage: *Confirmed → Preparing at Ballygunge Kitchen*\n• Est. Arrival: *35 minutes*\n\nWe will keep you updated at every step. *Shubho Bhojon!*",
+          "time": "10:41 PM"
+        },
+        {
+          "sender": "bot",
+          "text": "🔥 *Order Accepted & Being Prepared!*\n\nNamaskar Anirban Chatterjee, our Ballygunge Kitchen has accepted your order *#W-1769*. Good things take time, especially when tradition meets flavour!",
+          "time": "10:57 PM",
+          "isTemplate": true,
+          "templateType": "order_preparing"
+        },
+        {
+          "sender": "bot",
+          "text": "🙏 *Order Placed — Your Bengali food journey begins!*\n\nNamaskar Anirban Chatterjee, we have received your order *#W-1769* (Daab Chingri) at *6 Ballygunge Place*. Our kitchen will confirm shortly.",
+          "time": "10:58 PM",
+          "isTemplate": true,
+          "templateType": "order_received"
+        },
+        {
+          "sender": "bot",
+          "text": "🍲 *Order Ready for Dispatch!*\n\nNamaskar Anirban Chatterjee, your order *#W-1769* has passed our Ballygunge Kitchen quality check and is packed piping hot in heritage thermal packaging.",
+          "time": "10:58 PM",
+          "isTemplate": true,
+          "templateType": "order_ready_dispatch"
+        },
+        {
+          "sender": "bot",
+          "text": "🛵 *Out for Delivery!*\n\nYour favourite Bengali flavours from *6 Ballygunge Place* (Order *#W-1769*) are on their way. Get the table ready!",
+          "time": "10:59 PM",
+          "isTemplate": true,
+          "templateType": "order_ready_dispatch"
+        },
+        {
+          "sender": "bot",
+          "text": "✨ *Shubho Bhojon! Order Delivered!*\n\nNamaskar Anirban Chatterjee, your order *#W-1769* has been delivered. We hope every bite brings warmth, happiness, and the unmistakable taste of Bengal to your table.",
+          "time": "10:59 PM",
+          "isTemplate": true,
+          "templateType": "order_delivered"
+        },
+        {
+          "sender": "bot",
+          "text": "✨ *Shubho Bhojon! Order Delivered!*\n\nNamaskar Anirban Chatterjee, your order *#W-1769* has been delivered. We hope every bite brings warmth, happiness, and the unmistakable taste of Bengal to your table.",
+          "time": "10:59 PM",
+          "isTemplate": true,
+          "templateType": "order_delivered"
         }
-      ]
+      ],
+      "memberId": "6BP-FC-1042",
+      "fanClubStatus": "active",
+      "fanClubTier": "Heritage Gold",
+      "joinSource": "WhatsApp Menu",
+      "preferredOutlet": "outlet_ballygunge",
+      "birthday": "1988-12-14",
+      "language": "English / Bengali",
+      "addresses": [
+        "42 Hindustan Park, Gariahat, Kolkata 700029"
+      ],
+      "tags": [
+        "VIP",
+        "Seafood Lover",
+        "WhatsApp Buyer"
+      ],
+      "segments": [
+        "High Spenders",
+        "Frequent Visitors",
+        "Delivery Customers"
+      ],
+      "loyaltyPoints": 1420,
+      "lifetimeSpend": 38450,
+      "visitCount": 16,
+      "assignedAgent": "Joydeep Sen",
+      "queue": "assigned_to_me",
+      "consent": {
+        "marketingOptIn": true,
+        "source": "WhatsApp Opt-in Flow",
+        "date": "2026-03-18",
+        "channels": [
+          "whatsapp",
+          "email"
+        ],
+        "suppressionHistory": []
+      },
+      "privateNotes": [
+        {
+          "id": "N-1",
+          "author": "Joydeep Sen",
+          "time": "2026-12-07",
+          "text": "Prefers less spicy mustard paste for Bhapa Ilish."
+        }
+      ],
+      "followUps": [
+        {
+          "id": "FU-1",
+          "title": "Send Birthday Hilsa Feast offer (Dec 14)",
+          "due": "2026-12-12",
+          "owner": "Joydeep Sen",
+          "status": "open"
+        }
+      ],
+      "unread": 6
     },
     "priyanka": {
       "id": "priyanka",
@@ -519,7 +1096,41 @@
           "isTemplate": true,
           "templateType": "welcome"
         }
-      ]
+      ],
+      "memberId": "6BP-FC-1089",
+      "fanClubStatus": "active",
+      "fanClubTier": "Royal Silver",
+      "joinSource": "Dine-in QR",
+      "preferredOutlet": "outlet_saltlake",
+      "birthday": "1992-04-22",
+      "language": "English",
+      "addresses": [
+        "CD-148 Salt Lake Sector I, Kolkata 700064"
+      ],
+      "tags": [
+        "Corporate",
+        "Weekend Diner"
+      ],
+      "segments": [
+        "Dining Customers",
+        "Corporate Clients"
+      ],
+      "loyaltyPoints": 680,
+      "lifetimeSpend": 19200,
+      "visitCount": 9,
+      "assignedAgent": "Unassigned",
+      "queue": "unassigned",
+      "consent": {
+        "marketingOptIn": true,
+        "source": "Table QR Registration",
+        "date": "2026-06-11",
+        "channels": [
+          "whatsapp"
+        ],
+        "suppressionHistory": []
+      },
+      "privateNotes": [],
+      "followUps": []
     },
     "rahul": {
       "id": "rahul",
@@ -549,66 +1160,364 @@
           "sender": "bot",
           "text": "🔌 *Joydeep Sen* has taken over the chat. Automated assistant is paused.",
           "time": "4:07 PM"
+        },
+        {
+          "sender": "bot",
+          "text": "🙏 *Kitchen Delay Notice & Complimentary Treat*\n\nDear Guest, our master chefs are preparing your authentic slow-cooked meal with perfection. To thank you for your patience, we have added a complimentary portion of *Baked Rosogolla* to your order on the house! 🍮",
+          "time": "11:08 AM",
+          "isTemplate": true,
+          "templateType": "kitchen_delay"
+        },
+        {
+          "sender": "agent",
+          "text": "👋 Hello! Joydeep Sen here, GM of 6 Ballygunge Place. How may I personalize your heritage dining experience today?",
+          "time": "10:21 PM"
+        },
+        {
+          "sender": "customer",
+          "text": "Hello",
+          "time": "10:21 PM"
+        },
+        {
+          "sender": "bot",
+          "text": "🤖 Nomoshkar! Welcome to *6 Ballygunge Place*. I am your AI Dining Concierge. You can ask me about live order tracking, menu recommendations (like Daab Chingri & Bhapa Ilish), or tap below to browse our live dining catalog!",
+          "time": "10:21 PM",
+          "isTemplate": true,
+          "templateType": "welcome"
+        },
+        {
+          "sender": "bot",
+          "text": "🔌 *Joydeep Sen* has taken over the chat. Automated assistant is paused.",
+          "time": "10:21 PM"
         }
-      ]
+      ],
+      "memberId": "6BP-FC-1115",
+      "fanClubStatus": "active",
+      "fanClubTier": "Member",
+      "joinSource": "Website",
+      "preferredOutlet": "outlet_parkstreet",
+      "birthday": "1985-08-09",
+      "language": "Bengali",
+      "addresses": [
+        "22 Loudon Street, Park Street, Kolkata 700017"
+      ],
+      "tags": [
+        "Thali Fan",
+        "Takeaway"
+      ],
+      "segments": [
+        "Delivery Customers",
+        "Frequent Visitors"
+      ],
+      "loyaltyPoints": 340,
+      "lifetimeSpend": 11800,
+      "visitCount": 6,
+      "assignedAgent": "Support Team",
+      "queue": "team_queue",
+      "consent": {
+        "marketingOptIn": false,
+        "source": "WhatsApp STOP",
+        "date": "2026-11-02",
+        "channels": [],
+        "suppressionHistory": [
+          {
+            "date": "2026-11-02",
+            "reason": "Customer opted out of promo broadcasts"
+          }
+        ]
+      },
+      "privateNotes": [],
+      "followUps": []
     }
   },
   "orders": [
     {
-      "id": "#W-7079",
-      "customer": "Priyanka Sen",
-      "products": "Daab Chingri, Bhapa Ilish",
-      "status": "paid",
-      "total": "₹1370.00",
-      "source": "chatbot"
-    },
-    {
-      "id": "#W-7355",
+      "id": "#W-1769",
       "customer": "Anirban Chatterjee",
-      "products": "Daab Chingri, Bhapa Ilish",
-      "status": "paid",
-      "total": "₹1370.00",
-      "source": "chatbot"
-    },
-    {
-      "id": "#W-3916",
-      "customer": "Anirban Chatterjee",
-      "products": "Daab Chingri × 2",
-      "status": "paid",
-      "total": "₹1290.00",
-      "source": "chatbot"
-    },
-    {
-      "id": "#W-2728",
-      "customer": "Anirban Chatterjee",
-      "products": "Grand Bengali Non-Veg Thali × 1",
-      "status": "paid",
-      "total": "₹999.00",
-      "source": "chatbot"
-    },
-    {
-      "id": "#W-9842",
-      "customer": "Anirban Chatterjee",
-      "products": "Bhetki Paturi × 2",
-      "status": "paid",
-      "total": "₹1050.00",
-      "source": "chatbot"
-    },
-    {
-      "id": "#W-9841",
-      "customer": "Priyanka Sen",
-      "products": "Kosha Mangsho × 1",
-      "status": "pending",
-      "total": "₹595.00",
-      "source": "agent"
-    },
-    {
-      "id": "#W-9840",
-      "customer": "Rahul Banerjee",
-      "products": "Bhapa Ilish × 3",
+      "products": "Daab Chingri",
       "status": "shipped",
-      "total": "₹2175.00",
-      "source": "chatbot"
+      "total": "₹675.00",
+      "source": "chatbot",
+      "orderStatus": "completed",
+      "timeline": [
+        {
+          "time": "10:57 PM",
+          "event": "Updated status → Order: accepted, Payment: undefined, Delivery: undefined"
+        },
+        {
+          "time": "10:58 PM",
+          "event": "Updated status → Order: placed, Payment: undefined, Delivery: undefined"
+        },
+        {
+          "time": "10:58 PM",
+          "event": "Updated status → Order: ready, Payment: undefined, Delivery: undefined"
+        },
+        {
+          "time": "10:59 PM",
+          "event": "Updated status → Order: out_for_delivery, Payment: undefined, Delivery: out_for_delivery"
+        },
+        {
+          "time": "10:59 PM",
+          "event": "Updated status → Order: delivered, Payment: undefined, Delivery: delivered"
+        },
+        {
+          "time": "10:59 PM",
+          "event": "Updated status → Order: completed, Payment: undefined, Delivery: delivered"
+        }
+      ],
+      "deliveryStatus": "delivered"
+    },
+    {
+      "id": "#W-9851",
+      "customerId": "anirban",
+      "customer": "Anirban Chatterjee",
+      "outletId": "outlet_ballygunge",
+      "channel": "whatsapp",
+      "orderType": "delivery",
+      "items": [
+        {
+          "productId": "prod1",
+          "name": "Daab Chingri",
+          "qty": 1,
+          "unitPrice": 675
+        },
+        {
+          "productId": "prod2",
+          "name": "Bhapa Ilish",
+          "qty": 1,
+          "unitPrice": 725
+        }
+      ],
+      "products": "Daab Chingri × 1, Bhapa Ilish × 1",
+      "subtotal": 1400,
+      "tax": 70,
+      "packagingTotal": 50,
+      "deliveryFee": 0,
+      "discount": 0,
+      "totalAmount": 1520,
+      "total": "₹1520.00",
+      "paymentMethod": "upi",
+      "orderStatus": "new",
+      "paymentStatus": "paid",
+      "deliveryStatus": "unassigned",
+      "status": "paid",
+      "source": "whatsapp",
+      "rider": null,
+      "kitchenNotes": "Less spicy mustard paste on Bhapa Ilish",
+      "createdAt": "2026-12-08T16:55:00+05:30",
+      "timeline": [
+        {
+          "time": "4:55 PM",
+          "event": "Order placed via WhatsApp Checkout"
+        },
+        {
+          "time": "4:56 PM",
+          "event": "UPI Payment verified (₹1,520) — awaiting kitchen acceptance"
+        }
+      ]
+    },
+    {
+      "id": "#W-9850",
+      "customerId": "priyanka",
+      "customer": "Priyanka Sen",
+      "outletId": "outlet_saltlake",
+      "channel": "whatsapp",
+      "orderType": "delivery",
+      "items": [
+        {
+          "productId": "prod3",
+          "name": "Kosha Mangsho",
+          "qty": 2,
+          "unitPrice": 595
+        },
+        {
+          "productId": "prod11",
+          "name": "Baked Rosogolla",
+          "qty": 2,
+          "unitPrice": 240
+        }
+      ],
+      "products": "Kosha Mangsho × 2, Baked Rosogolla × 2",
+      "subtotal": 1670,
+      "tax": 84,
+      "packagingTotal": 80,
+      "deliveryFee": 0,
+      "discount": 150,
+      "totalAmount": 1684,
+      "total": "₹1684.00",
+      "paymentMethod": "card",
+      "orderStatus": "preparing",
+      "paymentStatus": "paid",
+      "deliveryStatus": "assigned",
+      "status": "paid",
+      "source": "whatsapp",
+      "rider": {
+        "name": "Raju Mondal",
+        "provider": "6BP Fleet",
+        "phone": "+91 98310 55412",
+        "eta": "18 mins"
+      },
+      "kitchenNotes": "Pack gravy separately",
+      "createdAt": "2026-12-08T16:30:00+05:30",
+      "timeline": [
+        {
+          "time": "4:30 PM",
+          "event": "Order placed via WhatsApp"
+        },
+        {
+          "time": "4:31 PM",
+          "event": "Card payment verified (₹1,684)"
+        },
+        {
+          "time": "4:34 PM",
+          "event": "Kitchen accepted — preparing"
+        }
+      ]
+    },
+    {
+      "id": "#W-9849",
+      "customerId": "rahul",
+      "customer": "Rahul Banerjee",
+      "outletId": "outlet_parkstreet",
+      "channel": "website",
+      "orderType": "takeaway",
+      "items": [
+        {
+          "productId": "prod7",
+          "name": "Grand Bengali Non-Veg Thali",
+          "qty": 2,
+          "unitPrice": 999
+        }
+      ],
+      "products": "Grand Bengali Non-Veg Thali × 2",
+      "subtotal": 1998,
+      "tax": 100,
+      "packagingTotal": 50,
+      "deliveryFee": 0,
+      "discount": 0,
+      "totalAmount": 2148,
+      "total": "₹2148.00",
+      "paymentMethod": "upi",
+      "orderStatus": "ready",
+      "paymentStatus": "paid",
+      "deliveryStatus": "not_applicable",
+      "status": "paid",
+      "source": "website",
+      "rider": null,
+      "kitchenNotes": "Customer pickup at 5:30 PM",
+      "createdAt": "2026-12-08T16:15:00+05:30",
+      "timeline": [
+        {
+          "time": "4:15 PM",
+          "event": "Website takeaway order placed"
+        },
+        {
+          "time": "4:16 PM",
+          "event": "UPI payment verified"
+        },
+        {
+          "time": "4:42 PM",
+          "event": "Ready at pickup counter"
+        }
+      ]
+    },
+    {
+      "id": "#D-4412",
+      "customerId": "sanjay",
+      "customer": "Sanjay Dutta",
+      "outletId": "outlet_ballygunge",
+      "channel": "dine_in",
+      "orderType": "dine_in",
+      "tableNo": "T-04",
+      "items": [
+        {
+          "productId": "prod8",
+          "name": "Royal Seafood Platter",
+          "qty": 1,
+          "unitPrice": 1499
+        },
+        {
+          "productId": "prod6",
+          "name": "Kolkata Mutton Biryani",
+          "qty": 2,
+          "unitPrice": 540
+        }
+      ],
+      "products": "Royal Seafood Platter × 1, Kolkata Mutton Biryani × 2",
+      "subtotal": 2579,
+      "tax": 129,
+      "packagingTotal": 0,
+      "deliveryFee": 0,
+      "discount": 200,
+      "totalAmount": 2508,
+      "total": "₹2508.00",
+      "paymentMethod": "card",
+      "orderStatus": "accepted",
+      "paymentStatus": "unpaid",
+      "deliveryStatus": "not_applicable",
+      "status": "pending",
+      "source": "table_qr",
+      "rider": null,
+      "kitchenNotes": "Table T-04 — serve platter first",
+      "createdAt": "2026-12-08T16:40:00+05:30",
+      "timeline": [
+        {
+          "time": "4:40 PM",
+          "event": "Table QR order placed at T-04"
+        },
+        {
+          "time": "4:42 PM",
+          "event": "Accepted by Ballygunge Kitchen"
+        }
+      ]
+    },
+    {
+      "id": "#W-9848",
+      "customerId": "anirban",
+      "customer": "Anirban Chatterjee",
+      "outletId": "outlet_newtown",
+      "channel": "swiggy",
+      "orderType": "delivery",
+      "items": [
+        {
+          "productId": "prod4",
+          "name": "Bhetki Paturi",
+          "qty": 2,
+          "unitPrice": 525
+        }
+      ],
+      "products": "Bhetki Paturi × 2",
+      "subtotal": 1050,
+      "tax": 53,
+      "packagingTotal": 50,
+      "deliveryFee": 0,
+      "discount": 0,
+      "totalAmount": 1153,
+      "total": "₹1153.00",
+      "paymentMethod": "aggregator_prepaid",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "deliveryStatus": "delivered",
+      "status": "shipped",
+      "source": "swiggy",
+      "rider": {
+        "name": "Subrata Das",
+        "provider": "Swiggy",
+        "phone": "+91 98309 11220",
+        "eta": "Delivered"
+      },
+      "kitchenNotes": "",
+      "createdAt": "2026-12-08T14:10:00+05:30",
+      "timeline": [
+        {
+          "time": "2:10 PM",
+          "event": "Swiggy order synced"
+        },
+        {
+          "time": "2:48 PM",
+          "event": "Delivered with proof of handover"
+        }
+      ]
     }
   ],
   "outlets": [
@@ -619,10 +1528,22 @@
       "location": "6 Ballygunge Place, Ballygunge, Kolkata 700019",
       "manager": "Joydeep Sen",
       "phone": "+91 98300 11221",
-      "targetDaily": 150000,
+      "targetDaily": 165000,
       "currentShift": "Evening Dinner Rush",
       "type": "Dine-in & Heritage Catering",
-      "isFlagship": true
+      "isFlagship": true,
+      "hours": "12:00 PM – 10:30 PM",
+      "deliveryZones": [
+        "Ballygunge",
+        "Gariahat",
+        "Alipore",
+        "Southern Avenue",
+        "Kalighat"
+      ],
+      "gstin": "19AABCS6291K1Z5",
+      "receiptHeader": "6 Ballygunge Place — Heritage Flagship",
+      "seatingCapacity": 96,
+      "active": true
     },
     {
       "id": "outlet_saltlake",
@@ -631,10 +1552,21 @@
       "location": "Block EP & GP, Sector V, Salt Lake, Kolkata 700091",
       "manager": "Subhasish Roy",
       "phone": "+91 98301 44552",
-      "targetDaily": 120000,
+      "targetDaily": 135000,
       "currentShift": "Corporate Dinner",
       "type": "Buffet & Express Delivery",
-      "isFlagship": false
+      "isFlagship": false,
+      "hours": "12:00 PM – 10:30 PM",
+      "deliveryZones": [
+        "Sector V",
+        "Salt Lake",
+        "Kankurgachi",
+        "Lake Town"
+      ],
+      "gstin": "19AABCS6291K1Z5",
+      "receiptHeader": "6 Ballygunge Place — Salt Lake Sector V",
+      "seatingCapacity": 84,
+      "active": true
     },
     {
       "id": "outlet_parkstreet",
@@ -643,10 +1575,21 @@
       "location": "18 Park Street, Kolkata 700016",
       "manager": "Debashis Mukherjee",
       "phone": "+91 98302 77883",
-      "targetDaily": 135000,
+      "targetDaily": 145000,
       "currentShift": "Dinner Service",
       "type": "Fine Dining & Bar",
-      "isFlagship": false
+      "isFlagship": false,
+      "hours": "12:00 PM – 11:00 PM",
+      "deliveryZones": [
+        "Park Street",
+        "Camac Street",
+        "Theatre Road",
+        "Esplanade"
+      ],
+      "gstin": "19AABCS6291K1Z5",
+      "receiptHeader": "6 Ballygunge Place — Park Street",
+      "seatingCapacity": 78,
+      "active": true
     },
     {
       "id": "outlet_southcity",
@@ -655,10 +1598,21 @@
       "location": "375 Prince Anwar Shah Road, Kolkata 700068",
       "manager": "Moumita Ghosh",
       "phone": "+91 98303 99004",
-      "targetDaily": 95000,
+      "targetDaily": 105000,
       "currentShift": "Mall Evening Rush",
       "type": "Express Counter & Takeaway",
-      "isFlagship": false
+      "isFlagship": false,
+      "hours": "11:30 AM – 10:30 PM",
+      "deliveryZones": [
+        "Jadavpur",
+        "Tollygunge",
+        "Golf Green",
+        "Prince Anwar Shah"
+      ],
+      "gstin": "19AABCS6291K1Z5",
+      "receiptHeader": "6 Ballygunge Place — South City Mall",
+      "seatingCapacity": 52,
+      "active": true
     },
     {
       "id": "outlet_newtown",
@@ -667,168 +1621,1610 @@
       "location": "City Centre II & Eco Park Zone, New Town, Kolkata 700156",
       "manager": "Arindam Bhattacharya",
       "phone": "+91 98304 33225",
-      "targetDaily": 85000,
+      "targetDaily": 95000,
       "currentShift": "Family Dinner",
       "type": "Dine-in & Cloud Kitchen",
-      "isFlagship": false
-    },
-    {
-      "id": "outlet_whatsapp",
-      "name": "WhatsApp Direct & Central Cloud Hub",
-      "code": "6BP-WAC",
-      "location": "Central Commissary, Gariahat, Kolkata 700029",
-      "manager": "Amit Roy (Digital Concierge)",
-      "phone": "+91 90073 78887",
-      "targetDaily": 75000,
-      "currentShift": "Active 24/7 Conversational",
-      "type": "Conversational eCommerce & Catering",
-      "isFlagship": false
+      "isFlagship": false,
+      "hours": "12:00 PM – 10:30 PM",
+      "deliveryZones": [
+        "New Town AA1",
+        "New Town AA2",
+        "Rajarhat",
+        "Chinar Park"
+      ],
+      "gstin": "19AABCS6291K1Z5",
+      "receiptHeader": "6 Ballygunge Place — New Town",
+      "seatingCapacity": 64,
+      "active": true
     }
   ],
   "dailyCollections": [
     {
-      "id": "COL-20260913-BLG",
+      "id": "COL-20261208-BLG",
       "outletId": "outlet_ballygunge",
       "outletName": "Ballygunge Flagship (6 Ballygunge Place)",
-      "date": "2026-09-13",
+      "date": "2026-12-08",
+      "openingCash": 10000,
       "cash": 38400,
-      "upi": 56200,
-      "card": 42800,
-      "onlineDelivery": 18400,
-      "grossTotal": 155800,
+      "upi": 68200,
+      "card": 49800,
+      "bankTransfer": 12000,
+      "aggregatorPrepaid": 14600,
+      "paymentMethodBreakdown": {
+        "cash": 38400,
+        "upi": 68200,
+        "card": 49800,
+        "bankTransfer": 12000,
+        "aggregatorPrepaid": 14600
+      },
+      "channelBreakdown": {
+        "dineIn": 98500,
+        "whatsapp": 34200,
+        "website": 14700,
+        "swiggy": 14600,
+        "takeaway": 9000,
+        "catering": 12000
+      },
+      "grossTotal": 183000,
       "expenses": 4200,
-      "netDeposit": 151600,
-      "target": 150000,
+      "countedCash": 44200,
+      "variance": 0,
+      "netDeposit": 178800,
+      "target": 165000,
       "status": "settled",
+      "locked": true,
       "settledBy": "Joydeep Sen (General Manager)",
       "settledAt": "10:45 PM",
-      "notes": "Pujor special advance bookings received. Fresh Daab coconut batch replenished.",
+      "notes": "Winter feast advance bookings & strong WhatsApp direct checkout routed to Ballygunge kitchen.",
       "denominations": {
         "100": 8,
         "200": 18,
         "500": 68,
         "coins": 0
-      }
+      },
+      "reopenHistory": []
     },
     {
-      "id": "COL-20260913-SLK",
+      "id": "COL-20261208-SLK",
       "outletId": "outlet_saltlake",
       "outletName": "Salt Lake (Sector V IT Hub)",
-      "date": "2026-09-13",
+      "date": "2026-12-08",
+      "openingCash": 8000,
       "cash": 22100,
-      "upi": 48500,
-      "card": 34200,
-      "onlineDelivery": 21600,
-      "grossTotal": 126400,
+      "upi": 58500,
+      "card": 39200,
+      "bankTransfer": 8500,
+      "aggregatorPrepaid": 16100,
+      "paymentMethodBreakdown": {
+        "cash": 22100,
+        "upi": 58500,
+        "card": 39200,
+        "bankTransfer": 8500,
+        "aggregatorPrepaid": 16100
+      },
+      "channelBreakdown": {
+        "dineIn": 76000,
+        "whatsapp": 28400,
+        "website": 10400,
+        "swiggy": 16100,
+        "takeaway": 5000,
+        "catering": 8500
+      },
+      "grossTotal": 144400,
       "expenses": 2800,
-      "netDeposit": 123600,
-      "target": 120000,
+      "countedCash": 27300,
+      "variance": 0,
+      "netDeposit": 141600,
+      "target": 135000,
       "status": "settled",
+      "locked": true,
       "settledBy": "Subhasish Roy",
       "settledAt": "10:30 PM",
-      "notes": "Large TCS corporate team buffet booked for Friday.",
+      "notes": "TCS corporate team lunch settled via bank transfer; WhatsApp delivery orders peaked at 8 PM.",
       "denominations": {
         "100": 7,
         "200": 12,
         "500": 38,
         "coins": 0
-      }
+      },
+      "reopenHistory": []
     },
     {
-      "id": "COL-20260913-PKS",
+      "id": "COL-20261208-PKS",
       "outletId": "outlet_parkstreet",
       "outletName": "Park Street Heritage",
-      "date": "2026-09-13",
+      "date": "2026-12-08",
+      "openingCash": 8000,
       "cash": 28600,
-      "upi": 51400,
-      "card": 44900,
-      "onlineDelivery": 14200,
-      "grossTotal": 139100,
+      "upi": 56400,
+      "card": 48900,
+      "bankTransfer": 0,
+      "aggregatorPrepaid": 11200,
+      "paymentMethodBreakdown": {
+        "cash": 28600,
+        "upi": 56400,
+        "card": 48900,
+        "bankTransfer": 0,
+        "aggregatorPrepaid": 11200
+      },
+      "channelBreakdown": {
+        "dineIn": 96400,
+        "whatsapp": 22500,
+        "website": 9800,
+        "swiggy": 11200,
+        "takeaway": 5200,
+        "catering": 0
+      },
+      "grossTotal": 145100,
       "expenses": 3100,
-      "netDeposit": 136000,
-      "target": 135000,
+      "countedCash": 33100,
+      "variance": -400,
+      "netDeposit": 142000,
+      "target": 145000,
       "status": "pending_audit",
+      "locked": false,
       "settledBy": "Debashis Mukherjee",
       "settledAt": "10:50 PM",
-      "notes": "Evening rush strong; EDC batch 2 slip reconciliation in progress.",
+      "notes": "₹400 cash drawer variance flagged for manager review; EDC batch 2 reconciliation pending.",
       "denominations": {
         "100": 4,
         "200": 11,
         "500": 52,
         "coins": 0
-      }
+      },
+      "reopenHistory": []
     },
     {
-      "id": "COL-20260913-SCM",
+      "id": "COL-20261208-SCM",
       "outletId": "outlet_southcity",
       "outletName": "South City Mall",
-      "date": "2026-09-13",
+      "date": "2026-12-08",
+      "openingCash": 5000,
       "cash": 16400,
-      "upi": 41200,
-      "card": 26500,
-      "onlineDelivery": 12800,
-      "grossTotal": 96900,
+      "upi": 48200,
+      "card": 29500,
+      "bankTransfer": 0,
+      "aggregatorPrepaid": 10800,
+      "paymentMethodBreakdown": {
+        "cash": 16400,
+        "upi": 48200,
+        "card": 29500,
+        "bankTransfer": 0,
+        "aggregatorPrepaid": 10800
+      },
+      "channelBreakdown": {
+        "dineIn": 48200,
+        "whatsapp": 21800,
+        "website": 6400,
+        "swiggy": 10800,
+        "takeaway": 17700,
+        "catering": 0
+      },
+      "grossTotal": 104900,
       "expenses": 1500,
-      "netDeposit": 95400,
-      "target": 95000,
+      "countedCash": 19900,
+      "variance": 0,
+      "netDeposit": 103400,
+      "target": 105000,
       "status": "settled",
+      "locked": true,
       "settledBy": "Moumita Ghosh",
       "settledAt": "10:15 PM",
-      "notes": "Weekend family takeaway footfall exceeded expectations.",
+      "notes": "Strong mall takeaway & WhatsApp pickup orders.",
       "denominations": {
         "100": 4,
         "200": 10,
         "500": 28,
         "coins": 0
-      }
+      },
+      "reopenHistory": []
     },
     {
-      "id": "COL-20260913-NTN",
+      "id": "COL-20261208-NTN",
       "outletId": "outlet_newtown",
       "outletName": "New Town (Action Area 1)",
-      "date": "2026-09-13",
+      "date": "2026-12-08",
+      "openingCash": 5000,
       "cash": 18500,
-      "upi": 41200,
-      "card": 26000,
-      "onlineDelivery": 16500,
-      "grossTotal": 102200,
+      "upi": 47200,
+      "card": 28000,
+      "bankTransfer": 4500,
+      "aggregatorPrepaid": 13500,
+      "paymentMethodBreakdown": {
+        "cash": 18500,
+        "upi": 47200,
+        "card": 28000,
+        "bankTransfer": 4500,
+        "aggregatorPrepaid": 13500
+      },
+      "channelBreakdown": {
+        "dineIn": 56200,
+        "whatsapp": 24500,
+        "website": 7500,
+        "swiggy": 13500,
+        "takeaway": 5500,
+        "catering": 4500
+      },
+      "grossTotal": 111700,
       "expenses": 1200,
-      "netDeposit": 101000,
-      "target": 85000,
-      "status": "settled",
+      "countedCash": 22300,
+      "variance": 0,
+      "netDeposit": 110500,
+      "target": 95000,
+      "status": "open",
+      "locked": false,
       "settledBy": "Arindam Bhattacharya",
-      "settledAt": "11:32 PM",
-      "notes": "Evening shift settled and verified by auditor.",
+      "settledAt": "In Progress",
+      "notes": "Evening shift active; Eco Park family orders coming via WhatsApp.",
       "denominations": {
         "100": 5,
         "200": 15,
         "500": 30,
         "coins": 0
+      },
+      "reopenHistory": []
+    }
+  ],
+  "corporateAccounts": [
+    {
+      "id": "CORP-01",
+      "companyName": "TCS Kolkata — Gitanjali Park",
+      "gstin": "19AAACT2727Q1Z1",
+      "billingAddress": "Action Area II, New Town, Kolkata 700156",
+      "creditLimit": 250000,
+      "creditTerms": "Net 15 Days",
+      "outstandingBalance": 48500,
+      "authorisedBuyers": [
+        {
+          "name": "Priyanka Sen",
+          "role": "Admin Lead",
+          "phone": "+91 98301 22901"
+        },
+        {
+          "name": "Souvik Mitra",
+          "role": "HR Events",
+          "phone": "+91 98302 88120"
+        }
+      ],
+      "status": "approved",
+      "preferredOutlet": "outlet_saltlake"
+    },
+    {
+      "id": "CORP-02",
+      "companyName": "Bengal Chamber of Commerce",
+      "gstin": "19AABCB1102M1Z4",
+      "billingAddress": "6 Netaji Subhas Road, Kolkata 700001",
+      "creditLimit": 400000,
+      "creditTerms": "Net 30 Days",
+      "outstandingBalance": 0,
+      "authorisedBuyers": [
+        {
+          "name": "Sanjay Dutta",
+          "role": "Executive Secretary",
+          "phone": "+91 98300 77812"
+        }
+      ],
+      "status": "approved",
+      "preferredOutlet": "outlet_ballygunge"
+    }
+  ],
+  "templates": [
+    {
+      "id": "TPL-01",
+      "name": "welcome_fan_club",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Namaskar {{1}}! Welcome to the 6 Ballygunge Place Fan Club ({{2}}). Every Bengali celebration has a story, and food is at its heart. Tap below to explore your heritage dining privileges & Bangalir Rannaghor specials."
+    },
+    {
+      "id": "TPL-02",
+      "name": "order_status_update",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Namaskar! Update on your 6 Ballygunge Place feast {{1}}: Your order is now *{{2}}*. Estimated arrival: {{3}}. Crafted with authentic Bengali warmth and Atithyeota."
+    },
+    {
+      "id": "TPL-03",
+      "name": "payment_link_reminder",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Namaskar {{1}}, your curated 6 Ballygunge Place feast (₹{{2}}) awaits confirmation. Complete your secure heritage checkout here: {{3}}"
+    },
+    {
+      "id": "TPL-04",
+      "name": "reservation_confirmed",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Namaskar {{1}}! Your table for {{4}} at 6 Ballygunge Place ({{2}}) on {{3}} is confirmed. We look forward to welcoming you with timeless Bengali Atithyeota."
+    },
+    {
+      "id": "TPL-05",
+      "name": "catering_quote_ready",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Namaskar {{1}}, every Bengali celebration deserves unforgettable flavours. Your bespoke 6 Ballygunge Place catering proposal {{2}} (₹{{3}}) is ready for your review."
+    },
+    {
+      "id": "TPL-06",
+      "name": "birthday_heritage_offer",
+      "category": "MARKETING",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Shubho Jonmodin {{1}}! Celebrate your special day with Ek Tukro Bangaliana — enjoy a complimentary Baked Rosogolla & 15% heritage privilege with your personal code {{2}}."
+    },
+    {
+      "id": "TPL-07",
+      "name": "enquiry_acknowledgement",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Namaskar {{1}}! Thank you for choosing 6 Ballygunge Place. Every Bengali celebration has a story, and food is often at its heart. Our hospitality team will connect with you shortly to craft an experience filled with authentic flavours and warm Atithyeota."
+    },
+    {
+      "id": "TPL-08",
+      "name": "order_received",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Your Bengali food journey begins! Namaskar {{1}}, we have received your order {{2}}. Thank you for bringing the flavours of 6 Ballygunge Place to your table."
+    },
+    {
+      "id": "TPL-09",
+      "name": "order_confirmed",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "A taste of Bengal is on its way! Namaskar {{1}}, your order {{2}} is confirmed. Our team is getting everything ready with the care every memorable Bengali meal deserves."
+    },
+    {
+      "id": "TPL-10",
+      "name": "order_preparing",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Good things take time, especially when tradition meets flavour! Your order {{2}} is now being freshly prepared in our Ballygunge Kitchen."
+    },
+    {
+      "id": "TPL-11",
+      "name": "order_ready_dispatch",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Your favourite Bengali flavours are almost there! Order {{2}} has passed our kitchen quality check and is ready for dispatch."
+    },
+    {
+      "id": "TPL-12",
+      "name": "order_delivered",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Shubho Bhojon! Namaskar {{1}}, your order {{2}} has been delivered. We hope every bite brings warmth, happiness, and the unmistakable taste of Bengal to your table."
+    },
+    {
+      "id": "TPL-13",
+      "name": "feedback_invitation",
+      "category": "UTILITY",
+      "language": "en_IN",
+      "status": "approved",
+      "body": "Every memorable meal deserves a story. Namaskar {{1}}, we hope you enjoyed your feast from 6 Ballygunge Place. Your reflections mean the world to our kitchen."
+    }
+  ],
+  "customerMenuConfig": {
+    "greeting": "Nomoshkar! Welcome to 6 Ballygunge Place. How may we serve you today?",
+    "openingOptions": [
+      {
+        "id": "opt_loyalty",
+        "label": "Loyalty Points",
+        "icon": "fa-award",
+        "enabled": true,
+        "branches": [
+          "Check Balance & Tier",
+          "View Personal Redeem Codes",
+          "Recent Points History"
+        ]
+      },
+      {
+        "id": "opt_menu",
+        "label": "Menu",
+        "icon": "fa-utensils",
+        "enabled": true,
+        "branches": [
+          "Signature Bengali Delicacies",
+          "Thalis & Platters",
+          "Veg Specials",
+          "Festive Hilsa Menu"
+        ]
+      },
+      {
+        "id": "opt_order",
+        "label": "Order",
+        "icon": "fa-bag-shopping",
+        "enabled": true,
+        "branches": [
+          "Start Delivery Order",
+          "Takeaway Pickup",
+          "Track Active Order",
+          "Bulk / Catering Enquiry"
+        ]
+      },
+      {
+        "id": "opt_offers",
+        "label": "Offers",
+        "icon": "fa-tags",
+        "enabled": true,
+        "branches": [
+          "Claim Personal Offer Code",
+          "Weekend Dine-in Privileges",
+          "Upcoming Food Festivals"
+        ]
+      }
+    ]
+  },
+  "automations": [
+    {
+      "id": "AUTO-01",
+      "name": "Fan Club Registration & Welcome",
+      "trigger": "First WhatsApp message",
+      "status": "active",
+      "runsToday": 42,
+      "conversionRate": "68%"
+    },
+    {
+      "id": "AUTO-02",
+      "name": "Abandoned Checkout Recovery",
+      "trigger": "Cart inactive 15 mins",
+      "status": "active",
+      "runsToday": 19,
+      "conversionRate": "31%"
+    },
+    {
+      "id": "AUTO-03",
+      "name": "Table Reservation Intake",
+      "trigger": "Keyword: book / table",
+      "status": "active",
+      "runsToday": 27,
+      "conversionRate": "84%"
+    },
+    {
+      "id": "AUTO-04",
+      "name": "Bulk & Catering Enquiry Capture",
+      "trigger": "Guest count >= 20",
+      "status": "active",
+      "runsToday": 6,
+      "conversionRate": "50%"
+    },
+    {
+      "id": "AUTO-05",
+      "name": "Post-Visit Feedback & Rating",
+      "trigger": "2 hrs after bill settlement",
+      "status": "active",
+      "runsToday": 64,
+      "conversionRate": "44%"
+    },
+    {
+      "id": "AUTO-06",
+      "name": "Staff Handover & Escalation",
+      "trigger": "Complaint / Manager request",
+      "status": "active",
+      "runsToday": 5,
+      "conversionRate": "100%"
+    }
+  ],
+  "deliveryLogs": [
+    {
+      "id": "MSG-74299",
+      "phone": "+91 98300 12345",
+      "recipient": "Anirban Chatterjee",
+      "template": "order_delivered",
+      "status": "delivered",
+      "time": "10:59 PM",
+      "error": ""
+    },
+    {
+      "id": "MSG-11324",
+      "phone": "+91 98300 12345",
+      "recipient": "Anirban Chatterjee",
+      "template": "order_delivered",
+      "status": "delivered",
+      "time": "10:59 PM",
+      "error": ""
+    },
+    {
+      "id": "MSG-88621",
+      "phone": "+91 98300 12345",
+      "recipient": "Anirban Chatterjee",
+      "template": "order_ready_dispatch",
+      "status": "delivered",
+      "time": "10:59 PM",
+      "error": ""
+    },
+    {
+      "id": "MSG-62796",
+      "phone": "+91 98300 12345",
+      "recipient": "Anirban Chatterjee",
+      "template": "order_ready_dispatch",
+      "status": "delivered",
+      "time": "10:58 PM",
+      "error": ""
+    },
+    {
+      "id": "MSG-22995",
+      "phone": "+91 98300 12345",
+      "recipient": "Anirban Chatterjee",
+      "template": "order_received",
+      "status": "delivered",
+      "time": "10:58 PM",
+      "error": ""
+    },
+    {
+      "id": "MSG-48733",
+      "phone": "+91 98300 12345",
+      "recipient": "Anirban Chatterjee",
+      "template": "order_preparing",
+      "status": "delivered",
+      "time": "10:57 PM",
+      "error": ""
+    },
+    {
+      "id": "MSG-901",
+      "phone": "+91 98300 41201",
+      "template": "order_status_update",
+      "status": "read",
+      "time": "4:56 PM",
+      "error": null
+    },
+    {
+      "id": "MSG-902",
+      "phone": "+91 98301 22901",
+      "template": "payment_link_reminder",
+      "status": "delivered",
+      "time": "4:32 PM",
+      "error": null
+    },
+    {
+      "id": "MSG-903",
+      "phone": "+91 98302 99123",
+      "template": "birthday_heritage_offer",
+      "status": "failed",
+      "time": "3:10 PM",
+      "error": "131026: Customer opted out of marketing"
+    },
+    {
+      "id": "MSG-904",
+      "phone": "+91 98300 77812",
+      "template": "catering_quote_ready",
+      "status": "read",
+      "time": "2:15 PM",
+      "error": null
+    }
+  ],
+  "reservations": [
+    {
+      "id": "RES-301",
+      "customerId": "anirban",
+      "guestName": "Anirban Chatterjee",
+      "phone": "+91 98300 41201",
+      "outletId": "outlet_ballygunge",
+      "date": "2026-12-08",
+      "slot": "8:00 PM",
+      "guests": 4,
+      "occasion": "Family Dinner",
+      "seatingPref": "Heritage Verandah",
+      "status": "requested",
+      "notes": "High chair not needed; prefers quiet corner"
+    },
+    {
+      "id": "RES-302",
+      "customerId": "priyanka",
+      "guestName": "Priyanka Sen",
+      "phone": "+91 98301 22901",
+      "outletId": "outlet_saltlake",
+      "date": "2026-12-08",
+      "slot": "7:30 PM",
+      "guests": 8,
+      "occasion": "Corporate Team Dinner",
+      "seatingPref": "Private Dining",
+      "status": "confirmed",
+      "notes": "Pre-ordered 2 Royal Seafood Platters"
+    },
+    {
+      "id": "RES-303",
+      "customerId": "sanjay",
+      "guestName": "Sanjay Dutta",
+      "phone": "+91 98300 77812",
+      "outletId": "outlet_ballygunge",
+      "date": "2026-12-08",
+      "slot": "1:30 PM",
+      "guests": 6,
+      "occasion": "Anniversary",
+      "seatingPref": "Main Heritage Hall",
+      "status": "seated",
+      "notes": "Table T-04 assigned"
+    },
+    {
+      "id": "RES-304",
+      "customerId": "rahul",
+      "guestName": "Rahul Banerjee",
+      "phone": "+91 98302 99123",
+      "outletId": "outlet_parkstreet",
+      "date": "2026-12-09",
+      "slot": "8:30 PM",
+      "guests": 2,
+      "occasion": "Date Night",
+      "seatingPref": "Window Booth",
+      "status": "under_review",
+      "notes": "Requested live Rabindra Sangeet view"
+    }
+  ],
+  "waitlist": [
+    {
+      "id": "WL-01",
+      "guestName": "Rituparna Ghosh",
+      "phone": "+91 98311 44092",
+      "outletId": "outlet_ballygunge",
+      "guests": 4,
+      "quotedWait": "20 mins",
+      "arrivedAt": "4:50 PM",
+      "status": "waiting"
+    },
+    {
+      "id": "WL-02",
+      "guestName": "Debanjan Paul",
+      "phone": "+91 98312 77811",
+      "outletId": "outlet_parkstreet",
+      "guests": 2,
+      "quotedWait": "10 mins",
+      "arrivedAt": "5:02 PM",
+      "status": "waiting"
+    }
+  ],
+  "tables": [
+    {
+      "id": "TBL-BLG-01",
+      "outletId": "outlet_ballygunge",
+      "floor": "Ground — Heritage Hall",
+      "tableNo": "T-01",
+      "capacity": 4,
+      "status": "available",
+      "waiter": "Suman Roy",
+      "qrSession": null
+    },
+    {
+      "id": "TBL-BLG-04",
+      "outletId": "outlet_ballygunge",
+      "floor": "Ground — Heritage Hall",
+      "tableNo": "T-04",
+      "capacity": 6,
+      "status": "occupied",
+      "waiter": "Suman Roy",
+      "qrSession": {
+        "sessionId": "QR-8812",
+        "guestName": "Sanjay Dutta",
+        "startedAt": "4:35 PM",
+        "active": true
       }
     },
     {
-      "id": "COL-20260913-WAC",
-      "outletId": "outlet_whatsapp",
-      "outletName": "WhatsApp Direct & Central Cloud Hub",
-      "date": "2026-09-13",
-      "cash": 0,
-      "upi": 46500,
-      "card": 24800,
-      "onlineDelivery": 10400,
-      "grossTotal": 81700,
-      "expenses": 600,
-      "netDeposit": 81100,
-      "target": 75000,
-      "status": "open",
-      "settledBy": "Amit Roy (Digital Concierge)",
-      "settledAt": "In Progress",
-      "notes": "Sunday Heritage Feast campaign generated 18 conversational checkouts today.",
-      "denominations": {
-        "100": 0,
-        "200": 0,
-        "500": 0,
-        "coins": 0
+      "id": "TBL-BLG-08",
+      "outletId": "outlet_ballygunge",
+      "floor": "First — Verandah",
+      "tableNo": "T-08",
+      "capacity": 4,
+      "status": "reserved",
+      "waiter": "Bikash Das",
+      "qrSession": null
+    },
+    {
+      "id": "TBL-SLK-02",
+      "outletId": "outlet_saltlake",
+      "floor": "Corporate Wing",
+      "tableNo": "S-02",
+      "capacity": 8,
+      "status": "reserved",
+      "waiter": "Tapas Sen",
+      "qrSession": null
+    },
+    {
+      "id": "TBL-PKS-05",
+      "outletId": "outlet_parkstreet",
+      "floor": "Main Dining",
+      "tableNo": "P-05",
+      "capacity": 4,
+      "status": "occupied",
+      "waiter": "Anupam Ghosh",
+      "qrSession": {
+        "sessionId": "QR-8819",
+        "guestName": "Walk-in Guest",
+        "startedAt": "4:48 PM",
+        "active": true
       }
     }
-  ]
+  ],
+  "diningBills": [
+    {
+      "id": "BILL-2026-881",
+      "outletId": "outlet_ballygunge",
+      "tableNo": "T-04",
+      "customerId": "sanjay",
+      "guestName": "Sanjay Dutta",
+      "orderId": "#D-4412",
+      "subtotal": 2579,
+      "discount": 200,
+      "tax": 119,
+      "grandTotal": 2498,
+      "redeemCode": "6BP-GOLD-200",
+      "status": "open",
+      "paymentMethod": null
+    },
+    {
+      "id": "BILL-2026-879",
+      "outletId": "outlet_parkstreet",
+      "tableNo": "P-05",
+      "customerId": "rahul",
+      "guestName": "Rahul Banerjee",
+      "orderId": "#W-9849",
+      "subtotal": 1998,
+      "discount": 0,
+      "tax": 100,
+      "grandTotal": 2098,
+      "redeemCode": null,
+      "status": "settled",
+      "paymentMethod": "upi"
+    }
+  ],
+  "cateringEnquiries": [
+    {
+      "id": "CAT-204",
+      "customerId": "sanjay",
+      "clientName": "Sanjay Dutta (Family Wedding Reception)",
+      "phone": "+91 98300 77812",
+      "outletId": "outlet_ballygunge",
+      "occasion": "Wedding Reception",
+      "eventDate": "2027-01-18",
+      "eventTime": "7:00 PM",
+      "guestCount": 150,
+      "venue": "Ballygunge Cultural Lawns, Kolkata",
+      "serviceType": "Full-Service Live Counters & Staffing",
+      "dietaryNotes": "30% Pure Veg section, separate Jain counter",
+      "budget": 275000,
+      "stage": "quote_sent",
+      "capacityApproved": true,
+      "quotes": [
+        {
+          "version": "v1",
+          "perPerson": 1650,
+          "setupCharges": 22000,
+          "tax": 13475,
+          "total": 282975,
+          "status": "superseded",
+          "createdAt": "2026-12-05"
+        },
+        {
+          "version": "v2",
+          "perPerson": 1550,
+          "setupCharges": 18000,
+          "tax": 12525,
+          "total": 263025,
+          "status": "sent",
+          "createdAt": "2026-12-07"
+        }
+      ],
+      "advanceRequired": 80000,
+      "advancePaid": 0,
+      "balanceDue": 263025,
+      "productionChecklist": [
+        "Confirm 30kg fresh Bhetki & Golda Prawn procurement",
+        "Assign 12 heritage liveried servers",
+        "Pack 150 brass thali sets"
+      ]
+    },
+    {
+      "id": "CAT-205",
+      "customerId": "priyanka",
+      "clientName": "TCS Kolkata — Annual Heritage Lunch",
+      "phone": "+91 98301 22901",
+      "outletId": "outlet_saltlake",
+      "occasion": "Corporate Townhall",
+      "eventDate": "2026-12-20",
+      "eventTime": "1:00 PM",
+      "guestCount": 80,
+      "venue": "Gitanjali Park Auditorium, New Town",
+      "serviceType": "Executive Meal Boxes + Dessert Counter",
+      "dietaryNotes": "50 Non-Veg Thali Boxes, 30 Veg Thali Boxes",
+      "budget": 85000,
+      "stage": "advance_verified",
+      "capacityApproved": true,
+      "quotes": [
+        {
+          "version": "v1",
+          "perPerson": 950,
+          "setupCharges": 4500,
+          "tax": 4025,
+          "total": 84525,
+          "status": "accepted",
+          "createdAt": "2026-12-04"
+        }
+      ],
+      "advanceRequired": 40000,
+      "advancePaid": 40000,
+      "balanceDue": 44525,
+      "productionChecklist": [
+        "80 branded eco-boxes ready",
+        "Dispatch van scheduled for 11:45 AM"
+      ]
+    }
+  ],
+  "loyaltyRules": {
+    "earnRatePer100": 5,
+    "pointValueInr": 1,
+    "minEligibleSpend": 300,
+    "maxRedemptionPercent": 20,
+    "expiryDays": 365,
+    "exclusions": [
+      "Alcohol",
+      "Packaging Charges",
+      "Delivery Fee"
+    ],
+    "tiers": [
+      {
+        "name": "Member",
+        "minSpend": 0,
+        "multiplier": 1
+      },
+      {
+        "name": "Royal Silver",
+        "minSpend": 15000,
+        "multiplier": 1.25
+      },
+      {
+        "name": "Heritage Gold",
+        "minSpend": 35000,
+        "multiplier": 1.5
+      }
+    ]
+  },
+  "pointsLedger": [
+    {
+      "id": "PTS-501",
+      "customerId": "anirban",
+      "customerName": "Anirban Chatterjee",
+      "type": "earned",
+      "points": 70,
+      "ref": "#W-9851",
+      "outletId": "outlet_ballygunge",
+      "date": "2026-12-08",
+      "note": "WhatsApp delivery order"
+    },
+    {
+      "id": "PTS-502",
+      "customerId": "sanjay",
+      "customerName": "Sanjay Dutta",
+      "type": "reserved",
+      "points": -200,
+      "ref": "BILL-2026-881",
+      "outletId": "outlet_ballygunge",
+      "date": "2026-12-08",
+      "note": "Reserved against T-04 dining bill"
+    },
+    {
+      "id": "PTS-503",
+      "customerId": "priyanka",
+      "customerName": "Priyanka Sen",
+      "type": "redeemed",
+      "points": -150,
+      "ref": "#W-9850",
+      "outletId": "outlet_saltlake",
+      "date": "2026-12-08",
+      "note": "Applied at checkout"
+    },
+    {
+      "id": "PTS-504",
+      "customerId": "rahul",
+      "customerName": "Rahul Banerjee",
+      "type": "adjusted",
+      "points": 100,
+      "ref": "APR-102",
+      "outletId": "outlet_parkstreet",
+      "date": "2026-12-07",
+      "note": "Manager-approved goodwill credit"
+    }
+  ],
+  "offers": [
+    {
+      "id": "OFF-01",
+      "title": "Heritage Gold ₹200 Dining Privilege",
+      "type": "dining",
+      "discountType": "flat",
+      "discountValue": 200,
+      "minSpend": 1200,
+      "outlets": [
+        "all"
+      ],
+      "segment": "High Spenders",
+      "usageLimit": 1,
+      "stackable": false,
+      "validUntil": "2026-12-31",
+      "active": true
+    },
+    {
+      "id": "OFF-02",
+      "title": "Birthday 15% Off + Free Rosogolla",
+      "type": "birthday",
+      "discountType": "percentage",
+      "discountValue": 15,
+      "maxDiscount": 500,
+      "minSpend": 800,
+      "outlets": [
+        "all"
+      ],
+      "segment": "All Fan Club",
+      "usageLimit": 1,
+      "stackable": false,
+      "validUntil": "2026-12-31",
+      "active": true
+    },
+    {
+      "id": "OFF-03",
+      "title": "WhatsApp Direct 10% Checkout",
+      "type": "online",
+      "discountType": "percentage",
+      "discountValue": 10,
+      "maxDiscount": 300,
+      "minSpend": 700,
+      "outlets": [
+        "all"
+      ],
+      "segment": "Delivery Customers",
+      "usageLimit": 3,
+      "stackable": false,
+      "validUntil": "2026-12-31",
+      "active": true
+    }
+  ],
+  "redeemCodes": [
+    {
+      "code": "6BP-ANIR-BDAY",
+      "offerId": "OFF-02",
+      "offerTitle": "Birthday 15% Off + Free Rosogolla",
+      "customerId": "anirban",
+      "customerName": "Anirban Chatterjee",
+      "status": "issued",
+      "issuedAt": "2026-12-08",
+      "expiresAt": "2026-12-21",
+      "billRef": null,
+      "outletId": null
+    },
+    {
+      "code": "6BP-GOLD-200",
+      "offerId": "OFF-01",
+      "offerTitle": "Heritage Gold ₹200 Dining Privilege",
+      "customerId": "sanjay",
+      "customerName": "Sanjay Dutta",
+      "status": "reserved",
+      "issuedAt": "2026-12-01",
+      "expiresAt": "2026-12-31",
+      "billRef": "BILL-2026-881",
+      "outletId": "outlet_ballygunge"
+    },
+    {
+      "code": "6BP-PRIY-WA10",
+      "offerId": "OFF-03",
+      "offerTitle": "WhatsApp Direct 10% Checkout",
+      "customerId": "priyanka",
+      "customerName": "Priyanka Sen",
+      "status": "redeemed",
+      "issuedAt": "2026-12-05",
+      "expiresAt": "2026-12-31",
+      "billRef": "#W-9850",
+      "outletId": "outlet_saltlake"
+    }
+  ],
+  "attributionSettings": {
+    "windowDays": 7,
+    "method": "last_non_direct_whatsapp_click",
+    "deduplicateRepeatOrders": true,
+    "utmPrefix": "6bp_wa_"
+  },
+  "events": [
+    {
+      "id": "EVT-01",
+      "title": "Winter Hilsa & Pithe Puli Utsav",
+      "outletId": "outlet_ballygunge",
+      "date": "2026-12-19",
+      "time": "7:30 PM",
+      "capacity": 80,
+      "booked": 62,
+      "ticketPrice": 1499,
+      "status": "open",
+      "guests": [
+        {
+          "name": "Anirban Chatterjee",
+          "seats": 2,
+          "dietary": "Non-Veg",
+          "paid": true,
+          "checkedIn": false
+        },
+        {
+          "name": "Sanjay Dutta",
+          "seats": 4,
+          "dietary": "Mixed",
+          "paid": true,
+          "checkedIn": false
+        }
+      ]
+    },
+    {
+      "id": "EVT-02",
+      "title": "Christmas Eve Heritage Dinner",
+      "outletId": "outlet_parkstreet",
+      "date": "2026-12-24",
+      "time": "8:00 PM",
+      "capacity": 70,
+      "booked": 48,
+      "ticketPrice": 1899,
+      "status": "open",
+      "guests": [
+        {
+          "name": "Priyanka Sen",
+          "seats": 2,
+          "dietary": "Non-Veg",
+          "paid": true,
+          "checkedIn": false
+        }
+      ]
+    }
+  ],
+  "customerVideos": [
+    {
+      "id": "VID-01",
+      "customerId": "anirban",
+      "customerName": "Anirban Chatterjee",
+      "source": "WhatsApp Chat Attachment",
+      "caption": "Unboxing Daab Chingri at home — incredible aroma!",
+      "submittedAt": "2026-12-07",
+      "moderationStatus": "approved",
+      "consentStatus": "granted",
+      "consentText": "I grant 6 Ballygunge Place permission to feature this video on Instagram & WhatsApp promo pages.",
+      "publishedChannels": [
+        "Instagram Reels",
+        "Promo Page"
+      ]
+    },
+    {
+      "id": "VID-02",
+      "customerId": "priyanka",
+      "customerName": "Priyanka Sen",
+      "source": "Direct Upload",
+      "caption": "Team dinner celebration at Salt Lake Sector V",
+      "submittedAt": "2026-12-08",
+      "moderationStatus": "pending_review",
+      "consentStatus": "requested",
+      "consentText": "Pending customer WhatsApp reply YES to publishing terms.",
+      "publishedChannels": []
+    }
+  ],
+  "feedbackComplaints": [
+    {
+      "id": "FB-101",
+      "customerId": "anirban",
+      "customerName": "Anirban Chatterjee",
+      "outletId": "outlet_ballygunge",
+      "rating": 5,
+      "category": "Food Quality",
+      "comment": "Daab Chingri & Bhapa Ilish were extraordinary as always.",
+      "priority": "low",
+      "owner": "Joydeep Sen",
+      "status": "resolved",
+      "createdAt": "2026-12-07"
+    },
+    {
+      "id": "FB-102",
+      "customerId": "rahul",
+      "customerName": "Rahul Banerjee",
+      "outletId": "outlet_parkstreet",
+      "rating": 2,
+      "category": "Delivery Delay",
+      "comment": "Order arrived 20 mins late and packaging lid was slightly loose.",
+      "priority": "high",
+      "owner": "Debashis Mukherjee",
+      "status": "in_progress",
+      "createdAt": "2026-12-08"
+    }
+  ],
+  "paymentTransactions": [
+    {
+      "id": "TXN-88201",
+      "refId": "#W-9851",
+      "type": "order",
+      "customerName": "Anirban Chatterjee",
+      "outletId": "outlet_ballygunge",
+      "channel": "whatsapp",
+      "paymentMethod": "upi",
+      "amount": 1520,
+      "gatewayFee": 0,
+      "status": "verified",
+      "reconciled": true,
+      "timestamp": "2026-12-08 4:56 PM"
+    },
+    {
+      "id": "TXN-88202",
+      "refId": "#W-9850",
+      "type": "order",
+      "customerName": "Priyanka Sen",
+      "outletId": "outlet_saltlake",
+      "channel": "whatsapp",
+      "paymentMethod": "card",
+      "amount": 1684,
+      "gatewayFee": 34,
+      "status": "verified",
+      "reconciled": true,
+      "timestamp": "2026-12-08 4:31 PM"
+    },
+    {
+      "id": "TXN-88203",
+      "refId": "CAT-205",
+      "type": "catering_advance",
+      "customerName": "TCS Kolkata",
+      "outletId": "outlet_saltlake",
+      "channel": "catering",
+      "paymentMethod": "bank_transfer",
+      "amount": 40000,
+      "gatewayFee": 0,
+      "status": "verified",
+      "reconciled": true,
+      "timestamp": "2026-12-05 11:20 AM"
+    },
+    {
+      "id": "TXN-88204",
+      "refId": "#W-9849",
+      "type": "order",
+      "customerName": "Rahul Banerjee",
+      "outletId": "outlet_parkstreet",
+      "channel": "website",
+      "paymentMethod": "upi",
+      "amount": 2148,
+      "gatewayFee": 0,
+      "status": "pending",
+      "reconciled": false,
+      "timestamp": "2026-12-08 4:16 PM"
+    }
+  ],
+  "refundRequests": [
+    {
+      "id": "REF-401",
+      "txnId": "TXN-88204",
+      "orderId": "#W-9849",
+      "customerName": "Rahul Banerjee",
+      "outletId": "outlet_parkstreet",
+      "amount": 250,
+      "reason": "Partial goodwill refund for packaging spillage",
+      "status": "pending_approval",
+      "requestedBy": "Support Team",
+      "approvedBy": null,
+      "createdAt": "2026-12-08"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "APR-101",
+      "type": "refund",
+      "title": "Partial Refund ₹250 — Rahul Banerjee (#W-9849)",
+      "outletId": "outlet_parkstreet",
+      "requestedBy": "Support Team",
+      "amount": 250,
+      "status": "pending",
+      "createdAt": "2026-12-08 4:45 PM"
+    },
+    {
+      "id": "APR-102",
+      "type": "collection_variance",
+      "title": "Park Street EOD Cash Variance (-₹400)",
+      "outletId": "outlet_parkstreet",
+      "requestedBy": "Debashis Mukherjee",
+      "amount": 400,
+      "status": "pending",
+      "createdAt": "2026-12-08 10:50 PM"
+    },
+    {
+      "id": "APR-103",
+      "type": "catering_quote",
+      "title": "Wedding Catering Quote v2 (₹2,63,025) — Sanjay Dutta",
+      "outletId": "outlet_ballygunge",
+      "requestedBy": "Catering Desk",
+      "amount": 263025,
+      "status": "pending",
+      "createdAt": "2026-12-07 6:15 PM"
+    },
+    {
+      "id": "APR-104",
+      "type": "loyalty_adjustment",
+      "title": "Manual +150 Points Adjustment — Priyanka Sen",
+      "outletId": "outlet_saltlake",
+      "requestedBy": "Subhasish Roy",
+      "amount": 150,
+      "status": "pending",
+      "createdAt": "2026-12-08 2:30 PM"
+    }
+  ],
+  "users": [
+    {
+      "id": "USR-01",
+      "name": "Joydeep Sen",
+      "email": "joydeep@6ballygungeplace.in",
+      "role": "Head Office",
+      "outlets": [
+        "all"
+      ],
+      "approvalLimit": 500000,
+      "active": true
+    },
+    {
+      "id": "USR-02",
+      "name": "Subhasish Roy",
+      "email": "subhasish@6ballygungeplace.in",
+      "role": "Outlet Manager",
+      "outlets": [
+        "outlet_saltlake"
+      ],
+      "approvalLimit": 10000,
+      "active": true
+    },
+    {
+      "id": "USR-03",
+      "name": "Debashis Mukherjee",
+      "email": "debashis@6ballygungeplace.in",
+      "role": "Outlet Manager",
+      "outlets": [
+        "outlet_parkstreet"
+      ],
+      "approvalLimit": 10000,
+      "active": true
+    },
+    {
+      "id": "USR-04",
+      "name": "Riya Bose",
+      "email": "riya.host@6ballygungeplace.in",
+      "role": "Host",
+      "outlets": [
+        "outlet_ballygunge"
+      ],
+      "approvalLimit": 0,
+      "active": true
+    },
+    {
+      "id": "USR-05",
+      "name": "Chef Pradip Das",
+      "email": "kitchen.blg@6ballygungeplace.in",
+      "role": "Kitchen",
+      "outlets": [
+        "outlet_ballygunge"
+      ],
+      "approvalLimit": 0,
+      "active": true
+    },
+    {
+      "id": "USR-06",
+      "name": "Ananya Sen",
+      "email": "catering@6ballygungeplace.in",
+      "role": "Catering Sales",
+      "outlets": [
+        "all"
+      ],
+      "approvalLimit": 25000,
+      "active": true
+    },
+    {
+      "id": "USR-07",
+      "name": "Soham Roy",
+      "email": "finance@6ballygungeplace.in",
+      "role": "Finance",
+      "outlets": [
+        "all"
+      ],
+      "approvalLimit": 100000,
+      "active": true
+    }
+  ],
+  "roles": [
+    {
+      "name": "Head Office",
+      "modules": [
+        "all"
+      ],
+      "canExport": true,
+      "maxDiscountPct": 100,
+      "approvalLimit": 500000
+    },
+    {
+      "name": "Outlet Manager",
+      "modules": [
+        "overview",
+        "customers",
+        "conversations",
+        "commerce",
+        "dinein",
+        "loyalty",
+        "finance"
+      ],
+      "canExport": true,
+      "maxDiscountPct": 20,
+      "approvalLimit": 10000
+    },
+    {
+      "name": "Cashier",
+      "modules": [
+        "commerce",
+        "dinein",
+        "loyalty",
+        "finance"
+      ],
+      "canExport": false,
+      "maxDiscountPct": 5,
+      "approvalLimit": 500
+    },
+    {
+      "name": "Host",
+      "modules": [
+        "dinein",
+        "customers"
+      ],
+      "canExport": false,
+      "maxDiscountPct": 0,
+      "approvalLimit": 0
+    },
+    {
+      "name": "Kitchen",
+      "modules": [
+        "commerce"
+      ],
+      "canExport": false,
+      "maxDiscountPct": 0,
+      "approvalLimit": 0
+    },
+    {
+      "name": "Catering Sales",
+      "modules": [
+        "catering",
+        "customers",
+        "conversations"
+      ],
+      "canExport": true,
+      "maxDiscountPct": 10,
+      "approvalLimit": 25000
+    },
+    {
+      "name": "Marketing",
+      "modules": [
+        "marketing",
+        "experiences",
+        "loyalty",
+        "customers"
+      ],
+      "canExport": true,
+      "maxDiscountPct": 15,
+      "approvalLimit": 15000
+    },
+    {
+      "name": "Support",
+      "modules": [
+        "conversations",
+        "customers",
+        "commerce",
+        "experiences"
+      ],
+      "canExport": false,
+      "maxDiscountPct": 10,
+      "approvalLimit": 1000
+    },
+    {
+      "name": "Finance",
+      "modules": [
+        "finance",
+        "reports",
+        "catering"
+      ],
+      "canExport": true,
+      "maxDiscountPct": 0,
+      "approvalLimit": 100000
+    }
+  ],
+  "integrations": [
+    {
+      "id": "INT-WA",
+      "name": "WhatsApp Cloud API (Meta)",
+      "mode": "sandbox",
+      "status": "simulated",
+      "lastSync": "2026-12-08 5:12 PM",
+      "failures": 0,
+      "retryQueue": 0,
+      "note": "META_ACCESS_TOKEN not configured — running in Sandbox Simulator"
+    },
+    {
+      "id": "INT-CAT",
+      "name": "Meta Commerce Catalog Sync",
+      "mode": "sandbox",
+      "status": "simulated",
+      "lastSync": "2026-12-08 4:30 PM",
+      "failures": 0,
+      "retryQueue": 0,
+      "note": "CRM is source of truth for menu & prices"
+    },
+    {
+      "id": "INT-PAY",
+      "name": "Razorpay / UPI Payment Gateway",
+      "mode": "sandbox",
+      "status": "simulated",
+      "lastSync": "2026-12-08 4:56 PM",
+      "failures": 1,
+      "retryQueue": 1,
+      "note": "1 webhook callback pending verification (TXN-88204)"
+    },
+    {
+      "id": "INT-DEL",
+      "name": "Delivery Partner Dispatch (Porter/Shadowfax)",
+      "mode": "sandbox",
+      "status": "simulated",
+      "lastSync": "2026-12-08 4:35 PM",
+      "failures": 0,
+      "retryQueue": 0,
+      "note": "Simulated rider assignment active"
+    },
+    {
+      "id": "INT-WEB",
+      "name": "6BP Storefront & Promo Pages",
+      "mode": "sandbox",
+      "status": "connected",
+      "lastSync": "2026-12-08 5:00 PM",
+      "failures": 0,
+      "retryQueue": 0,
+      "note": "Served locally via Express"
+    }
+  ],
+  "auditTrail": [
+    {
+      "id": "AUD-985054-82",
+      "timestamp": "2026-12-08T17:29:45.054Z",
+      "actor": "Joydeep Sen",
+      "role": "Head Office",
+      "action": "ORDER_STATUS_UPDATED",
+      "entity": "Order",
+      "entityId": "#W-1769",
+      "outletId": "all",
+      "before": {
+        "orderStatus": "delivered",
+        "deliveryStatus": "delivered"
+      },
+      "after": {
+        "orderStatus": "completed",
+        "deliveryStatus": "delivered"
+      },
+      "reason": ""
+    },
+    {
+      "id": "AUD-966266-95",
+      "timestamp": "2026-12-08T17:29:26.266Z",
+      "actor": "Joydeep Sen",
+      "role": "Head Office",
+      "action": "ORDER_STATUS_UPDATED",
+      "entity": "Order",
+      "entityId": "#W-1769",
+      "outletId": "all",
+      "before": {
+        "orderStatus": "out_for_delivery",
+        "deliveryStatus": "out_for_delivery"
+      },
+      "after": {
+        "orderStatus": "delivered",
+        "deliveryStatus": "delivered"
+      },
+      "reason": ""
+    },
+    {
+      "id": "AUD-947852-19",
+      "timestamp": "2026-12-08T17:29:07.852Z",
+      "actor": "Joydeep Sen",
+      "role": "Head Office",
+      "action": "ORDER_STATUS_UPDATED",
+      "entity": "Order",
+      "entityId": "#W-1769",
+      "outletId": "all",
+      "before": {
+        "orderStatus": "ready"
+      },
+      "after": {
+        "orderStatus": "out_for_delivery",
+        "deliveryStatus": "out_for_delivery"
+      },
+      "reason": ""
+    },
+    {
+      "id": "AUD-922980-97",
+      "timestamp": "2026-12-08T17:28:42.980Z",
+      "actor": "Joydeep Sen",
+      "role": "Head Office",
+      "action": "ORDER_STATUS_UPDATED",
+      "entity": "Order",
+      "entityId": "#W-1769",
+      "outletId": "all",
+      "before": {
+        "orderStatus": "placed"
+      },
+      "after": {
+        "orderStatus": "ready"
+      },
+      "reason": ""
+    },
+    {
+      "id": "AUD-883295-90",
+      "timestamp": "2026-12-08T17:28:03.295Z",
+      "actor": "Joydeep Sen",
+      "role": "Head Office",
+      "action": "ORDER_STATUS_UPDATED",
+      "entity": "Order",
+      "entityId": "#W-1769",
+      "outletId": "all",
+      "before": {
+        "orderStatus": "accepted"
+      },
+      "after": {
+        "orderStatus": "placed"
+      },
+      "reason": ""
+    },
+    {
+      "id": "AUD-864382-86",
+      "timestamp": "2026-12-08T17:27:44.382Z",
+      "actor": "Joydeep Sen",
+      "role": "Head Office",
+      "action": "ORDER_STATUS_UPDATED",
+      "entity": "Order",
+      "entityId": "#W-1769",
+      "outletId": "all",
+      "before": {},
+      "after": {
+        "orderStatus": "accepted"
+      },
+      "reason": ""
+    },
+    {
+      "id": "AUD-1001",
+      "timestamp": "2026-12-08T16:56:00+05:30",
+      "actor": "System Rules Engine",
+      "role": "System",
+      "action": "PAYMENT_VERIFIED",
+      "entity": "Order",
+      "entityId": "#W-9851",
+      "outletId": "outlet_ballygunge",
+      "before": "unpaid",
+      "after": "paid",
+      "reason": "UPI payment confirmed; order awaiting kitchen acceptance"
+    },
+    {
+      "id": "AUD-1002",
+      "timestamp": "2026-12-08T16:40:00+05:30",
+      "actor": "Joydeep Sen",
+      "role": "Head Office",
+      "action": "DATA_MODEL_MIGRATION",
+      "entity": "Outlets",
+      "entityId": "all",
+      "outletId": "all",
+      "before": "6 outlets incl. WhatsApp Hub",
+      "after": "5 physical branches; WhatsApp as sales channel",
+      "reason": "Eliminated channel/payment double counting"
+    }
+  ],
+  "systemSettings": {
+    "brandName": "6 Ballygunge Place",
+    "sourceOfTruth": "CRM-owned (All-in-one)",
+    "sandboxMode": true,
+    "currency": "INR",
+    "gstRatePercent": 5,
+    "receiptPrefix": "6BP-INV",
+    "retentionDays": 730
+  }
 }

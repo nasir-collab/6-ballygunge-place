@@ -3,15 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>6 Ballygunge Place - WhatsApp CRM Console</title>
-  <!-- Google Fonts -->
+  <title>6 Ballygunge Place — Heritage Hospitality & WhatsApp CRM</title>
+  <link rel="icon" type="image/png" href="https://ik.imagekit.io/x0v0dcp2t/images/facv-icon.png">
+  <!-- Official 6 Ballygunge Place Heritage Fonts + Bengali Serif -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alice&family=Great+Vibes&family=Halant:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Style Sheet -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Style Sheets -->
+  <link rel="stylesheet" href="style.css?v=2.2.0">
+  <link rel="stylesheet" href="crm-modules.css?v=1.0.0">
+  <link rel="stylesheet" href="heritage-theme.css?v=1.0.0">
+  <script>
+    // Immediate Inline Executive Intelligence Modals Handler (Zero Latency & Cache-Immune)
+    window.openRevenuePulseModal = function() {
+      var modal = document.getElementById('revenue-pulse-modal');
+      if (modal) {
+        modal.classList.add('show', 'active');
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.style.setProperty('z-index', '99999', 'important');
+      }
+    };
+    window.closeRevenuePulseModal = function() {
+      var modal = document.getElementById('revenue-pulse-modal');
+      if (modal) {
+        modal.classList.remove('show', 'active');
+        modal.style.setProperty('display', 'none', 'important');
+      }
+    };
+    window.openTopOutletModal = function() {
+      var modal = document.getElementById('top-outlet-modal');
+      if (modal) {
+        modal.classList.add('show', 'active');
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.style.setProperty('z-index', '99999', 'important');
+      }
+    };
+    window.closeTopOutletModal = function() {
+      var modal = document.getElementById('top-outlet-modal');
+      if (modal) {
+        modal.classList.remove('show', 'active');
+        modal.style.setProperty('display', 'none', 'important');
+      }
+    };
+    window.openDinnerOfferModal = function() {
+      var modal = document.getElementById('dinner-offer-modal');
+      if (modal) {
+        modal.classList.add('show', 'active');
+        modal.style.setProperty('display', 'flex', 'important');
+        modal.style.setProperty('z-index', '99999', 'important');
+      }
+    };
+    window.closeDinnerOfferModal = function() {
+      var modal = document.getElementById('dinner-offer-modal');
+      if (modal) {
+        modal.classList.remove('show', 'active');
+        modal.style.setProperty('display', 'none', 'important');
+      }
+    };
+    window.navigateToOutletsRegister = function() {
+      window.closeRevenuePulseModal();
+      if (typeof switchTab === 'function') switchTab('outlets');
+      else {
+        var tab = document.querySelector('[data-tab="outlets"]');
+        if (tab) tab.click();
+      }
+    };
+    window.focusBallygungeBranch = function() {
+      window.closeTopOutletModal();
+      var sel = document.getElementById('global-outlet-select');
+      if (sel) {
+        sel.value = 'outlet_ballygunge';
+        sel.dispatchEvent(new Event('change'));
+      }
+    };
+  </script>
 </head>
 <body>
   <div class="app-container">
@@ -19,42 +86,134 @@
     <!-- Sidebar Navigation -->
     <aside class="sidebar">
       <div class="brand">
-        <div style="width: 38px; height: 38px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 12px; border-radius: 6px; background-color: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05);">
-          <i class="fa-solid fa-utensils" style="color: #DAA520; font-size: 18px;"></i>
+        <div class="brand-logo-wrap" style="overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <img src="https://ik.imagekit.io/x0v0dcp2t/images/logo-1.png" alt="6BP" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+          <i class="fa-solid fa-utensils" style="display: none; color: #AD0502; font-size: 18px;"></i>
         </div>
         <div class="brand-info">
           <h2>6 Ballygunge Place</h2>
-          <span>B2C Console</span>
+          <span>Heritage CRM • Est. 2003</span>
+          <span class="brand-bn-sub">বাঙালির রান্নাঘর ও আতিথেয়তা</span>
         </div>
       </div>
       
-      <nav class="nav-menu">
-        <a href="#" class="nav-item active" data-tab="dashboard">
-          <i class="fa-solid fa-chart-pie"></i>
-          <span>Dashboard</span>
-        </a>
-        <a href="#" class="nav-item" data-tab="inbox">
-          <i class="fa-solid fa-comments"></i>
-          <span>Unified Inbox</span>
-          <span class="badge badge-unread" id="inbox-unread-count">2</span>
-        </a>
-        <a href="#" class="nav-item" data-tab="outlets">
-          <i class="fa-solid fa-store"></i>
-          <span>Outlet Collections</span>
-          <span class="badge badge-outlets" id="outlets-badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 10px;">6 Branches</span>
-        </a>
-        <a href="#" class="nav-item" data-tab="catalog">
-          <i class="fa-solid fa-box-archive"></i>
-          <span>Catalog Sync</span>
-        </a>
-        <a href="#" class="nav-item" data-tab="campaigns">
-          <i class="fa-solid fa-paper-plane"></i>
-          <span>Campaigns</span>
-        </a>
-        <a href="#" class="nav-item" data-tab="settings">
-          <i class="fa-solid fa-sliders"></i>
-          <span>Settings</span>
-        </a>
+      <nav class="nav-menu" id="crm-sidebar-nav">
+        <!-- 1. Overview -->
+        <div class="nav-group open">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-chart-pie group-icon"></i>Overview</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem active" data-route="native:dashboard">Dashboard</a>
+            <a href="#" class="nav-subitem" data-route="overview:alerts">Alerts</a>
+            <a href="#" class="nav-subitem" data-route="overview:approvals">Approvals <span class="badge" id="sidebar-approvals-badge" style="background:rgba(245,158,11,0.2);color:#fbbf24;font-size:10px;padding:1px 6px;border-radius:8px;">4</span></a>
+          </div>
+        </div>
+        <!-- 2. Customers -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-users group-icon"></i>Customers</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="customers:directory">Directory & 360</a>
+            <a href="#" class="nav-subitem" data-route="customers:fanclub">Fan Club</a>
+            <a href="#" class="nav-subitem" data-route="customers:segments">Segments</a>
+            <a href="#" class="nav-subitem" data-route="customers:corporate">Corporate Accounts</a>
+          </div>
+        </div>
+        <!-- 3. Conversations -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-comments group-icon"></i>Conversations</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="native:inbox">Unified Inbox <span class="badge badge-unread" id="inbox-unread-count">2</span></a>
+            <a href="#" class="nav-subitem" data-route="conversations:templates">Templates</a>
+            <a href="#" class="nav-subitem" data-route="conversations:automation">Menu & Automation</a>
+            <a href="#" class="nav-subitem" data-route="conversations:followups">Follow-ups & Logs</a>
+          </div>
+        </div>
+        <!-- 4. Commerce -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-bag-shopping group-icon"></i>Commerce</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="commerce:orders">Orders</a>
+            <a href="#" class="nav-subitem" data-route="commerce:menu">Menu Master</a>
+            <a href="#" class="nav-subitem" data-route="native:catalog">Catalog Sync</a>
+            <a href="#" class="nav-subitem" data-route="commerce:kitchen">Kitchen (KDS)</a>
+            <a href="#" class="nav-subitem" data-route="commerce:delivery">Delivery Dispatch</a>
+          </div>
+        </div>
+        <!-- 5. Dine-in -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-utensils group-icon"></i>Dine-in</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="dinein:reservations">Reservations</a>
+            <a href="#" class="nav-subitem" data-route="dinein:waitlist">Waitlist</a>
+            <a href="#" class="nav-subitem" data-route="dinein:tables">Tables & QR</a>
+            <a href="#" class="nav-subitem" data-route="dinein:bills">Dining Bills</a>
+          </div>
+        </div>
+        <!-- 6. Catering -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-champagne-glasses group-icon"></i>Catering</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="catering:enquiries">Enquiries</a>
+            <a href="#" class="nav-subitem" data-route="catering:pipeline">Pipeline & Quotes</a>
+            <a href="#" class="nav-subitem" data-route="catering:production">Production & Payments</a>
+          </div>
+        </div>
+        <!-- 7. Loyalty & Offers -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-award group-icon"></i>Loyalty & Offers</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="loyalty:rules">Rules</a>
+            <a href="#" class="nav-subitem" data-route="loyalty:ledger">Points Ledger</a>
+            <a href="#" class="nav-subitem" data-route="loyalty:offers">Offers & Codes</a>
+            <a href="#" class="nav-subitem" data-route="loyalty:cashier">Cashier Validation</a>
+          </div>
+        </div>
+        <!-- 8. Marketing -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-paper-plane group-icon"></i>Marketing</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="native:campaigns">Campaigns</a>
+            <a href="#" class="nav-subitem" data-route="marketing:automations">Automations & Attribution</a>
+            <a href="#" class="nav-subitem" data-route="marketing:promopages">Promo Pages</a>
+          </div>
+        </div>
+        <!-- 9. Experiences -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-star group-icon"></i>Experiences</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="experiences:events">Events</a>
+            <a href="#" class="nav-subitem" data-route="experiences:videos">Videos & Consent</a>
+            <a href="#" class="nav-subitem" data-route="experiences:feedback">Feedback & Complaints</a>
+          </div>
+        </div>
+        <!-- 10. Finance -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-indian-rupee-sign group-icon"></i>Finance</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="finance:transactions">Transactions</a>
+            <a href="#" class="nav-subitem" data-route="finance:refunds">Refunds</a>
+            <a href="#" class="nav-subitem" data-route="native:outlets">Collections <span class="badge badge-outlets" id="outlets-badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-weight: 700; font-size: 10px; padding: 1px 6px; border-radius: 8px;">5 Branches</span></a>
+            <a href="#" class="nav-subitem" data-route="finance:eod">EOD & Shift Register</a>
+            <a href="#" class="nav-subitem" data-route="finance:reconciliation">Reconciliation</a>
+          </div>
+        </div>
+        <!-- 11. Reports -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-file-chart-column group-icon"></i>Reports</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="reports:suite">Sales, Outlets & Finance</a>
+          </div>
+        </div>
+        <!-- 12. Administration -->
+        <div class="nav-group">
+          <div class="nav-group-header"><span class="nav-group-left"><i class="fa-solid fa-shield-halved group-icon"></i>Administration</span><i class="fa-solid fa-chevron-right chevron"></i></div>
+          <div class="nav-sublist">
+            <a href="#" class="nav-subitem" data-route="admin:outlets">Outlets (5 Branches)</a>
+            <a href="#" class="nav-subitem" data-route="admin:users">Users & 9 Roles</a>
+            <a href="#" class="nav-subitem" data-route="admin:integrations">Integrations & Sandbox</a>
+            <a href="#" class="nav-subitem" data-route="admin:audit">Audit Trail</a>
+            <a href="#" class="nav-subitem" data-route="native:settings">Settings</a>
+          </div>
+        </div>
       </nav>
       
       <div class="user-profile">
@@ -81,22 +240,20 @@
           <div class="outlet-filter-wrapper" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 7px 12px;">
             <i class="fa-solid fa-store" style="color: var(--primary-color); font-size: 14px;"></i>
             <select id="global-outlet-select" style="background: transparent; border: none; color: var(--text-main); font-family: var(--font-family-body); font-size: 13px; font-weight: 600; outline: none; cursor: pointer;">
-              <option value="all" style="background: var(--bg-card); color: var(--text-main);">All 6 Branches (Consolidated 6BP)</option>
+              <option value="all" style="background: var(--bg-card); color: var(--text-main);">All 5 Branches (Consolidated 6BP)</option>
               <option value="outlet_ballygunge" style="background: var(--bg-card); color: var(--text-main);">Ballygunge Flagship</option>
               <option value="outlet_saltlake" style="background: var(--bg-card); color: var(--text-main);">Salt Lake (Sector V)</option>
               <option value="outlet_parkstreet" style="background: var(--bg-card); color: var(--text-main);">Park Street</option>
               <option value="outlet_southcity" style="background: var(--bg-card); color: var(--text-main);">South City Mall</option>
               <option value="outlet_newtown" style="background: var(--bg-card); color: var(--text-main);">New Town</option>
-              <option value="outlet_whatsapp" style="background: var(--bg-card); color: var(--text-main);">WhatsApp Direct Hub</option>
             </select>
           </div>
           
           <a href="landing.html" target="_blank" class="btn btn-secondary" style="text-decoration: none;">
             <i class="fa-solid fa-rectangle-ad"></i> View Promo Page
           </a>
-          <div class="sync-status">
-            <span class="status-indicator online"></span>
-            <span style="font-weight: 600;">WABA: +91 9007378887</span>
+          <div class="sandbox-pill" id="crm-env-badge" title="Simulation/offline behavior is active until live Meta Cloud API credentials are configured.">
+            <i class="fa-solid fa-flask"></i> Sandbox / Simulator Mode · CRM Source of Truth
           </div>
           <button class="btn btn-primary" id="btn-quick-broadcast">
             <i class="fa-solid fa-plus"></i> New Campaign
@@ -109,9 +266,23 @@
         
         <!-- 1. DASHBOARD VIEW -->
         <section id="tab-dashboard" class="tab-panel active">
+          <!-- Bengali Heritage Hospitality Command Strip -->
+          <div class="heritage-welcome-strip">
+            <div class="hw-left">
+              <div>
+                <div class="hw-bn">নমস্কার • এক টুকরো বাঙালিয়ানা (Ek Tukro Bangaliana)</div>
+                <h2>6 Ballygunge Place — Hospitality Command Centre</h2>
+                <p>Orchestrating authentic Bengali dining, WhatsApp guest care, catering &amp; 5 Kolkata branches.</p>
+              </div>
+            </div>
+            <div class="hw-badge">
+              <i class="fa-solid fa-award"></i> Est. 2003 · 6, Dr. Amiya Bose Sarani
+            </div>
+          </div>
+
           <!-- Stat Cards Grid -->
           <div class="stats-grid">
-            <div class="stat-card">
+            <div class="stat-card clickable-stat" id="stat-card-sales" title="Click to view weekly sales curve & revenue details">
               <div class="stat-header">
                 <span class="stat-title">Total Sales (WhatsApp)</span>
                 <span class="stat-icon-wrapper sales"><i class="fa-solid fa-wallet"></i></span>
@@ -123,7 +294,7 @@
               </div>
             </div>
             
-            <div class="stat-card">
+            <div class="stat-card clickable-stat" id="stat-card-conversion" title="Click to inspect Active Funnel conversion stages">
               <div class="stat-header">
                 <span class="stat-title">Conversion Rate</span>
                 <span class="stat-icon-wrapper conversion"><i class="fa-solid fa-bullseye"></i></span>
@@ -135,7 +306,7 @@
               </div>
             </div>
             
-            <div class="stat-card">
+            <div class="stat-card clickable-stat" id="stat-card-sessions" title="Click to jump to Inbox & engage live customer sessions">
               <div class="stat-header">
                 <span class="stat-title">Active Sessions</span>
                 <span class="stat-icon-wrapper sessions"><i class="fa-solid fa-users"></i></span>
@@ -147,7 +318,7 @@
               </div>
             </div>
             
-            <div class="stat-card">
+            <div class="stat-card clickable-stat" id="stat-card-response" title="Click to inspect AI Bot response latency">
               <div class="stat-header">
                 <span class="stat-title">Avg Response Time</span>
                 <span class="stat-icon-wrapper response"><i class="fa-solid fa-bolt"></i></span>
@@ -176,26 +347,41 @@
                   <h3 id="ai-briefing-headline" class="ai-briefing-headline">Consolidated Outlets Daily Revenue: ₹6,88,400 (104.3% of Target)</h3>
                 </div>
               </div>
-              <button class="btn btn-secondary btn-small" id="btn-refresh-ai-briefing" title="Re-analyze CRM & Outlets">
+              <button class="btn btn-secondary btn-small" id="btn-refresh-ai-briefing" onclick="window.refreshAiExecutiveBriefingAction()" title="Re-analyze CRM & Outlets">
                 <i class="fa-solid fa-arrows-rotate"></i> Refresh AI Insights
               </button>
             </div>
             
             <div class="ai-briefing-content">
-              <div class="ai-insight-box">
-                <div class="ai-insight-label"><i class="fa-solid fa-chart-line"></i> Revenue Pulse</div>
+              <div class="ai-insight-box clickable-insight" id="box-insight-pulse" onclick="window.openRevenuePulseModal()" title="Click to inspect Live Revenue Pulse & Multi-Outlet Cash Audit" style="cursor: pointer;">
+                <div class="ai-insight-label" style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="color: #10B981; font-weight: 700;"><i class="fa-solid fa-chart-line"></i> REVENUE PULSE</span>
+                  <span class="box-action-hint" style="font-size: 11px; color: #10B981; font-weight: 700; text-transform: uppercase;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Audit</span>
+                </div>
                 <p id="ai-briefing-pulse">Strong weekend footfall across all 6 Kolkata outlets. Digital payments dominate with 69.2% adoption (UPI + POS Cards). Cash reconciliation has zero detected shortages.</p>
+                <button class="btn btn-ai-action" id="btn-inspect-pulse" onclick="event.stopPropagation(); window.openRevenuePulseModal()" style="background: linear-gradient(135deg, #10B981, #059669); color: #fff; font-weight: 700; font-size: 12px; padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-top: auto;">
+                  <i class="fa-solid fa-chart-pie"></i> Inspect Revenue Pulse (Audit)
+                </button>
               </div>
               
-              <div class="ai-insight-box">
-                <div class="ai-insight-label"><i class="fa-solid fa-trophy text-gold"></i> Top Outlet Highlight</div>
+              <div class="ai-insight-box clickable-insight" id="box-insight-top" onclick="window.openTopOutletModal()" title="Click to view Ballygunge Flagship Branch Report" style="cursor: pointer;">
+                <div class="ai-insight-label" style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="color: var(--primary-color); font-weight: 700;"><i class="fa-solid fa-trophy text-gold"></i> TOP OUTLET HIGHLIGHT</span>
+                  <span class="box-action-hint" style="font-size: 11px; color: var(--primary-color); font-weight: 700; text-transform: uppercase;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Branch Report</span>
+                </div>
                 <p id="ai-briefing-top">Ballygunge Flagship generated ₹1,55,800, leading in dine-in thali volume. Salt Lake Sector V experienced 34% corporate lunch uplift.</p>
+                <button class="btn btn-ai-action" id="btn-inspect-top-outlet" onclick="event.stopPropagation(); window.openTopOutletModal()" style="background: linear-gradient(135deg, var(--primary-color), #f59e0b); color: #000; font-weight: 700; font-size: 12px; padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-top: auto;">
+                  <i class="fa-solid fa-trophy"></i> View Ballygunge Report
+                </button>
               </div>
               
-              <div class="ai-insight-box opportunity">
-                <div class="ai-insight-label"><i class="fa-solid fa-lightbulb text-amber"></i> AI Proactive Recommendation</div>
+              <div class="ai-insight-box opportunity clickable-insight" id="box-insight-opp" onclick="window.openDinnerOfferModal()" title="Click to review and broadcast dinner voucher" style="cursor: pointer;">
+                <div class="ai-insight-label" style="display: flex; justify-content: space-between; align-items: center;">
+                  <span style="color: #F59E0B; font-weight: 700;"><i class="fa-solid fa-lightbulb text-amber"></i> AI PROACTIVE RECOMMENDATION</span>
+                  <span class="box-action-hint" style="font-size: 11px; color: #F59E0B; font-weight: 700; text-transform: uppercase;"><i class="fa-solid fa-bolt"></i> 1-Click Offer</span>
+                </div>
                 <p id="ai-briefing-opp">18 active carts are pending on WhatsApp from New Town & South City areas. Releasing an automated 15% dinner voucher is projected to capture an incremental ₹24,000 before 11:00 PM.</p>
-                <button class="btn btn-ai-action" id="btn-ai-trigger-action">
+                <button class="btn btn-ai-action" id="btn-ai-trigger-action" onclick="event.stopPropagation(); window.openDinnerOfferModal()" title="Click to review and broadcast 15% dinner voucher to 18 active carts" style="margin-top: auto;">
                   <i class="fa-solid fa-bolt"></i> Broadcast Dinner Offer (1-Click)
                 </button>
               </div>
@@ -205,58 +391,72 @@
           <!-- Charts Section -->
           <div class="dashboard-charts">
             <div class="chart-card">
-              <h3>Sales Trend</h3>
-              <div class="chart-container">
-                <!-- SVG Chart Mock -->
-                <svg viewBox="0 0 500 200" class="svg-chart">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 style="margin: 0;">Sales Trend (Weekly Curve)</h3>
+                <span style="font-size: 11px; color: var(--text-muted);"><i class="fa-solid fa-hand-pointer text-gold"></i> Click any day node for breakdown</span>
+              </div>
+              <div class="chart-container" style="position: relative;">
+                <!-- Floating Interactive Chart Tooltip -->
+                <div id="chart-tooltip" style="position: absolute; display: none; background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(218, 165, 32, 0.4); border-radius: 6px; padding: 6px 12px; font-size: 11px; color: #fff; pointer-events: none; z-index: 20; box-shadow: 0 8px 20px rgba(0,0,0,0.5); white-space: nowrap;"></div>
+
+                <!-- SVG Chart with 7 Clickable Daily Nodes -->
+                <svg viewBox="0 0 500 200" class="svg-chart" id="svg-sales-chart" style="width: 100%; height: 180px;">
                   <defs>
                     <linearGradient id="salesGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="var(--primary-color)" stop-opacity="0.3"/>
-                      <stop offset="100%" stop-color="var(--primary-color)" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="var(--primary-color)" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="var(--primary-color)" stop-opacity="0.02"/>
                     </linearGradient>
                   </defs>
-                  <path d="M 0 150 Q 80 120 160 140 T 320 80 T 480 30" fill="none" stroke="var(--primary-color)" stroke-width="4"></path>
-                  <path d="M 0 150 Q 80 120 160 140 T 320 80 T 480 30 L 480 200 L 0 200 Z" fill="url(#salesGrad)"></path>
-                  <!-- Data points -->
-                  <circle cx="160" cy="140" r="6" fill="var(--primary-color)"></circle>
-                  <circle cx="320" cy="80" r="6" fill="var(--primary-color)"></circle>
-                  <circle cx="480" cy="30" r="6" fill="var(--primary-color)"></circle>
+                  <path d="M 30 160 Q 90 145 150 140 T 270 115 T 390 60 T 470 35" fill="none" stroke="var(--primary-color)" stroke-width="4"></path>
+                  <path d="M 30 160 Q 90 145 150 140 T 270 115 T 390 60 T 470 35 L 470 200 L 30 200 Z" fill="url(#salesGrad)"></path>
+                  
+                  <!-- 7 Clickable Daily Data Nodes (Mon-Sun) -->
+                  <circle cx="30" cy="160" r="7" class="chart-node" data-day="Mon" data-rev="92400" data-orders="52" data-top="Grand Non-Veg Thali" data-peak="1:30 PM - 3:00 PM" data-mix="UPI 48% • Cash 38% • Cards 14%" fill="#F59E0B" stroke="#17202B" stroke-width="2" style="cursor: pointer; transition: all 0.2s ease;"></circle>
+                  <circle cx="95" cy="150" r="7" class="chart-node" data-day="Tue" data-rev="104200" data-orders="61" data-top="Bhetki Paturi" data-peak="1:00 PM - 2:30 PM" data-mix="UPI 55% • Cash 30% • Cards 15%" fill="#F59E0B" stroke="#17202B" stroke-width="2" style="cursor: pointer; transition: all 0.2s ease;"></circle>
+                  <circle cx="160" cy="140" r="7" class="chart-node" data-day="Wed" data-rev="98600" data-orders="58" data-top="Chanar Dalna" data-peak="8:00 PM - 9:30 PM" data-mix="UPI 60% • Cash 25% • Cards 15%" fill="#F59E0B" stroke="#17202B" stroke-width="2" style="cursor: pointer; transition: all 0.2s ease;"></circle>
+                  <circle cx="230" cy="125" r="7" class="chart-node" data-day="Thu" data-rev="118500" data-orders="68" data-top="Bhapa Ilish" data-peak="8:30 PM - 10:00 PM" data-mix="UPI 62% • Cash 24% • Cards 14%" fill="#F59E0B" stroke="#17202B" stroke-width="2" style="cursor: pointer; transition: all 0.2s ease;"></circle>
+                  <circle cx="300" cy="100" r="7" class="chart-node" data-day="Fri" data-rev="148200" data-orders="84" data-top="Kosha Mangsho" data-peak="8:00 PM - 10:30 PM" data-mix="UPI 68% • Cash 18% • Cards 14%" fill="#F59E0B" stroke="#17202B" stroke-width="2" style="cursor: pointer; transition: all 0.2s ease;"></circle>
+                  <circle cx="380" cy="65" r="8" class="chart-node" data-day="Sat" data-rev="185900" data-orders="102" data-top="Daab Chingri" data-peak="7:30 PM - 11:00 PM" data-mix="UPI 65% • Cash 20% • Cards 15%" fill="#DAA520" stroke="#fff" stroke-width="2.5" style="cursor: pointer; transition: all 0.2s ease;"></circle>
+                  <circle cx="470" cy="35" r="9" class="chart-node" data-day="Sun" data-rev="210400" data-orders="118" data-top="Royal Seafood Platter" data-peak="1:00 PM - 10:30 PM" data-mix="UPI 72% • Cash 16% • Cards 12%" fill="#10B981" stroke="#fff" stroke-width="3" style="cursor: pointer; transition: all 0.2s ease;"></circle>
                 </svg>
-                <div class="chart-labels">
-                  <span>Mon</span>
-                  <span>Tue</span>
-                  <span>Wed</span>
-                  <span>Thu</span>
-                  <span>Fri</span>
-                  <span>Sat</span>
-                  <span>Sun</span>
+                <div class="chart-labels" style="display: flex; justify-content: space-between; padding: 0 10px; font-size: 11px; color: var(--text-muted);">
+                  <span class="day-label" data-day="Mon" style="cursor:pointer;">Mon</span>
+                  <span class="day-label" data-day="Tue" style="cursor:pointer;">Tue</span>
+                  <span class="day-label" data-day="Wed" style="cursor:pointer;">Wed</span>
+                  <span class="day-label" data-day="Thu" style="cursor:pointer;">Thu</span>
+                  <span class="day-label" data-day="Fri" style="cursor:pointer;">Fri</span>
+                  <span class="day-label" data-day="Sat" style="cursor:pointer; color:var(--primary-color); font-weight:700;">Sat</span>
+                  <span class="day-label" data-day="Sun" style="cursor:pointer; color:#10B981; font-weight:700;">Sun</span>
                 </div>
               </div>
             </div>
             
             <div class="chart-card">
-              <h3>Active Funnel (User Stages)</h3>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 style="margin: 0;">Active Funnel (User Stages)</h3>
+                <span style="font-size: 11px; color: var(--text-muted);"><i class="fa-solid fa-hand-pointer text-gold"></i> Click stage to inspect guests</span>
+              </div>
               <div class="funnel-container">
-                <div class="funnel-stage">
-                  <span class="stage-name">Catalog Viewed</span>
+                <div class="funnel-stage clickable-stage" data-stage="viewed" title="Click to view guests who browsed catalog">
+                  <span class="stage-name"><i class="fa-solid fa-eye" style="color:#60a5fa; font-size:12px; margin-right:4px;"></i> Catalog Viewed</span>
                   <div class="stage-bar" style="width: 100%;">
                     <span class="stage-value">412 users</span>
                   </div>
                 </div>
-                <div class="funnel-stage">
-                  <span class="stage-name">Added to Cart</span>
+                <div class="funnel-stage clickable-stage" data-stage="cart" title="Click to view guests with active items in cart">
+                  <span class="stage-name"><i class="fa-solid fa-cart-plus" style="color:#F59E0B; font-size:12px; margin-right:4px;"></i> Added to Cart</span>
                   <div class="stage-bar" style="width: 62%;">
                     <span class="stage-value">256 users</span>
                   </div>
                 </div>
-                <div class="funnel-stage">
-                  <span class="stage-name">Checkout Started</span>
+                <div class="funnel-stage clickable-stage" data-stage="checkout" title="Click to view guests with initiated checkout">
+                  <span class="stage-name"><i class="fa-solid fa-credit-card" style="color:#c084fc; font-size:12px; margin-right:4px;"></i> Checkout Started</span>
                   <div class="stage-bar" style="width: 38%;">
                     <span class="stage-value">158 users</span>
                   </div>
                 </div>
-                <div class="funnel-stage">
-                  <span class="stage-name">Orders Completed</span>
+                <div class="funnel-stage clickable-stage" data-stage="completed" title="Click to view confirmed completed dining orders">
+                  <span class="stage-name"><i class="fa-solid fa-circle-check" style="color:#10B981; font-size:12px; margin-right:4px;"></i> Orders Completed</span>
                   <div class="stage-bar" style="width: 18%;">
                     <span class="stage-value">74 users</span>
                   </div>
@@ -283,25 +483,25 @@
                 </tr>
               </thead>
               <tbody id="recent-orders-tbody">
-                <tr>
+                <tr class="clickable-order-row" data-customer-id="anirban" title="Click to open live WhatsApp conversation with Anirban Chatterjee">
                   <td>#W-3916</td>
-                  <td>Anirban Chatterjee</td>
+                  <td><strong>Anirban Chatterjee</strong></td>
                   <td>Daab Chingri × 2</td>
                   <td><span class="status-badge paid">Paid</span></td>
                   <td>₹1290.00</td>
                   <td><i class="fa-solid fa-robot bot-icon"></i> Chatbot</td>
                 </tr>
-                <tr>
+                <tr class="clickable-order-row" data-customer-id="priyanka" title="Click to open live WhatsApp conversation with Priyanka Sen">
                   <td>#W-9841</td>
-                  <td>Priyanka Sen</td>
+                  <td><strong>Priyanka Sen</strong></td>
                   <td>Kosha Mangsho × 1</td>
                   <td><span class="status-badge pending">Pending</span></td>
                   <td>₹595.00</td>
                   <td><i class="fa-solid fa-user-tie agent-icon"></i> Agent</td>
                 </tr>
-                <tr>
+                <tr class="clickable-order-row" data-customer-id="rahul" title="Click to open live WhatsApp conversation with Rahul Banerjee">
                   <td>#W-9840</td>
-                  <td>Rahul Banerjee</td>
+                  <td><strong>Rahul Banerjee</strong></td>
                   <td>Bhapa Ilish × 3</td>
                   <td><span class="status-badge shipped">Shipped</span></td>
                   <td>₹2175.00</td>
@@ -1006,6 +1206,11 @@
             </div>
           </div>
         </section>
+
+        <!-- MODULAR 10-MODULE CRM WORKSPACE PANEL -->
+        <section id="tab-crm-module" class="tab-panel">
+          <div id="crm-module-root"></div>
+        </section>
         
       </div>
     </main>
@@ -1140,7 +1345,6 @@
               <option value="outlet_parkstreet">Park Street Heritage</option>
               <option value="outlet_southcity">South City Mall</option>
               <option value="outlet_newtown">New Town (Action Area 1)</option>
-              <option value="outlet_whatsapp">WhatsApp Direct & Central Cloud Hub</option>
             </select>
           </div>
 
@@ -1161,7 +1365,7 @@
               <input type="number" id="shift-card" min="0" step="1" required placeholder="e.g. 42800">
             </div>
             <div class="form-group">
-              <label for="shift-online">Online / Swiggy / WhatsApp (₹)</label>
+              <label for="shift-online">Bank Transfer / Aggregator Prepaid (₹)</label>
               <input type="number" id="shift-online" min="0" step="1" required placeholder="e.g. 18400">
             </div>
           </div>
@@ -1458,7 +1662,332 @@
     </div>
   </div>
 
-  <!-- Main Script -->
-  <script src="app.js"></script>
+  <!-- 8. Interactive AI Proactive Dinner Offer Modal -->
+  <div class="modal" id="dinner-offer-modal">
+    <div class="modal-content" style="max-width: 580px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(245, 158, 11, 0.15); display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-bolt" style="color: #F59E0B; font-size: 18px;"></i>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px;">AI Proactive Dinner Campaign</h3>
+            <span style="font-size: 12px; color: var(--text-muted);">Targeting 18 active abandoned carts in New Town & South City</span>
+          </div>
+        </div>
+        <button class="modal-close" id="btn-close-dinner-modal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 16px 20px;">
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px; margin-bottom: 16px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div style="background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px;">
+              <span style="font-size: 11px; color: var(--text-muted); display: block;">Target Guests</span>
+              <strong style="font-size: 18px; color: #fff;">18 Active Carts</strong>
+            </div>
+            <div style="background: rgba(0,0,0,0.3); padding: 10px 14px; border-radius: 8px;">
+              <span style="font-size: 11px; color: var(--text-muted); display: block;">Projected Conversion</span>
+              <strong style="font-size: 18px; color: #10B981;">+₹24,000.00</strong>
+            </div>
+          </div>
+          <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 6px;">WhatsApp Message Preview</label>
+          <div style="background: #0c1c14; border: 1px solid rgba(37,211,102,0.25); border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.5; color: #e2fbe8; font-family: monospace;">
+            🌟 *6 Ballygunge Place - Evening Dining Treat!* 🌟<br><br>
+            Dear Food Connoisseur, your royal dinner cart is waiting! Enjoy an exclusive *15% OFF* on our heritage slow-cooked delicacies tonight.<br><br>
+            🎟️ Promo Code: *DINNER15*<br>
+            🛵 Hot & fresh insulated delivery before 11:00 PM!<br>
+            🔗 Tap here to checkout: http://localhost:8080/landing.html?promo=DINNER15
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="btn-confirm-broadcast-dinner" style="background: #F59E0B; border-color: #F59E0B; color: #000; font-weight: 700; font-size: 14px; padding: 12px;">
+          <i class="fa-solid fa-paper-plane"></i> Confirm & Broadcast to 18 Guests
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Interactive Sales Trend Daily Breakdown Modal -->
+  <div class="modal" id="sales-day-modal">
+    <div class="modal-content" style="max-width: 580px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(218, 165, 32, 0.15); display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-chart-line" style="color: var(--primary-color); font-size: 18px;"></i>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px;" id="sales-day-title">Saturday Sales Breakdown</h3>
+            <span style="font-size: 12px; color: var(--text-muted);">Conversational WhatsApp & Dine-In Revenue</span>
+          </div>
+        </div>
+        <button class="modal-close" id="btn-close-sales-day-modal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 16px 20px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 16px;">
+            <span style="font-size: 12px; color: var(--text-muted); display: block;">Turnover</span>
+            <strong style="font-size: 20px; color: #fff;" id="sales-day-rev">₹1,85,900.00</strong>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 16px;">
+            <span style="font-size: 12px; color: var(--text-muted); display: block;">Order Volume</span>
+            <strong style="font-size: 20px; color: #10B981;" id="sales-day-orders">102 Orders</strong>
+          </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+          <h4 style="margin: 0 0 10px 0; font-size: 13px; color: var(--text-main);"><i class="fa-solid fa-trophy text-gold"></i> Top Ordered Delicacies</h4>
+          <div id="sales-day-top-dishes" style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+            <!-- filled dynamically -->
+          </div>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; gap: 8px;">
+          <span>Peak Rush: <strong style="color: #fff;" id="sales-day-peak">8:00 PM – 10:30 PM</strong></span>
+          <span>Payment Mix: <strong style="color: #60a5fa;" id="sales-day-mix">UPI 52% • Cash 31% • Cards 17%</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Interactive Funnel Stage Inspector Modal -->
+  <div class="modal" id="funnel-stage-modal">
+    <div class="modal-content" style="max-width: 640px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(59, 130, 246, 0.15); display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-filter" style="color: #60a5fa; font-size: 18px;"></i>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px;" id="funnel-stage-title">Added to Cart (256 Users)</h3>
+            <span style="font-size: 12px; color: var(--text-muted);">Conversational checkout pipeline stage breakdown</span>
+          </div>
+        </div>
+        <button class="modal-close" id="btn-close-funnel-modal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 16px 20px;">
+        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <span style="font-size: 11px; color: var(--text-muted); display: block;">Conversion to Next Stage</span>
+            <strong style="font-size: 16px; color: #10B981;" id="funnel-stage-conversion">61.7% Conversion Rate</strong>
+          </div>
+          <button class="btn btn-small btn-primary" id="btn-funnel-nudge" style="background: #25D366; border-color: #25D366; color: #000; font-weight: 700;">
+            <i class="fa-brands fa-whatsapp"></i> Send Re-Engagement Nudge
+          </button>
+        </div>
+        <h4 style="margin: 0 0 8px 0; font-size: 13px; color: var(--text-main);">Active Guests Currently in this Stage</h4>
+        <div id="funnel-stage-guests" style="display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 4px;">
+          <!-- dynamically populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Interactive Revenue Pulse & Cash Audit Telemetry Modal -->
+  <div class="modal" id="revenue-pulse-modal">
+    <div class="modal-content" style="max-width: 680px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-chart-pie" style="color: #10B981; font-size: 20px;"></i>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px;">Revenue Pulse & Cash Audit Telemetry</h3>
+            <span style="font-size: 12px; color: var(--text-muted);">Consolidated multi-outlet performance & payment channel telemetry</span>
+          </div>
+        </div>
+        <button class="modal-close" id="btn-close-pulse-modal" onclick="window.closeRevenuePulseModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 18px 20px;">
+        <!-- Top Metrics KPI Grid -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;">
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px;">
+            <span style="font-size: 11px; color: var(--text-muted); display: block;">Consolidated Turnover</span>
+            <strong style="font-size: 18px; color: #fff;">₹7,02,100.00</strong>
+            <span style="font-size: 11px; color: #10B981; display: block; margin-top: 2px;"><i class="fa-solid fa-arrow-trend-up"></i> 106.4% of Target</span>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px;">
+            <span style="font-size: 11px; color: var(--text-muted); display: block;">Digital Payment Adoption</span>
+            <strong style="font-size: 18px; color: #60a5fa;">69.2%</strong>
+            <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px;">UPI: 46.2% • Cards: 23%</span>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px;">
+            <span style="font-size: 11px; color: var(--text-muted); display: block;">Cash Reconciled</span>
+            <strong style="font-size: 18px; color: #10B981;">₹2,16,200.00</strong>
+            <span style="font-size: 11px; color: #10B981; display: block; margin-top: 2px;"><i class="fa-solid fa-circle-check"></i> 0 Discrepancies</span>
+          </div>
+        </div>
+
+        <!-- Payment Channel Distribution Bar -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px;">
+            <span style="font-weight: 600; color: #fff;">Payment Channel Mix Across All Branches</span>
+            <span style="color: var(--text-muted);">Verified Across Today's Shifts</span>
+          </div>
+          <div style="height: 10px; border-radius: 6px; overflow: hidden; display: flex; background: rgba(255,255,255,0.05); margin-bottom: 8px;">
+            <div style="width: 46.2%; background: #10B981;" title="UPI: 46.2%"></div>
+            <div style="width: 23.0%; background: #60a5fa;" title="POS Cards: 23.0%"></div>
+            <div style="width: 30.8%; background: #F59E0B;" title="Cash: 30.8%"></div>
+          </div>
+          <div style="display: flex; gap: 16px; font-size: 11px; color: var(--text-muted); flex-wrap: wrap;">
+            <span><span style="display:inline-block; width:8px; height:8px; background:#10B981; border-radius:50%; margin-right:4px;"></span> UPI ₹3,24,000 (46.2%)</span>
+            <span><span style="display:inline-block; width:8px; height:8px; background:#60a5fa; border-radius:50%; margin-right:4px;"></span> Cards ₹1,61,900 (23.0%)</span>
+            <span><span style="display:inline-block; width:8px; height:8px; background:#F59E0B; border-radius:50%; margin-right:4px;"></span> Cash ₹2,16,200 (30.8%)</span>
+          </div>
+        </div>
+
+        <!-- Outlet Performance Table -->
+        <div style="margin-bottom: 16px;">
+          <h4 style="margin: 0 0 10px 0; font-size: 13px; color: var(--text-main);"><i class="fa-solid fa-building-wheat text-gold"></i> Live Outlet Registers Status</h4>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; padding-right: 4px;">
+            <div class="top-dish-row">
+              <div>
+                <strong style="color: #fff; font-size: 13px;">Ballygunge Flagship</strong>
+                <span style="font-size: 11px; color: var(--text-muted); display: block;">UPI ₹72.4k • Cash ₹44.8k • POS ₹38.6k</span>
+              </div>
+              <div style="text-align: right;">
+                <strong style="color: #10B981; font-size: 14px;">₹1,55,800</strong>
+                <span style="font-size: 11px; color: #10B981; display: block;">108.2% of target</span>
+              </div>
+            </div>
+            <div class="top-dish-row">
+              <div>
+                <strong style="color: #fff; font-size: 13px;">Salt Lake Sector V</strong>
+                <span style="font-size: 11px; color: var(--text-muted); display: block;">UPI ₹87.2k • Cash ₹21.6k • POS ₹19.6k</span>
+              </div>
+              <div style="text-align: right;">
+                <strong style="color: #10B981; font-size: 14px;">₹1,28,400</strong>
+                <span style="font-size: 11px; color: #10B981; display: block;">103.5% of target</span>
+              </div>
+            </div>
+            <div class="top-dish-row">
+              <div>
+                <strong style="color: #fff; font-size: 13px;">Park Street Heritage</strong>
+                <span style="font-size: 11px; color: var(--text-muted); display: block;">Cards ₹48.0k • Cash ₹34.0k • UPI ₹32.2k</span>
+              </div>
+              <div style="text-align: right;">
+                <strong style="color: #10B981; font-size: 14px;">₹1,14,200</strong>
+                <span style="font-size: 11px; color: #10B981; display: block;">101.9% of target</span>
+              </div>
+            </div>
+            <div class="top-dish-row">
+              <div>
+                <strong style="color: #fff; font-size: 13px;">South City Mall</strong>
+                <span style="font-size: 11px; color: var(--text-muted); display: block;">UPI ₹58.0k • Cash ₹29.5k • POS ₹19.0k</span>
+              </div>
+              <div style="text-align: right;">
+                <strong style="color: #10B981; font-size: 14px;">₹1,06,500</strong>
+                <span style="font-size: 11px; color: #10B981; display: block;">106.5% of target</span>
+              </div>
+            </div>
+            <div class="top-dish-row">
+              <div>
+                <strong style="color: #fff; font-size: 13px;">New Town Rajarhat</strong>
+                <span style="font-size: 11px; color: var(--text-muted); display: block;">UPI ₹61.0k • Cash ₹19.5k • POS ₹18.0k</span>
+              </div>
+              <div style="text-align: right;">
+                <strong style="color: #f59e0b; font-size: 14px;">₹98,500</strong>
+                <span style="font-size: 11px; color: #f59e0b; display: block;">99.5% of target</span>
+              </div>
+            </div>
+            <div class="top-dish-row">
+              <div>
+                <strong style="color: #fff; font-size: 13px;">Sector 1 Salt Lake</strong>
+                <span style="font-size: 11px; color: var(--text-muted); display: block;">Cash ₹39.2k • UPI ₹39.5k • POS ₹20.0k</span>
+              </div>
+              <div style="text-align: right;">
+                <strong style="color: #10B981; font-size: 14px;">₹98,700</strong>
+                <span style="font-size: 11px; color: #10B981; display: block;">104.0% of target</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button class="btn btn-secondary" onclick="window.closeRevenuePulseModal()">Close</button>
+          <button class="btn btn-primary" onclick="window.navigateToOutletsRegister()" style="background: #10B981; border-color: #10B981; color: #000; font-weight: 700;">
+            <i class="fa-solid fa-cash-register"></i> Open Full Outlets Register Tab
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. Interactive Top Outlet Highlight Modal -->
+  <div class="modal" id="top-outlet-modal">
+    <div class="modal-content" style="max-width: 620px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(218, 165, 32, 0.15); display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-trophy" style="color: var(--primary-color); font-size: 20px;"></i>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-size: 16px;">Top Branch Performance: Ballygunge Flagship</h3>
+            <span style="font-size: 12px; color: var(--text-muted);">6 Ballygunge Place, Kolkata 700019 • Daily Revenue Champion</span>
+          </div>
+        </div>
+        <button class="modal-close" id="btn-close-top-outlet-modal" onclick="window.closeTopOutletModal()">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 18px 20px;">
+        <!-- KPI Row -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;">
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px;">
+            <span style="font-size: 11px; color: var(--text-muted); display: block;">Turnover</span>
+            <strong style="font-size: 18px; color: #fff;">₹1,55,800.00</strong>
+            <span style="font-size: 11px; color: #10B981; display: block; margin-top: 2px;">108.2% of daily target</span>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px;">
+            <span style="font-size: 11px; color: var(--text-muted); display: block;">Dine-In Covers</span>
+            <strong style="font-size: 18px; color: var(--primary-color);">312 Guests</strong>
+            <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px;">4.8 Table Turns</span>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px;">
+            <span style="font-size: 11px; color: var(--text-muted); display: block;">Average Bill Value</span>
+            <strong style="font-size: 18px; color: #60a5fa;">₹1,420.00</strong>
+            <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px;">Royal Thali Upsell</span>
+          </div>
+        </div>
+
+        <!-- Top Selling Items at Ballygunge -->
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+          <h4 style="margin: 0 0 10px 0; font-size: 13px; color: var(--text-main);"><i class="fa-solid fa-crown text-gold"></i> Ballygunge Signature Delicacies Today</h4>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="top-dish-row">
+              <span style="color:#fff;"><strong style="color:var(--primary-color);">#1</strong> Daab Chingri</span>
+              <span style="color:var(--text-muted);">52 orders <strong style="color:#10B981; margin-left:8px;">₹33,540</strong></span>
+            </div>
+            <div class="top-dish-row">
+              <span style="color:#fff;"><strong style="color:var(--primary-color);">#2</strong> Grand Non-Veg Thali</span>
+              <span style="color:var(--text-muted);">48 orders <strong style="color:#10B981; margin-left:8px;">₹43,152</strong></span>
+            </div>
+            <div class="top-dish-row">
+              <span style="color:#fff;"><strong style="color:var(--primary-color);">#3</strong> Bhapa Ilish</span>
+              <span style="color:var(--text-muted);">31 orders <strong style="color:#10B981; margin-left:8px;">₹22,475</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shift & Floor Lead -->
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px;">
+          <span>Shift General Manager: <strong style="color:#fff;">Joydeep Sen</strong></span>
+          <span>Cash Drawer: <strong style="color:#10B981;">₹44,800 Verified</strong></span>
+          <span>Floor Staff: <strong style="color:#60a5fa;">18 On Duty</strong></span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button class="btn btn-secondary" onclick="window.closeTopOutletModal()">Close</button>
+          <button class="btn btn-primary" onclick="window.focusBallygungeBranch()" style="background: var(--primary-color); border-color: var(--primary-color); color: #000; font-weight: 700;">
+            <i class="fa-solid fa-bullseye"></i> Focus Platform on Ballygunge
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Script & 10-Module CRM Extensions -->
+  <script src="app.js?v=2.2.0"></script>
+  <script src="modules/crm-shell.js?v=1.0.0"></script>
+  <script src="modules/crm-overview-customers.js?v=1.0.0"></script>
+  <script src="modules/crm-conversations-commerce.js?v=1.0.0"></script>
+  <script src="modules/crm-dinein-catering.js?v=1.0.0"></script>
+  <script src="modules/crm-loyalty-marketing-exp.js?v=1.0.0"></script>
+  <script src="modules/crm-finance-reports-admin.js?v=1.0.0"></script>
 </body>
 </html>

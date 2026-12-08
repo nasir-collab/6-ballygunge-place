@@ -1,0 +1,1012 @@
+/* ==========================================================================
+   6 BALLYGUNGE PLACE — BENGALI HERITAGE ENTERPRISE DESIGN SYSTEM
+   Brand Reference: https://www.6ballygungeplace.in/
+   Palette: Sindoor Crimson (#AD0502), Bonedi Maroon (#5A0C0B),
+            Terracotta (#C74A34), Garad Ivory (#FEFDF9), Parchment (#F6EFE4),
+            Kansa Brass (#B5852A), Editorial Charcoal (#212121)
+   ========================================================================== */
+
+:root {
+  /* Official 6BP Heritage Brand Tokens */
+  --bp-crimson: #AD0502;
+  --bp-crimson-dark: #870402;
+  --bp-maroon: #4A0B0A;
+  --bp-maroon-deep: #340707;
+  --bp-terracotta: #C74A34;
+  --bp-terracotta-deep: #B13A25;
+  --bp-ivory: #FEFDF9;
+  --bp-blush: #FFF8F6;
+  --bp-blush-warm: #FFF3EE;
+  --bp-parchment: #F6EFE4;
+  --bp-parchment-deep: #ECE1D0;
+  --bp-brass: #B5852A;
+  --bp-brass-light: #D8B05C;
+  --bp-ink: #212121;
+  --bp-ink-soft: #4A403A;
+  --bp-ink-muted: #76685F;
+
+  /* Override Legacy Global Tokens Seamlessly */
+  --primary-color: #AD0502;
+  --primary-hover: #870402;
+  --bg-main: #F6EFE4;
+  --bg-sidebar: #430A09;
+  --bg-panel: #FEFDF9;
+  --bg-card: #FFFFFF;
+  --border-color: rgba(138, 86, 46, 0.16);
+  --border-light: rgba(138, 86, 46, 0.09);
+  --text-main: #212121;
+  --text-muted: #6E5F55;
+  --text-dark: #8C7D72;
+
+  /* Status Accents */
+  --color-sales: #15803D;
+  --color-conversion: #1D4ED8;
+  --color-sessions: #B5852A;
+  --color-response: #AD0502;
+
+  /* Heritage Typography */
+  --font-family-title: 'Alice', 'Halant', Georgia, serif;
+  --font-family-heritage: 'Halant', Georgia, serif;
+  --font-family-script: 'Great Vibes', cursive;
+  --font-family-bengali: 'Noto Serif Bengali', serif;
+  --font-family-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --shadow-premium: 0 10px 28px -8px rgba(62, 24, 14, 0.12), 0 2px 6px rgba(62, 24, 14, 0.04);
+  --shadow-card: 0 4px 16px rgba(62, 24, 14, 0.06);
+}
+
+/* ==========================================================================
+   BASE CANVAS & SCROLLBARS
+   ========================================================================== */
+body {
+  background-color: var(--bp-parchment) !important;
+  background-image:
+    radial-gradient(circle at 90% 10%, rgba(199, 74, 52, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 15% 95%, rgba(181, 133, 42, 0.08) 0%, transparent 45%);
+  color: var(--bp-ink) !important;
+  font-family: var(--font-family-body) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(138, 86, 46, 0.06); }
+::-webkit-scrollbar-thumb { background: rgba(181, 133, 42, 0.35); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(173, 5, 2, 0.45); }
+
+/* ==========================================================================
+   HERITAGE SIDEBAR (Bonedi Bari Maroon + Lal-Paar Gold Trim)
+   ========================================================================== */
+.sidebar {
+  background: linear-gradient(180deg, #4E0B0A 0%, #3A0807 60%, #2C0605 100%) !important;
+  border-right: 2px solid var(--bp-brass-light) !important;
+  box-shadow: 6px 0 28px rgba(44, 6, 5, 0.18);
+  padding: 20px 18px !important;
+  position: relative;
+}
+
+.sidebar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--bp-brass), var(--bp-brass-light), var(--bp-crimson), var(--bp-brass));
+}
+
+.sidebar .brand {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(216, 176, 92, 0.22);
+  margin-bottom: 6px;
+}
+
+.sidebar .brand-logo-wrap {
+  background: var(--bp-ivory) !important;
+  border: 1px solid var(--bp-brass-light) !important;
+  border-radius: 10px !important;
+  padding: 4px 6px !important;
+  width: 44px !important;
+  height: 44px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar .brand-info h2 {
+  font-family: var(--font-family-title) !important;
+  color: #FDF7EC !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.2px !important;
+  line-height: 1.15;
+}
+
+.sidebar .brand-info span {
+  color: var(--bp-brass-light) !important;
+  font-size: 10px !important;
+  letter-spacing: 1.4px !important;
+  display: block;
+  margin-top: 2px;
+}
+
+.sidebar .brand-bn-sub {
+  font-family: var(--font-family-bengali);
+  font-size: 11px;
+  color: rgba(253, 245, 230, 0.72);
+  margin-top: 2px;
+  display: block;
+}
+
+.sidebar .nav-menu {
+  margin-top: 14px !important;
+  max-height: calc(100vh - 175px) !important;
+}
+
+.nav-group-header {
+  color: rgba(253, 245, 230, 0.80) !important;
+  font-size: 13px !important;
+  padding: 9px 11px !important;
+}
+
+.nav-group-header:hover,
+.nav-group.open > .nav-group-header {
+  background: rgba(253, 245, 230, 0.08) !important;
+  color: #FFFFFF !important;
+}
+
+.nav-group-header i.group-icon {
+  color: var(--bp-brass-light) !important;
+}
+
+.nav-subitem {
+  color: rgba(253, 245, 230, 0.68) !important;
+  font-size: 12.5px !important;
+}
+
+.nav-subitem:hover {
+  background: rgba(253, 245, 230, 0.08) !important;
+  color: #FFFFFF !important;
+}
+
+.nav-subitem.active {
+  background: linear-gradient(90deg, rgba(216, 176, 92, 0.24) 0%, rgba(173, 5, 2, 0.22) 100%) !important;
+  color: #FCE9C5 !important;
+  border-left: 2px solid var(--bp-brass-light);
+  font-weight: 600 !important;
+}
+
+.sidebar .user-profile {
+  background: rgba(0, 0, 0, 0.22) !important;
+  border: 1px solid rgba(216, 176, 92, 0.22) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  margin-top: 10px;
+}
+
+.sidebar .user-name {
+  color: #FDF7EC !important;
+  font-weight: 600;
+}
+
+.sidebar .user-role {
+  color: var(--bp-brass-light) !important;
+  font-size: 11px;
+}
+
+.sidebar .logout-btn {
+  color: rgba(253, 245, 230, 0.7) !important;
+}
+
+.sidebar .logout-btn:hover {
+  color: #FCA5A5 !important;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION BAR (Warm Ivory + Heritage Trim)
+   ========================================================================== */
+.main-content {
+  background-color: transparent !important;
+}
+
+.top-nav {
+  background: linear-gradient(180deg, #FEFDF9 0%, #FBF6EE 100%) !important;
+  border-bottom: 1px solid rgba(181, 133, 42, 0.28) !important;
+  box-shadow: 0 4px 16px rgba(62, 24, 14, 0.04);
+  padding: 16px 28px !important;
+}
+
+.page-title h1 {
+  font-family: var(--font-family-title) !important;
+  color: var(--bp-ink) !important;
+  font-size: 24px !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.2px;
+}
+
+.page-title p {
+  color: var(--bp-ink-muted) !important;
+  font-size: 13px !important;
+}
+
+.outlet-filter-wrapper {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(181, 133, 42, 0.35) !important;
+  box-shadow: 0 2px 8px rgba(62, 24, 14, 0.04);
+}
+
+.outlet-filter-wrapper i {
+  color: var(--bp-crimson) !important;
+}
+
+#global-outlet-select {
+  color: var(--bp-ink) !important;
+}
+
+#global-outlet-select option {
+  background: #FFFFFF !important;
+  color: var(--bp-ink) !important;
+}
+
+/* ==========================================================================
+   BUTTONS & INTERACTIVE CONTROLS
+   ========================================================================== */
+.btn,
+button.btn {
+  font-family: var(--font-family-body) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: all 0.22s ease !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--bp-crimson) 0%, var(--bp-crimson-dark) 100%) !important;
+  color: #FFFDF9 !important;
+  border: 1px solid rgba(216, 176, 92, 0.35) !important;
+  box-shadow: 0 6px 16px rgba(173, 5, 2, 0.22) !important;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #BD0905 0%, var(--bp-crimson) 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(173, 5, 2, 0.28) !important;
+}
+
+.btn-secondary {
+  background: #FFFFFF !important;
+  color: var(--bp-ink-soft) !important;
+  border: 1px solid rgba(181, 133, 42, 0.35) !important;
+  box-shadow: 0 2px 6px rgba(62, 24, 14, 0.04);
+}
+
+.btn-secondary:hover {
+  background: var(--bp-blush-warm) !important;
+  color: var(--bp-crimson) !important;
+  border-color: var(--bp-terracotta) !important;
+}
+
+/* ==========================================================================
+   KPI CARDS, PANELS & HERITAGE CONTAINERS
+   ========================================================================== */
+.kpi-card,
+.stat-card,
+.panel,
+.card,
+.chart-container,
+.table-container,
+.crm-card,
+.settings-card,
+.campaign-card,
+.outlet-card,
+.product-card,
+.ai-banner,
+.ai-insights-bar {
+  background: var(--bp-ivory) !important;
+  border: 1px solid rgba(181, 133, 42, 0.26) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--bp-ink) !important;
+}
+
+.kpi-card:hover,
+.crm-kpi-card:hover {
+  border-color: rgba(173, 5, 2, 0.30) !important;
+  box-shadow: 0 10px 24px rgba(62, 24, 14, 0.09) !important;
+}
+
+.kpi-title,
+.kpi-label,
+.crm-kpi-label {
+  color: var(--bp-ink-muted) !important;
+  font-weight: 600 !important;
+}
+
+.kpi-value,
+.crm-kpi-value {
+  font-family: var(--font-family-title) !important;
+  color: var(--bp-ink) !important;
+  font-weight: 400 !important;
+}
+
+.crm-kpi-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF6 100%) !important;
+  border: 1px solid rgba(181, 133, 42, 0.26) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(62, 24, 14, 0.04);
+  transition: all 0.2s ease;
+}
+
+.crm-kpi-sub {
+  color: #15803D !important;
+  font-weight: 600;
+}
+
+.crm-card-header h3,
+.panel-header h3,
+.card-header h3,
+.section-header h2,
+.section-header h3 {
+  font-family: var(--font-family-title) !important;
+  color: var(--bp-ink) !important;
+  font-weight: 400 !important;
+  font-size: 18px !important;
+}
+
+/* Subtabs inside 12 CRM Modules */
+.crm-subtabs {
+  border-bottom: 1px solid rgba(181, 133, 42, 0.28) !important;
+}
+
+.crm-subtab-btn {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(181, 133, 42, 0.28) !important;
+  color: var(--bp-ink-soft) !important;
+}
+
+.crm-subtab-btn:hover {
+  background: var(--bp-blush-warm) !important;
+  color: var(--bp-crimson) !important;
+  border-color: var(--bp-terracotta) !important;
+}
+
+.crm-subtab-btn.active {
+  background: linear-gradient(135deg, var(--bp-crimson) 0%, var(--bp-crimson-dark) 100%) !important;
+  border-color: var(--bp-crimson) !important;
+  color: #FFFDF9 !important;
+  box-shadow: 0 4px 12px rgba(173, 5, 2, 0.22);
+}
+
+/* ==========================================================================
+   DATA TABLES & READABILITY ON WARM IVORY
+   ========================================================================== */
+table,
+.crm-table,
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.crm-table th,
+.data-table th,
+table thead th {
+  background: var(--bp-blush-warm) !important;
+  color: var(--bp-terracotta-deep) !important;
+  border-bottom: 1px solid rgba(173, 5, 2, 0.16) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.6px;
+}
+
+.crm-table td,
+.data-table td,
+table tbody td {
+  color: var(--bp-ink) !important;
+  border-bottom: 1px solid rgba(138, 86, 46, 0.10) !important;
+}
+
+.crm-table tr:hover td,
+.data-table tr:hover td {
+  background: rgba(255, 244, 241, 0.7) !important;
+}
+
+/* Override any hardcoded light text colors from legacy dark-mode module templates */
+.crm-card td,
+.crm-card p,
+.crm-card li,
+.crm-card span,
+.crm-kpi-card li,
+.crm-kpi-card p {
+  color: var(--bp-ink-soft);
+}
+
+.crm-card code {
+  background: var(--bp-blush-warm);
+  color: var(--bp-crimson);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 12px;
+  border: 1px solid rgba(173, 5, 2, 0.14);
+}
+
+.crm-card strong,
+.crm-kpi-card strong {
+  color: var(--bp-ink);
+}
+
+/* Status Pills — Crisp Enterprise Contrast on Light Ivory */
+.crm-pill.green { background: #DCFCE7 !important; color: #166534 !important; border: 1px solid #BBF7D0; }
+.crm-pill.amber { background: #FEF3C7 !important; color: #92400E !important; border: 1px solid #FDE68A; }
+.crm-pill.red   { background: #FEE2E2 !important; color: #991B1B !important; border: 1px solid #FECACA; }
+.crm-pill.blue  { background: #DBEAFE !important; color: #1E40AF !important; border: 1px solid #BFDBFE; }
+.crm-pill.gold  { background: #FEF9C3 !important; color: #854D0E !important; border: 1px solid #FDE047; }
+.crm-pill.gray  { background: #F1ECE6 !important; color: #5C524C !important; border: 1px solid #DFD5CA; }
+
+.sandbox-pill {
+  background: #FEF3C7 !important;
+  border-color: #D97706 !important;
+  color: #92400E !important;
+}
+.sandbox-pill.live {
+  background: #DCFCE7 !important;
+  border-color: #16A34A !important;
+  color: #166534 !important;
+}
+
+/* Small Module Buttons */
+.crm-btn-sm {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(181, 133, 42, 0.35) !important;
+  color: var(--bp-ink-soft) !important;
+}
+
+.crm-btn-sm:hover {
+  background: var(--bp-blush-warm) !important;
+  border-color: var(--bp-crimson) !important;
+  color: var(--bp-crimson) !important;
+}
+
+.crm-btn-sm.primary {
+  background: linear-gradient(135deg, var(--bp-crimson) 0%, var(--bp-crimson-dark) 100%) !important;
+  border-color: var(--bp-crimson) !important;
+  color: #FFFFFF !important;
+}
+
+.crm-btn-sm.primary:hover {
+  filter: brightness(1.08);
+  color: #FFFFFF !important;
+}
+
+.crm-btn-sm.danger {
+  background: #FEF2F2 !important;
+  border-color: #FCA5A5 !important;
+  color: #B91C1C !important;
+}
+
+/* ==========================================================================
+   FORMS & INPUTS
+   ========================================================================== */
+.crm-field label,
+.form-group label {
+  color: var(--bp-ink-soft) !important;
+  font-weight: 600 !important;
+}
+
+.crm-field input,
+.crm-field select,
+.crm-field textarea,
+input.form-control,
+select.form-control,
+textarea.form-control,
+.search-box input,
+.chat-input input {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(138, 86, 46, 0.24) !important;
+  color: var(--bp-ink) !important;
+  border-radius: 9px !important;
+}
+
+.crm-field input:focus,
+.crm-field select:focus,
+.crm-field textarea:focus,
+input.form-control:focus,
+select.form-control:focus {
+  outline: none;
+  border-color: var(--bp-crimson) !important;
+  box-shadow: 0 0 0 3px rgba(173, 5, 2, 0.10) !important;
+}
+
+.crm-field select option {
+  background: #FFFFFF !important;
+  color: var(--bp-ink) !important;
+}
+
+/* Funnel Bars */
+.funnel-label { color: var(--bp-ink-soft) !important; font-weight: 600; }
+.funnel-track { background: #EFE6D8 !important; }
+.funnel-fill {
+  background: linear-gradient(90deg, var(--bp-crimson), var(--bp-brass)) !important;
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   UNIFIED INBOX, AI COPILOT, CRM DRAWER & WHATSAPP SIMULATOR (6BP HERITAGE)
+   ========================================================================== */
+.inbox-layout {
+  background: var(--bp-ivory) !important;
+  border: 1px solid rgba(181, 133, 42, 0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--shadow-premium) !important;
+  overflow: hidden;
+}
+
+/* 1. Left Thread List */
+.thread-list {
+  background: linear-gradient(180deg, #FEFDF9 0%, #FAF3E8 100%) !important;
+  border-right: 1px solid rgba(181, 133, 42, 0.24) !important;
+}
+
+.thread-search {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid rgba(181, 133, 42, 0.20) !important;
+}
+
+.thread-search i {
+  color: var(--bp-brass) !important;
+}
+
+.thread-search input {
+  background: var(--bp-ivory) !important;
+  color: var(--bp-ink) !important;
+  border: 1px solid rgba(138, 86, 46, 0.22) !important;
+}
+
+.thread-item {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(138, 86, 46, 0.10) !important;
+  transition: background 0.2s ease !important;
+}
+
+.thread-item:hover {
+  background: rgba(255, 243, 238, 0.75) !important;
+}
+
+.thread-item.active {
+  background: linear-gradient(90deg, #FFF0EB 0%, #FDF6EE 100%) !important;
+  border-left: 3px solid var(--bp-crimson) !important;
+}
+
+.thread-item .customer-name {
+  color: var(--bp-ink) !important;
+  font-weight: 700 !important;
+}
+
+.thread-item .message-time,
+.thread-item .thread-preview p {
+  color: var(--bp-ink-muted) !important;
+}
+
+.thread-item .unread-badge {
+  background: var(--bp-crimson) !important;
+  color: #FFFDF8 !important;
+}
+
+/* 2. Center Chat Pane & Header */
+.chat-pane {
+  background: var(--bp-ivory) !important;
+  border-right: 1px solid rgba(181, 133, 42, 0.24) !important;
+}
+
+.chat-header {
+  background: linear-gradient(180deg, #FEFDF9 0%, #FBF4EA 100%) !important;
+  border-bottom: 1px solid rgba(181, 133, 42, 0.26) !important;
+}
+
+.chat-customer-info h3 {
+  font-family: var(--font-family-title) !important;
+  color: var(--bp-ink) !important;
+  font-weight: 400 !important;
+}
+
+.active-status {
+  color: var(--bp-ink-muted) !important;
+}
+
+.btn-secondary-icon {
+  background: #FFFFFF !important;
+  color: var(--bp-ink-soft) !important;
+  border: 1px solid rgba(181, 133, 42, 0.30) !important;
+}
+
+.btn-secondary-icon:hover {
+  background: var(--bp-blush-warm) !important;
+  color: var(--bp-crimson) !important;
+  border-color: var(--bp-terracotta) !important;
+}
+
+.btn-secondary-icon.active {
+  background: linear-gradient(135deg, var(--bp-crimson) 0%, var(--bp-crimson-dark) 100%) !important;
+  color: #FFFDF8 !important;
+  border-color: var(--bp-crimson) !important;
+}
+
+/* Chat Messages Canvas & Heritage Bubbles */
+.chat-messages {
+  background-color: #F6EFE4 !important;
+  background-image: radial-gradient(rgba(181, 133, 42, 0.14) 1px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+}
+
+.merchant-bubble,
+.message.received,
+.msg-customer {
+  background: #FFFFFF !important;
+  color: var(--bp-ink) !important;
+  border: 1px solid rgba(181, 133, 42, 0.24) !important;
+  box-shadow: 0 3px 10px rgba(62, 24, 14, 0.06) !important;
+}
+
+.merchant-template-bubble,
+.message.sent,
+.msg-bot,
+.msg-agent {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF4F0 100%) !important;
+  color: var(--bp-ink) !important;
+  border: 1px solid rgba(173, 5, 2, 0.22) !important;
+  border-left: 3.5px solid var(--bp-crimson) !important;
+  box-shadow: 0 4px 14px rgba(173, 5, 2, 0.08) !important;
+}
+
+.merchant-bubble p,
+.merchant-template-bubble p {
+  color: var(--bp-ink) !important;
+  line-height: 1.55 !important;
+}
+
+.template-header-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FEF3C7 !important;
+  color: var(--bp-crimson) !important;
+  border: 1px solid rgba(181, 133, 42, 0.35);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.bubble-meta,
+.bubble-sender-tag {
+  color: var(--bp-ink-muted) !important;
+  font-weight: 600 !important;
+}
+
+/* 3. AI Agent Copilot Panel (Warm Ivory & Crimson Heritage) */
+.ai-copilot-panel {
+  background: linear-gradient(180deg, #FFF9F5 0%, #FAF0E4 100%) !important;
+  border-top: 1px solid rgba(181, 133, 42, 0.32) !important;
+  border-bottom: 1px solid rgba(181, 133, 42, 0.22) !important;
+}
+
+.ai-pill-tag {
+  background: linear-gradient(135deg, var(--bp-maroon) 0%, var(--bp-crimson) 100%) !important;
+  color: #FFFDF8 !important;
+  border: 1px solid rgba(216, 176, 92, 0.45) !important;
+}
+
+.sentiment-pill,
+.sentiment-pill.positive {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+  border: 1px solid #BBF7D0 !important;
+}
+
+.btn-ai-tool {
+  background: #FFFFFF !important;
+  color: var(--bp-ink-soft) !important;
+  border: 1px solid rgba(181, 133, 42, 0.35) !important;
+}
+
+.btn-ai-tool:hover {
+  background: var(--bp-blush-warm) !important;
+  color: var(--bp-crimson) !important;
+  border-color: var(--bp-crimson) !important;
+}
+
+.tone-label {
+  color: var(--bp-ink-muted) !important;
+  font-weight: 700 !important;
+}
+
+.btn-tone {
+  background: #FFFFFF !important;
+  color: var(--bp-ink-soft) !important;
+  border: 1px solid rgba(181, 133, 42, 0.30) !important;
+}
+
+.btn-tone:hover {
+  background: var(--bp-blush-warm) !important;
+  color: var(--bp-crimson) !important;
+  border-color: var(--bp-terracotta) !important;
+}
+
+.btn-tone.active {
+  background: linear-gradient(135deg, var(--bp-crimson) 0%, var(--bp-crimson-dark) 100%) !important;
+  color: #FFFDF8 !important;
+  border-color: var(--bp-crimson) !important;
+  box-shadow: 0 3px 10px rgba(173, 5, 2, 0.22) !important;
+}
+
+.btn-generate-tone {
+  background: linear-gradient(135deg, var(--bp-brass) 0%, #966B1D 100%) !important;
+  color: #FFFDF8 !important;
+  border: none !important;
+  box-shadow: 0 3px 10px rgba(181, 133, 42, 0.28) !important;
+}
+
+.btn-generate-tone:hover {
+  filter: brightness(1.06);
+}
+
+.smart-reply-pill {
+  background: #FFFFFF !important;
+  color: var(--bp-ink-soft) !important;
+  border: 1px solid rgba(181, 133, 42, 0.30) !important;
+}
+
+.smart-reply-pill:hover {
+  background: var(--bp-blush-warm) !important;
+  color: var(--bp-crimson) !important;
+  border-color: var(--bp-terracotta) !important;
+}
+
+/* 4. Chat Composer Bar */
+.chat-input-panel {
+  background: #FEFDF9 !important;
+  border-top: 1px solid rgba(181, 133, 42, 0.22) !important;
+}
+
+.chat-input-panel .dropdown-menu {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(181, 133, 42, 0.35) !important;
+  box-shadow: 0 12px 28px rgba(62, 24, 14, 0.14) !important;
+}
+
+.chat-input-panel .dropdown-menu a {
+  color: var(--bp-ink) !important;
+}
+
+.chat-input-panel .dropdown-menu a:hover {
+  background: var(--bp-blush-warm) !important;
+  color: var(--bp-crimson) !important;
+}
+
+.message-input-wrapper textarea,
+#merchant-reply-input {
+  background: #FFFFFF !important;
+  color: var(--bp-ink) !important;
+  border: 1px solid rgba(181, 133, 42, 0.35) !important;
+}
+
+/* 5. Customer Profile CRM Drawer */
+.crm-drawer {
+  background: linear-gradient(180deg, #FEFDF9 0%, #FAF3E8 100%) !important;
+  border-right: 1px solid rgba(181, 133, 42, 0.24) !important;
+  color: var(--bp-ink) !important;
+}
+
+.crm-drawer .crm-header {
+  background: linear-gradient(180deg, #FEFDF9 0%, #FBF4EA 100%) !important;
+  border-bottom: 1px solid rgba(181, 133, 42, 0.22) !important;
+}
+
+.crm-drawer .crm-header h3 {
+  font-family: var(--font-family-title) !important;
+  color: var(--bp-crimson) !important;
+  font-weight: 400 !important;
+}
+
+.crm-profile-summary {
+  border-bottom: 1px dashed rgba(181, 133, 42, 0.28) !important;
+}
+
+.crm-profile-summary h4 {
+  font-family: var(--font-family-title) !important;
+  color: var(--bp-ink) !important;
+  font-size: 18px !important;
+}
+
+.crm-profile-summary p {
+  color: var(--bp-ink-muted) !important;
+}
+
+.badge-ltv {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+  border: 1px solid #BBF7D0 !important;
+}
+
+.badge-orders {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+  border: 1px solid #FDE68A !important;
+}
+
+.crm-details-section .detail-label {
+  color: var(--bp-terracotta-deep) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.7px !important;
+}
+
+.crm-details-section .detail-value {
+  color: var(--bp-ink) !important;
+}
+
+.crm-details-section .detail-value.text-accent {
+  color: var(--bp-crimson) !important;
+  font-weight: 700 !important;
+}
+
+.crm-notes {
+  background: #FFFFFF !important;
+  color: var(--bp-ink) !important;
+  border: 1px solid rgba(181, 133, 42, 0.32) !important;
+}
+
+/* 6. Right Customer WhatsApp Simulator Wrapper */
+.simulator-wrapper {
+  background: linear-gradient(180deg, #F6EFE4 0%, #EFE4D3 100%) !important;
+}
+
+.simulator-label {
+  color: var(--bp-crimson) !important;
+  font-weight: 700 !important;
+}
+
+.iphone-mockup .wa-header {
+  padding-top: 10px !important;
+}
+
+.iphone-mockup .iphone-header {
+  padding-bottom: 4px !important;
+}
+
+/* ==========================================================================
+   MODALS & HERITAGE TEMPLATE PREVIEW DRAWER
+   ========================================================================== */
+.modal,
+.modal-overlay {
+  background: rgba(44, 6, 5, 0.52) !important;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content,
+.modal-box {
+  background: var(--bp-ivory) !important;
+  border: 1px solid var(--bp-brass-light) !important;
+  color: var(--bp-ink) !important;
+  box-shadow: 0 24px 60px rgba(44, 6, 5, 0.28) !important;
+  border-radius: 18px !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid rgba(181, 133, 42, 0.24) !important;
+  background: linear-gradient(90deg, var(--bp-blush-warm), var(--bp-ivory));
+}
+
+.modal-header h2,
+.modal-header h3 {
+  font-family: var(--font-family-title) !important;
+  color: var(--bp-crimson) !important;
+}
+
+/* Heritage WhatsApp Preview Card (used in Templates module) */
+.wa-preview-shell {
+  background: #EFE7DD;
+  border: 1px solid rgba(181, 133, 42, 0.35);
+  border-radius: 16px;
+  padding: 18px;
+  max-width: 440px;
+  margin: 12px auto 0;
+}
+
+.wa-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, var(--bp-maroon), var(--bp-crimson));
+  color: #FFFDF8;
+  padding: 10px 14px;
+  border-radius: 10px 10px 0 0;
+  margin: -18px -18px 14px -18px;
+}
+
+.wa-preview-header img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FFFDF9;
+  padding: 2px;
+  object-fit: contain;
+}
+
+.wa-preview-bubble {
+  background: #FFFFFF;
+  border-radius: 0 12px 12px 12px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--bp-ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  white-space: pre-wrap;
+  border-left: 3px solid var(--bp-crimson);
+}
+
+.wa-preview-footer {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--bp-ink-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Toast Notification */
+.crm-toast {
+  background: linear-gradient(135deg, var(--bp-maroon) 0%, var(--bp-crimson) 100%) !important;
+  color: #FFFDF8 !important;
+  border: 1px solid var(--bp-brass-light) !important;
+  box-shadow: 0 14px 32px rgba(44, 6, 5, 0.28) !important;
+}
+
+/* Heritage Executive Welcome Strip (subtle cultural storytelling in Dashboard) */
+.heritage-welcome-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(135deg, #4E0B0A 0%, #7C0D0B 55%, #AD0502 100%);
+  color: #FFFDF8;
+  border-radius: 14px;
+  padding: 16px 22px;
+  margin-bottom: 18px;
+  border: 1px solid var(--bp-brass-light);
+  box-shadow: 0 10px 26px rgba(74, 11, 10, 0.18);
+  flex-wrap: wrap;
+}
+
+.heritage-welcome-strip .hw-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.heritage-welcome-strip .hw-bn {
+  font-family: var(--font-family-bengali);
+  font-size: 13px;
+  color: var(--bp-brass-light);
+  letter-spacing: 0.3px;
+}
+
+.heritage-welcome-strip h2 {
+  font-family: var(--font-family-title);
+  font-size: 20px;
+  font-weight: 400;
+  color: #FFFDF8;
+  margin: 2px 0;
+}
+
+.heritage-welcome-strip p {
+  font-size: 12.5px;
+  color: rgba(255, 253, 248, 0.82);
+}
+
+.heritage-welcome-strip .hw-badge {
+  background: rgba(255, 253, 248, 0.12);
+  border: 1px solid rgba(216, 176, 92, 0.45);
+  color: #FCE9C5;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}

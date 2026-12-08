@@ -2461,7 +2461,8 @@ body.inbox-active .content-body {
   justify-content: center;
 }
 
-.modal.show {
+.modal.show,
+.modal.active {
   display: flex;
 }
 
@@ -3641,3 +3642,140 @@ body.inbox-active .content-body {
   border-radius: 0 6px 6px 0;
   font-style: italic;
 }
+
+/* =========================================================================
+   INTERACTIVE DASHBOARD ELEMENTS & MODALS
+   ========================================================================= */
+
+.stat-card.clickable-stat {
+  cursor: pointer;
+  transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.stat-card.clickable-stat:hover {
+  transform: translateY(-3px);
+  border-color: rgba(218, 165, 32, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 10px rgba(218, 165, 32, 0.15);
+}
+
+.ai-insight-box.clickable-insight {
+  cursor: pointer;
+  transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background var(--transition-speed) ease;
+  position: relative;
+}
+
+.ai-insight-box.clickable-insight:hover {
+  transform: translateY(-2px);
+  border-color: rgba(218, 165, 32, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 12px rgba(218, 165, 32, 0.2);
+}
+
+.box-action-hint {
+  opacity: 0.75;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.ai-insight-box.clickable-insight:hover .box-action-hint {
+  opacity: 1;
+  transform: translateX(2px);
+  text-decoration: underline;
+}
+
+.chart-node {
+  cursor: pointer;
+  transition: r 0.2s ease, stroke-width 0.2s ease, filter 0.2s ease;
+}
+
+.chart-node:hover {
+  r: 10 !important;
+  stroke: #ffffff !important;
+  stroke-width: 3px !important;
+  filter: drop-shadow(0 0 8px rgba(218, 165, 32, 0.9));
+}
+
+.day-label {
+  cursor: pointer;
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
+
+.day-label:hover {
+  color: var(--primary-color) !important;
+  font-weight: 700 !important;
+}
+
+.funnel-stage.clickable-stage {
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: var(--border-radius-sm);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.funnel-stage.clickable-stage:hover {
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateX(4px);
+}
+
+.funnel-stage.clickable-stage:hover .stage-bar {
+  filter: brightness(1.25);
+  box-shadow: 0 0 12px rgba(37, 211, 102, 0.25);
+}
+
+#recent-orders-tbody tr {
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+#recent-orders-tbody tr:hover {
+  background-color: rgba(218, 165, 32, 0.08) !important;
+}
+
+.view-all-link {
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.view-all-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.funnel-guest-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 14px;
+  transition: all 0.2s ease;
+}
+
+.funnel-guest-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(218, 165, 32, 0.3);
+}
+
+.top-dish-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.top-dish-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ai-insight-box .btn-ai-action {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.ai-insight-box .btn-ai-action:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
