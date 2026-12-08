@@ -14,7 +14,7 @@
   <!-- Style Sheets -->
   <link rel="stylesheet" href="style.css?v=2.2.0">
   <link rel="stylesheet" href="crm-modules.css?v=1.0.0">
-  <link rel="stylesheet" href="heritage-theme.css?v=1.0.0">
+  <link rel="stylesheet" href="heritage-theme.css?v=1.1.0">
   <script>
     // Immediate Inline Executive Intelligence Modals Handler (Zero Latency & Cache-Immune)
     window.openRevenuePulseModal = function() {
@@ -82,9 +82,14 @@
 </head>
 <body>
   <div class="app-container">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
     
     <!-- Sidebar Navigation -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="app-sidebar">
+      <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
       <div class="brand">
         <div class="brand-logo-wrap" style="overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
           <img src="https://ik.imagekit.io/x0v0dcp2t/images/logo-1.png" alt="6BP" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
@@ -231,9 +236,14 @@
       
       <!-- TOP NAVIGATION BAR -->
       <header class="top-nav">
-        <div class="page-title">
-          <h1 id="current-tab-title">Dashboard Overview</h1>
-          <p id="current-tab-desc">Real-time conversational sales performance metrics.</p>
+        <div class="top-nav-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="page-title">
+            <h1 id="current-tab-title">Dashboard Overview</h1>
+            <p id="current-tab-desc">Real-time conversational sales performance metrics.</p>
+          </div>
         </div>
         <div class="top-actions">
           <!-- Global Branch Switcher -->
@@ -1989,5 +1999,41 @@
   <script src="modules/crm-dinein-catering.js?v=1.0.0"></script>
   <script src="modules/crm-loyalty-marketing-exp.js?v=1.0.0"></script>
   <script src="modules/crm-finance-reports-admin.js?v=1.0.0"></script>
+  <script>
+    // Responsive Mobile/Tablet Sidebar Drawer Controller (non-invasive)
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('mobile-menu-btn');
+      const closeBtn = document.getElementById('sidebar-close-btn');
+      if (!sidebar || !backdrop || !openBtn) return;
+
+      const openDrawer = () => {
+        sidebar.classList.add('mobile-open');
+        backdrop.classList.add('show');
+        document.body.classList.add('drawer-open');
+      };
+      const closeDrawer = () => {
+        sidebar.classList.remove('mobile-open');
+        backdrop.classList.remove('show');
+        document.body.classList.remove('drawer-open');
+      };
+
+      openBtn.addEventListener('click', openDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+
+      // Auto-close drawer when a menu item is clicked on tablet/mobile
+      sidebar.addEventListener('click', (e) => {
+        if (window.innerWidth <= 1024 && e.target.closest('.nav-subitem, .nav-item')) {
+          closeDrawer();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) closeDrawer();
+      });
+    })();
+  </script>
 </body>
 </html>

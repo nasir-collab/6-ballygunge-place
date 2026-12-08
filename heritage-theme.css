@@ -1010,3 +1010,398 @@ select.form-control:focus {
   font-weight: 600;
   letter-spacing: 0.5px;
 }
+
+/* ==========================================================================
+   FULL MULTI-DEVICE RESPONSIVENESS (DESKTOP · LAPTOP · TABLET · MOBILE)
+   ========================================================================== */
+.top-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(181, 133, 42, 0.38);
+  background: #FFFFFF;
+  color: var(--bp-crimson);
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(62, 24, 14, 0.06);
+}
+
+.mobile-menu-btn:hover {
+  background: var(--bp-blush-warm);
+}
+
+.sidebar-close-btn {
+  display: none;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid rgba(216, 176, 92, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  color: #FDF7EC;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 6, 5, 0.56);
+  backdrop-filter: blur(3px);
+  z-index: 998;
+}
+
+.sidebar-backdrop.show {
+  display: block;
+}
+
+/* Smooth touch scrolling for all tables & subtabs */
+.crm-table-wrap,
+.table-container {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Laptop / Compact Desktop (<= 1280px) */
+@media (max-width: 1280px) {
+  .top-nav {
+    padding: 14px 18px !important;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .inbox-layout {
+    flex-wrap: wrap !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .inbox-layout .thread-list {
+    width: 240px !important;
+    min-width: 220px !important;
+  }
+
+  .inbox-layout .chat-pane {
+    flex: 1 1 360px !important;
+    min-width: 320px !important;
+  }
+
+  .inbox-layout .crm-drawer {
+    width: 260px !important;
+  }
+
+  .inbox-layout .simulator-wrapper {
+    width: 100% !important;
+    border-top: 1px solid rgba(181, 133, 42, 0.24);
+    padding: 18px 12px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* Tablet & Small Laptop (<= 1024px) — Off-Canvas Slide-In Sidebar Drawer */
+@media (max-width: 1024px) {
+  body {
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  body.drawer-open {
+    overflow: hidden !important;
+  }
+
+  .app-container {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex !important;
+  }
+
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 280px !important;
+    max-width: 84vw !important;
+    height: 100dvh !important;
+    transform: translateX(-105%) !important;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    z-index: 999 !important;
+    overflow-y: auto !important;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
+
+  .sidebar.mobile-open .sidebar-close-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar .nav-menu {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  .main-content {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+  }
+
+  .content-body {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 16px !important;
+  }
+
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px 16px !important;
+  }
+
+  .top-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .outlet-filter-wrapper {
+    flex: 1 1 210px;
+  }
+
+  .outlet-filter-wrapper select {
+    width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .charts-grid,
+  .dashboard-grid,
+  .catalog-grid,
+  .outlets-grid,
+  .settings-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Unified Inbox Stacked Responsive Layout */
+  .inbox-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+  }
+
+  .inbox-layout .thread-list {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 230px !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(181, 133, 42, 0.24) !important;
+  }
+
+  .inbox-layout .chat-pane {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(181, 133, 42, 0.24) !important;
+  }
+
+  .inbox-layout .chat-messages {
+    min-height: 300px !important;
+    max-height: 440px !important;
+  }
+
+  .inbox-layout .crm-drawer {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(181, 133, 42, 0.24) !important;
+  }
+}
+
+/* Mobile Phones (<= 640px) */
+@media (max-width: 640px) {
+  .page-title h1 {
+    font-size: 19px !important;
+    line-height: 1.2 !important;
+  }
+
+  .page-title p {
+    font-size: 12px !important;
+  }
+
+  .sandbox-pill {
+    font-size: 10.5px !important;
+    padding: 5px 10px !important;
+  }
+
+  .top-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 9px 12px !important;
+    font-size: 12.5px !important;
+  }
+
+  .content-body {
+    padding: 12px !important;
+  }
+
+  .heritage-welcome-strip {
+    padding: 14px 16px !important;
+  }
+
+  .heritage-welcome-strip h2 {
+    font-size: 17px !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .crm-card {
+    padding: 14px !important;
+  }
+
+  .crm-card-header h3 {
+    font-size: 16px !important;
+  }
+
+  .crm-subtabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 10px !important;
+  }
+
+  .crm-subtab-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 12px !important;
+    padding: 7px 12px !important;
+  }
+
+  .crm-form-inline {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .crm-field {
+    min-width: 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .crm-field input,
+  .crm-field select,
+  .crm-field textarea {
+    min-height: 40px;
+    font-size: 14px !important;
+  }
+
+  .crm-table th,
+  .crm-table td {
+    padding: 9px 10px !important;
+    font-size: 12px !important;
+  }
+
+  .chat-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .chat-actions {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  .chat-actions .btn-secondary-icon {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .ai-copilot-header,
+  .ai-tone-bar {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .ai-smart-replies {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .smart-reply-pill {
+    flex-shrink: 0 !important;
+    max-width: 82vw !important;
+  }
+
+  .iphone-mockup {
+    transform: scale(0.92);
+    transform-origin: top center;
+  }
+
+  /* Responsive Modals */
+  .modal-content,
+  .modal-box {
+    width: 94vw !important;
+    max-width: 94vw !important;
+    max-height: 88dvh !important;
+    overflow-y: auto !important;
+    padding: 18px !important;
+    margin: 12px !important;
+  }
+
+  .funnel-bar-row {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+  }
+
+  .funnel-label {
+    width: 100% !important;
+  }
+
+  .crm-toast {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 14px !important;
+    text-align: center;
+  }
+}
