@@ -940,14 +940,21 @@
   </main>
 
   <script>
-    // Live countdown simulator
+    // Live countdown simulator + Dynamic Promo Page Hydration (?page=<slug>)
     let hours = 2, minutes = 44, seconds = 18;
     const hrsEl = document.getElementById('timer-hrs');
     const minsEl = document.getElementById('timer-mins');
     const secsEl = document.getElementById('timer-secs');
     const srTimerEl = document.getElementById('countdown-timer');
-
     const pad = (val) => String(val).padStart(2, '0');
+
+    function renderTimer() {
+      const h = pad(hours), m = pad(minutes), s = pad(seconds);
+      hrsEl.textContent = h;
+      minsEl.textContent = m;
+      secsEl.textContent = s;
+      srTimerEl.textContent = `${h}:${m}:${s}`;
+    }
 
     setInterval(() => {
       seconds--;
@@ -962,13 +969,90 @@
           }
         }
       }
-
-      const h = pad(hours), m = pad(minutes), s = pad(seconds);
-      hrsEl.textContent = h;
-      minsEl.textContent = m;
-      secsEl.textContent = s;
-      srTimerEl.textContent = `${h}:${m}:${s}`;
+      renderTimer();
     }, 1000);
+
+    // Hydrate from CRM Promo Pages API when created, cloned, or edited by Admin
+    (async function hydratePromoPage() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get('page') || 'sunday-heritage-feast';
+        const res = await fetch('/api/crm/promo-pages/' + encodeURIComponent(slug));
+        if (!res.ok) return;
+        const p = await res.json();
+        if (!p || !p.campaignName) return;
+
+        document.title = `${p.bengaliEyebrow || ''} | ${p.campaignName} — 6 Ballygunge Place`;
+        const ribbon = document.querySelector('.lal-paar-ribbon');
+        if (ribbon && p.ribbonText) ribbon.textContent = p.ribbonText;
+
+        const bnEyebrow = document.querySelector('.bengali-eyebrow .bn-text');
+        const enEyebrow = document.querySelector('.bengali-eyebrow .en-text');
+        if (bnEyebrow && p.bengaliEyebrow) bnEyebrow.textContent = p.bengaliEyebrow;
+        if (enEyebrow && p.englishEyebrow) enEyebrow.textContent = p.englishEyebrow;
+
+        const h1 = document.querySelector('.hero-copy h1');
+        if (h1) {
+          h1.innerHTML = '';
+          h1.appendChild(document.createTextNode((p.heroTitle || '') + ' '));
+          const span = document.createElement('span');
+          span.className = 'accent';
+          span.textContent = p.heroAccent || '';
+          h1.appendChild(span);
+        }
+
+        const scriptEl = document.querySelector('.script-tagline');
+        if (scriptEl && p.scriptTagline) scriptEl.textContent = p.scriptTagline;
+
+        const subEl = document.querySelector('.subtitle');
+        if (subEl && p.subtitle) subEl.textContent = p.subtitle;
+
+        if (Array.isArray(p.dishes) && p.dishes.length) {
+          const showcase = document.querySelector('.dish-showcase');
+          if (showcase) {
+            showcase.innerHTML = p.dishes.slice(0, 3).map(d => `
+              <article class="dish-card">
+                <div class="dish-img-wrap">
+                  <img src="${d.image || 'images/daab-chingri.jpg'}" alt="${(d.name || '').replace(/"/g, '&quot;')}">
+                  <span class="dish-badge">${d.badge || 'Signature'}</span>
+                </div>
+                <div class="dish-meta">
+                  <span class="dish-bn">${d.bnName || ''}</span>
+                  <h3 class="dish-name">${d.name || ''}</h3>
+                  <p class="dish-note">${d.note || ''}</p>
+                </div>
+              </article>
+            `).join('');
+          }
+        }
+
+        const pctEl = document.querySelector('.discount-seal .pct');
+        const offEl = document.querySelector('.discount-seal .off');
+        const offerH2 = document.querySelector('.offer-details h2');
+        const offerP = document.querySelector('.offer-details p');
+        if (pctEl && p.discountValue) pctEl.textContent = p.discountValue;
+        if (offEl && p.discountLabel) offEl.textContent = p.discountLabel;
+        if (offerH2 && p.offerTitle) offerH2.textContent = p.offerTitle;
+        if (offerP && p.offerPerk) offerP.innerHTML = `<i class="fa-solid fa-gift"></i> ${p.offerPerk}`;
+
+        if (p.countdownHours && Number(p.countdownHours) > 0) {
+          hours = Number(p.countdownHours);
+          renderTimer();
+        }
+
+        const cta = document.querySelector('.btn-cta');
+        if (cta) {
+          if (p.ctaHref) cta.setAttribute('href', p.ctaHref);
+          const ctaSpan = cta.querySelector('span');
+          if (ctaSpan && p.ctaText) ctaSpan.textContent = p.ctaText;
+        }
+
+        const footer = document.querySelector('.heritage-footer');
+        if (footer && p.footerNote) footer.textContent = p.footerNote;
+      } catch (err) {
+        console.warn('Promo hydration fallback active:', err);
+      }
+    })();
   </script>
 </body>
 </html>

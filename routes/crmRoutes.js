@@ -750,4 +750,145 @@ router.post('/admin/integrations/:id/retry', (req, res) => {
   res.json(intg);
 });
 
+// 11. Promotional Landing Pages Builder (Create, Clone, Edit, Delete, Publish)
+function defaultPromoPage() {
+  return {
+    id: 'PROMO-01',
+    slug: 'sunday-heritage-feast',
+    isDefault: true,
+    campaignName: 'Sunday Heritage Bengali Feast',
+    status: 'published',
+    validUntil: '2026-12-31',
+    whatsappPhone: '+91 9007378887',
+    ribbonText: 'Est. 2003  ✦  6, Dr. Amiya Bose Sarani, Ballygunge  ✦  Kolkata',
+    bengaliEyebrow: 'রবিবারের মহাভোজ',
+    englishEyebrow: 'Heritage Dining Special',
+    heroTitle: 'Sunday Heritage',
+    heroAccent: 'Bengali Feast',
+    scriptTagline: 'A Taste of Kolkata’s Bonedi Bari Sundays',
+    subtitle: 'Gather the family around the timeless warmth of undivided Bengal — savour our signature Daab Chingri, slow-braised Kosha Mangsho, and fragrant Bhapa Ilish, freshly prepared in our Ballygunge kitchen and delivered to your table.',
+    dishes: [
+      { badge: 'Signature', bnName: 'ডাব চিংড়ি', name: 'Daab Chingri', note: 'Jumbo prawns in creamy mustard & tender coconut', image: 'images/daab-chingri.jpg' },
+      { badge: 'Sunday Classic', bnName: 'কষা মাংস ও লুচি', name: 'Kosha Mangsho', note: 'Slow-braised spiced mutton with golden puffed luchi', image: 'images/kosha-mangsho.jpg' },
+      { badge: 'Chef’s Pride', bnName: 'ভাপা ইলিশ', name: 'Bhapa Ilish', note: 'Silver Hilsa steamed in shorshe-posto & green chili', image: 'images/bhapa-ilish.jpg' }
+    ],
+    discountValue: '20%',
+    discountLabel: 'OFF',
+    offerTitle: 'Exclusive Sunday Feast Privilege',
+    offerPerk: 'Plus complimentary Bhapa Mishti Doi on WhatsApp orders',
+    countdownLabel: 'Sunday Kitchen Closes In',
+    countdownHours: 2,
+    ctaText: 'Claim 20% Sunday Feast on WhatsApp',
+    ctaHref: 'index.html?source=paid_campaign',
+    footerNote: 'Reviving the lost recipes of undivided Bengal since 2003 — curated by Chef Sushanta Sengupta & 6 Ballygunge Place.',
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function ensurePromoPages(db) {
+  if (!Array.isArray(db.promoPages) || db.promoPages.length === 0) {
+    db.promoPages = [defaultPromoPage()];
+  }
+  return db.promoPages;
+}
+
+function slugifyPromo(str) {
+  return String(str || 'promo-page')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'promo-page';
+}
+
+router.get('/promo-pages', (req, res) => {
+  const db = readDB();
+  const pages = ensurePromoPages(db);
+  res.json({ pages });
+});
+
+router.get('/promo-pages/:slugOrId', (req, res) => {
+  const db = readDB();
+  const pages = ensurePromoPages(db);
+  const key = decodeURIComponent(req.params.slugOrId || '').toLowerCase();
+  const found = pages.find(p => p.slug.toLowerCase() === key || p.id.toLowerCase() === key) || pages[0];
+  res.json(found);
+});
+
+router.post('/promo-pages', (req, res) => {
+  const db = readDB();
+  const pages = ensurePromoPages(db);
+  const base = defaultPromoPage();
+  let slug = slugifyPromo(req.body.slug || req.body.campaignName || 'new-promo');
+  if (pages.some(p => p.slug === slug)) {
+    slug = `${slug}-${Math.floor(100 + Math.random() * 899)}`;
+  }
+  const newPage = {
+    ...base,
+    ...req.body,
+    id: `PROMO-${Math.floor(100 + Math.random() * 899)}`,
+    slug,
+    isDefault: false,
+    dishes: Array.isArray(req.body.dishes) && req.body.dishes.length ? req.body.dishes : base.dishes,
+    updatedAt: new Date().toISOString()
+  };
+  pages.unshift(newPage);
+  appendAudit(db, { action: 'PROMO_PAGE_CREATED', entity: 'PromoPage', entityId: newPage.id, after: { slug: newPage.slug, campaignName: newPage.campaignName } });
+  writeDB(db);
+  res.status(201).json(newPage);
+});
+
+router.post('/promo-pages/:id/clone', (req, res) => {
+  const db = readDB();
+  const pages = ensurePromoPages(db);
+  const src = pages.find(p => p.id === req.params.id || p.slug === req.params.id);
+  if (!src) return res.status(404).json({ error: 'Promo page not found' });
+  const copyNum = pages.length + 1;
+  let slug = `${src.slug}-copy`;
+  if (pages.some(p => p.slug === slug)) slug = `${src.slug}-copy-${copyNum}`;
+  const cloned = {
+    ...JSON.parse(JSON.stringify(src)),
+    id: `PROMO-${Math.floor(100 + Math.random() * 899)}`,
+    slug,
+    isDefault: false,
+    campaignName: `${src.campaignName} (Copy)`,
+    status: 'draft',
+    updatedAt: new Date().toISOString()
+  };
+  pages.unshift(cloned);
+  appendAudit(db, { action: 'PROMO_PAGE_CLONED', entity: 'PromoPage', entityId: cloned.id, after: { clonedFrom: src.id, slug: cloned.slug } });
+  writeDB(db);
+  res.status(201).json(cloned);
+});
+
+router.put('/promo-pages/:id', (req, res) => {
+  const db = readDB();
+  const pages = ensurePromoPages(db);
+  const idx = pages.findIndex(p => p.id === req.params.id || p.slug === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'Promo page not found' });
+  const current = pages[idx];
+  const updated = {
+    ...current,
+    ...req.body,
+    id: current.id,
+    isDefault: current.isDefault,
+    slug: req.body.slug ? slugifyPromo(req.body.slug) : current.slug,
+    updatedAt: new Date().toISOString()
+  };
+  pages[idx] = updated;
+  appendAudit(db, { action: 'PROMO_PAGE_UPDATED', entity: 'PromoPage', entityId: updated.id, after: { slug: updated.slug, status: updated.status } });
+  writeDB(db);
+  res.json(updated);
+});
+
+router.delete('/promo-pages/:id', (req, res) => {
+  const db = readDB();
+  const pages = ensurePromoPages(db);
+  const idx = pages.findIndex(p => p.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'Promo page not found' });
+  if (pages[idx].isDefault) return res.status(400).json({ error: 'Flagship promo page cannot be deleted. You can edit or clone it instead.' });
+  const [removed] = pages.splice(idx, 1);
+  appendAudit(db, { action: 'PROMO_PAGE_DELETED', entity: 'PromoPage', entityId: removed.id });
+  writeDB(db);
+  res.json({ deleted: true, id: removed.id });
+});
+
 module.exports = router;

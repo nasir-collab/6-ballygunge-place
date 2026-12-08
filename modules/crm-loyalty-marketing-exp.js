@@ -200,20 +200,304 @@
           </div>
         </div>
       ` : `
-        <div class="crm-card">
-          <div class="crm-card-header"><h3>Active Promotional Landing Pages</h3><a href="landing.html" target="_blank" class="crm-btn-sm primary" style="text-decoration:none;">Open Live Promo Page ↗</a></div>
-          <p style="font-size:13px;color:#94a3b8;">Track offer terms, valid dates, WhatsApp CTAs, and campaign attribution links.</p>
-          <div class="crm-table-wrap">
-            <table class="crm-table">
-              <thead><tr><th>Page</th><th>Offer / Campaign</th><th>Valid Until</th><th>WhatsApp CTA</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td><code>/landing.html</code></td><td>Winter Heritage Feast & Fan Club Exclusive</td><td>2026-12-31</td><td>+91 9007378887</td><td><span class="crm-pill green">Published</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <div id="promo-pages-studio"></div>
       `}
     `;
+
+    if (tab === 'promopages') {
+      const studio = root.querySelector('#promo-pages-studio');
+      const promoRes = await api('/promo-pages');
+      const promoPages = promoRes.pages || [];
+
+      const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+      const renderListAndEditor = (editingPage = null, isNew = false) => {
+        studio.innerHTML = `
+          <div class="crm-card">
+            <div class="crm-card-header">
+              <div>
+                <h3><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--bp-crimson);"></i> Active Promotional Landing Pages (${promoPages.length})</h3>
+                <p style="font-size:12.5px;color:var(--bp-ink-muted);margin-top:4px;">Create new Bengali heritage landing pages, clone existing campaigns, and edit every image, headline, dish card, offer &amp; CTA live.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="crm-btn-sm primary" id="btn-create-promo-page"><i class="fa-solid fa-plus"></i> Create New Promo Page</button>
+                <a href="landing.html" target="_blank" class="crm-btn-sm" style="text-decoration:none;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Flagship Page</a>
+              </div>
+            </div>
+            <div class="crm-table-wrap">
+              <table class="crm-table">
+                <thead><tr><th>Live URL</th><th>Offer / Campaign</th><th>Discount</th><th>Valid Until</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  ${promoPages.map(p => {
+                    const liveUrl = p.isDefault ? 'landing.html' : `landing.html?page=${encodeURIComponent(p.slug)}`;
+                    return `
+                      <tr>
+                        <td><code>/${liveUrl}</code></td>
+                        <td>
+                          <strong>${esc(p.campaignName)}</strong>
+                          <div style="font-size:11px;color:var(--bp-ink-muted);">${esc(p.bengaliEyebrow)} · ${esc(p.heroTitle)} ${esc(p.heroAccent)}</div>
+                        </td>
+                        <td><span class="crm-pill gold">${esc(p.discountValue)} ${esc(p.discountLabel)}</span></td>
+                        <td>${esc(p.validUntil)}</td>
+                        <td><span class="crm-pill ${p.status === 'published' ? 'green' : 'amber'}">${esc(p.status)}</span></td>
+                        <td>
+                          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button type="button" class="crm-btn-sm primary" data-edit-promo="${p.id}"><i class="fa-solid fa-pen-to-square"></i> Edit</button>
+                            <button type="button" class="crm-btn-sm" data-clone-promo="${p.id}"><i class="fa-regular fa-copy"></i> Clone</button>
+                            <a href="${liveUrl}" target="_blank" class="crm-btn-sm" style="text-decoration:none;"><i class="fa-solid fa-eye"></i> View ↗</a>
+                            ${!p.isDefault ? `<button type="button" class="crm-btn-sm danger" data-del-promo="${p.id}"><i class="fa-solid fa-trash"></i></button>` : ''}
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          ${editingPage ? `
+            <div class="crm-card" id="promo-editor-card" style="border:2px solid var(--bp-crimson);">
+              <div class="crm-card-header">
+                <h3><i class="fa-solid fa-palette" style="color:var(--bp-crimson);"></i> ${isNew ? 'Create New Heritage Promo Page' : `Editing: ${esc(editingPage.campaignName)}`}</h3>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${!isNew ? `<a href="${editingPage.isDefault ? 'landing.html' : 'landing.html?page=' + encodeURIComponent(editingPage.slug)}" target="_blank" class="crm-btn-sm" style="text-decoration:none;">Preview Live ↗</a>` : ''}
+                  <button type="button" class="crm-btn-sm" id="btn-close-promo-editor">Close Editor</button>
+                </div>
+              </div>
+
+              <form id="promo-editor-form">
+                <div class="crm-grid-4" style="margin-bottom:14px;">
+                  <div class="crm-field"><label>Campaign Name</label><input name="campaignName" required value="${esc(editingPage.campaignName)}"></div>
+                  <div class="crm-field"><label>URL Slug (e.g. poila-boishakh)</label><input name="slug" required value="${esc(editingPage.slug)}" ${editingPage.isDefault ? 'readonly title="Flagship slug"' : ''}></div>
+                  <div class="crm-field"><label>Valid Until</label><input name="validUntil" type="date" value="${esc(editingPage.validUntil)}"></div>
+                  <div class="crm-field"><label>Status</label>
+                    <select name="status">
+                      <option value="published" ${editingPage.status === 'published' ? 'selected' : ''}>Published</option>
+                      <option value="draft" ${editingPage.status === 'draft' ? 'selected' : ''}>Draft</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="crm-grid-3" style="margin-bottom:14px;">
+                  <div class="crm-field"><label>Top Heritage Ribbon</label><input name="ribbonText" value="${esc(editingPage.ribbonText)}"></div>
+                  <div class="crm-field"><label>Bengali Eyebrow (বাংলা)</label><input name="bengaliEyebrow" value="${esc(editingPage.bengaliEyebrow)}"></div>
+                  <div class="crm-field"><label>English Eyebrow Badge</label><input name="englishEyebrow" value="${esc(editingPage.englishEyebrow)}"></div>
+                </div>
+
+                <div class="crm-grid-3" style="margin-bottom:14px;">
+                  <div class="crm-field"><label>Hero Headline (Part 1)</label><input name="heroTitle" value="${esc(editingPage.heroTitle)}"></div>
+                  <div class="crm-field"><label>Hero Crimson Accent (Part 2)</label><input name="heroAccent" value="${esc(editingPage.heroAccent)}"></div>
+                  <div class="crm-field"><label>Script Tagline</label><input name="scriptTagline" value="${esc(editingPage.scriptTagline)}"></div>
+                </div>
+
+                <div class="crm-field" style="margin-bottom:18px;">
+                  <label>Story / Subtitle Copy</label>
+                  <textarea name="subtitle" rows="2">${esc(editingPage.subtitle)}</textarea>
+                </div>
+
+                <h4 style="font-family:var(--font-family-title);color:var(--bp-crimson);margin-bottom:10px;font-size:16px;">
+                  <i class="fa-solid fa-images"></i> Featured Dish Cards (Editable Content &amp; Images)
+                </h4>
+                <div class="crm-grid-3" style="margin-bottom:18px;">
+                  ${(editingPage.dishes || []).slice(0, 3).map((d, i) => `
+                    <div class="crm-kpi-card" style="padding:12px;">
+                      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                        <img id="dish-preview-${i}" src="${esc(d.image)}" alt="Dish ${i + 1}" style="width:56px;height:56px;border-radius:10px;object-fit:cover;border:1px solid var(--border-color);">
+                        <div style="flex:1;">
+                          <strong style="font-size:13px;">Dish Card ${i + 1}</strong>
+                          <label style="display:inline-block;margin-top:4px;font-size:11px;color:var(--bp-crimson);cursor:pointer;font-weight:700;">
+                            <i class="fa-solid fa-upload"></i> Upload Image
+                            <input type="file" accept="image/*" data-upload-dish="${i}" style="display:none;">
+                          </label>
+                        </div>
+                      </div>
+                      <div class="crm-field" style="margin-bottom:8px;"><label>Image URL / Path</label><input name="dish_image_${i}" id="dish-url-${i}" value="${esc(d.image)}"></div>
+                      <div class="crm-field" style="margin-bottom:8px;"><label>Badge</label><input name="dish_badge_${i}" value="${esc(d.badge)}"></div>
+                      <div class="crm-field" style="margin-bottom:8px;"><label>Bengali Name</label><input name="dish_bn_${i}" value="${esc(d.bnName)}"></div>
+                      <div class="crm-field" style="margin-bottom:8px;"><label>Dish Name</label><input name="dish_name_${i}" value="${esc(d.name)}"></div>
+                      <div class="crm-field"><label>Tasting Note</label><input name="dish_note_${i}" value="${esc(d.note)}"></div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <h4 style="font-family:var(--font-family-title);color:var(--bp-crimson);margin-bottom:10px;font-size:16px;">
+                  <i class="fa-solid fa-gift"></i> Offer Strip, Countdown &amp; WhatsApp CTA
+                </h4>
+                <div class="crm-grid-4" style="margin-bottom:14px;">
+                  <div class="crm-field"><label>Discount Value</label><input name="discountValue" value="${esc(editingPage.discountValue)}"></div>
+                  <div class="crm-field"><label>Seal Label</label><input name="discountLabel" value="${esc(editingPage.discountLabel)}"></div>
+                  <div class="crm-field"><label>Offer Title</label><input name="offerTitle" value="${esc(editingPage.offerTitle)}"></div>
+                  <div class="crm-field"><label>Countdown Hours</label><input name="countdownHours" type="number" min="1" max="48" value="${esc(editingPage.countdownHours || 2)}"></div>
+                </div>
+
+                <div class="crm-grid-3" style="margin-bottom:14px;">
+                  <div class="crm-field"><label>Bonus Perk Copy</label><input name="offerPerk" value="${esc(editingPage.offerPerk)}"></div>
+                  <div class="crm-field"><label>CTA Button Text</label><input name="ctaText" value="${esc(editingPage.ctaText)}"></div>
+                  <div class="crm-field"><label>CTA Target Link</label><input name="ctaHref" value="${esc(editingPage.ctaHref)}"></div>
+                </div>
+
+                <div class="crm-field" style="margin-bottom:16px;">
+                  <label>Heritage Footer Note</label>
+                  <input name="footerNote" value="${esc(editingPage.footerNote)}">
+                </div>
+
+                <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+                  <button type="button" class="crm-btn-sm" id="btn-cancel-promo">Cancel</button>
+                  <button type="submit" class="crm-btn-sm primary" style="padding:9px 20px;font-size:13px;">
+                    <i class="fa-solid fa-floppy-disk"></i> ${isNew ? 'Publish New Promo Page' : 'Save & Update Live Page'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          ` : ''}
+        `;
+
+        // Wire Create New button
+        studio.querySelector('#btn-create-promo-page').addEventListener('click', () => {
+          const templateBase = promoPages[0] || {};
+          const blank = {
+            ...JSON.parse(JSON.stringify(templateBase)),
+            id: null,
+            isDefault: false,
+            campaignName: 'Poila Boishakh Heritage Feast',
+            slug: 'poila-boishakh-feast',
+            status: 'published',
+            bengaliEyebrow: 'শুভ নববর্ষের মহাভোজ',
+            englishEyebrow: 'Festive Dining Special',
+            heroTitle: 'Poila Boishakh',
+            heroAccent: 'Grand Feast',
+            scriptTagline: 'Celebrate Bengal’s New Year with Timeless Flavours',
+            discountValue: '15%',
+            offerTitle: 'Festive Heritage Privilege',
+            ctaText: 'Reserve Festive Feast on WhatsApp'
+          };
+          renderListAndEditor(blank, true);
+          studio.querySelector('#promo-editor-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Wire Edit buttons
+        studio.querySelectorAll('[data-edit-promo]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = promoPages.find(x => x.id === btn.dataset.editPromo);
+            if (p) {
+              renderListAndEditor(p, false);
+              studio.querySelector('#promo-editor-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+
+        // Wire Clone buttons
+        studio.querySelectorAll('[data-clone-promo]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            const cloned = await api(`/promo-pages/${encodeURIComponent(btn.dataset.clonePromo)}/clone`, { method: 'POST', body: {} });
+            toast(`Cloned promo page as "/landing.html?page=${cloned.slug}"!`);
+            window.CRM.openRoute('marketing:promopages');
+          });
+        });
+
+        // Wire Delete buttons
+        studio.querySelectorAll('[data-del-promo]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (!confirm('Delete this promotional landing page?')) return;
+            await api(`/promo-pages/${encodeURIComponent(btn.dataset.delPromo)}`, { method: 'DELETE' });
+            toast('Promotional page deleted.');
+            window.CRM.openRoute('marketing:promopages');
+          });
+        });
+
+        // Wire Editor close/cancel, local image upload, live URL preview & Save
+        if (editingPage) {
+          const closeEd = () => renderListAndEditor(null, false);
+          studio.querySelector('#btn-close-promo-editor')?.addEventListener('click', closeEd);
+          studio.querySelector('#btn-cancel-promo')?.addEventListener('click', closeEd);
+
+          // Live URL input preview
+          [0, 1, 2].forEach(i => {
+            const urlInput = studio.querySelector(`#dish-url-${i}`);
+            const previewImg = studio.querySelector(`#dish-preview-${i}`);
+            if (urlInput && previewImg) {
+              urlInput.addEventListener('input', () => { if (urlInput.value.trim()) previewImg.src = urlInput.value.trim(); });
+            }
+          });
+
+          // Local image file upload -> compressed JPEG data URL
+          studio.querySelectorAll('[data-upload-dish]').forEach(fileInput => {
+            fileInput.addEventListener('change', () => {
+              const idx = fileInput.dataset.uploadDish;
+              const file = fileInput.files && fileInput.files[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                  const maxDim = 640;
+                  let w = img.width, h = img.height;
+                  if (w > maxDim || h > maxDim) {
+                    if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                    else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                  }
+                  const canvas = document.createElement('canvas');
+                  canvas.width = w; canvas.height = h;
+                  canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                  const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                  studio.querySelector(`#dish-url-${idx}`).value = dataUrl;
+                  studio.querySelector(`#dish-preview-${idx}`).src = dataUrl;
+                  toast(`Image uploaded for Dish Card ${Number(idx) + 1}!`);
+                };
+                img.src = ev.target.result;
+              };
+              reader.readAsDataURL(file);
+            });
+          });
+
+          // Save form
+          studio.querySelector('#promo-editor-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fd = Object.fromEntries(new FormData(e.target).entries());
+            const payload = {
+              campaignName: fd.campaignName,
+              slug: fd.slug,
+              validUntil: fd.validUntil,
+              status: fd.status,
+              ribbonText: fd.ribbonText,
+              bengaliEyebrow: fd.bengaliEyebrow,
+              englishEyebrow: fd.englishEyebrow,
+              heroTitle: fd.heroTitle,
+              heroAccent: fd.heroAccent,
+              scriptTagline: fd.scriptTagline,
+              subtitle: fd.subtitle,
+              discountValue: fd.discountValue,
+              discountLabel: fd.discountLabel,
+              offerTitle: fd.offerTitle,
+              offerPerk: fd.offerPerk,
+              countdownHours: Number(fd.countdownHours || 2),
+              ctaText: fd.ctaText,
+              ctaHref: fd.ctaHref,
+              footerNote: fd.footerNote,
+              dishes: [0, 1, 2].map(i => ({
+                image: fd[`dish_image_${i}`] || 'images/daab-chingri.jpg',
+                badge: fd[`dish_badge_${i}`] || 'Signature',
+                bnName: fd[`dish_bn_${i}`] || '',
+                name: fd[`dish_name_${i}`] || `Dish ${i + 1}`,
+                note: fd[`dish_note_${i}`] || ''
+              }))
+            };
+            if (isNew) {
+              const created = await api('/promo-pages', { method: 'POST', body: payload });
+              toast(`Created & published "/landing.html?page=${created.slug}"!`);
+            } else {
+              await api(`/promo-pages/${encodeURIComponent(editingPage.id)}`, { method: 'PUT', body: payload });
+              toast(`Saved changes to "${payload.campaignName}"!`);
+            }
+            window.CRM.openRoute('marketing:promopages');
+          });
+        }
+      };
+
+      renderListAndEditor(null, false);
+    }
   });
 
   // ==========================================
